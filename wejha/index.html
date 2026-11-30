@@ -55,18 +55,27 @@ nav .w{display:flex;align-items:center;gap:18px;min-height:68px}
 .rate{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:14px;color:#c9d2da}
 .rate b{font-size:30px;color:#fff;font-weight:900}
 .stars{color:#ffc94d;letter-spacing:2px;font-size:18px}
-.draw{width:100%;height:auto}
-.draw .ln{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.draw .th{stroke-width:1;stroke:#7f8d9a}
-.draw .ac{stroke:var(--acc);stroke-width:2.5}
-.draw text{fill:#7f8d9a;font:600 11px Cairo,sans-serif}
+.draw{width:100%;height:auto;overflow:visible}
+.draw .k{fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter}
+.draw .t{fill:none;stroke:#8a98a6;stroke-width:.8}
+.draw .ax{fill:none;stroke:#e2463a;stroke-opacity:.5;stroke-width:.7;stroke-dasharray:10 3 2 3}
+.draw .ac{stroke:#e2463a}
+.draw .hz{stroke:#5d6b78;stroke-width:.6}
+.draw text{direction:ltr;unicode-bidi:isolate;fill:#a9b6c2;font:600 10px Cairo,sans-serif}
+.draw .tl{font-size:9px;fill:#8a98a6}
+.draw .tb{fill:#fff;font-weight:800;font-size:11px}
+.draw .bub{fill:#1b2530;stroke:#e2463a;stroke-width:1}
+.draw .bub+text{fill:#fff;font-weight:800;font-size:11px}
 @media(prefers-reduced-motion:no-preference){
- .draw .ln{stroke-dasharray:var(--l,1200);stroke-dashoffset:var(--l,1200);animation:dr 2.6s cubic-bezier(.6,.1,.3,1) forwards}
- .draw .d2{animation-delay:.6s}.draw .d3{animation-delay:1.2s}.draw .d4{animation-delay:1.8s}
- .draw .fill{opacity:0;animation:fi .8s 2.6s forwards}
+ .draw [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s cubic-bezier(.55,.1,.3,1) forwards}
+ .draw .ax[pathLength]{stroke-dasharray:none;stroke-dashoffset:0;opacity:0;animation:fi .6s forwards}
+ .draw .f{opacity:0;animation:fi .6s forwards}
+ .draw .s1{animation-delay:.2s}.draw .s2{animation-delay:.7s}.draw .s3{animation-delay:1.3s}.draw .s4{animation-delay:1.9s}.draw .s5{animation-delay:2.5s}.draw .s6{animation-delay:3.1s}
+ .draw .pen{animation:pen 3.4s cubic-bezier(.5,0,.3,1) forwards}
  @keyframes dr{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}
+ @keyframes pen{0%{transform:translate(110px,380px)}25%{transform:translate(470px,380px)}45%{transform:translate(470px,150px)}65%{transform:translate(140px,150px)}85%{transform:translate(300px,300px)}100%{transform:translate(520px,40px);opacity:0}}
 }
-
+@media(prefers-reduced-motion:reduce){.draw .pen{display:none}}
 /* strip */
 .strip{background:var(--acc);color:#fff}
 .strip .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
@@ -227,18 +236,81 @@ footer b{color:#fff}
     </div>
     <div class="rate"><b>4.5</b><div><div class="stars" aria-label="4.5 من 5">★★★★★</div>من 11 تقييم على قوقل ماب</div></div>
   </div>
-  <svg class="draw" viewBox="0 0 560 420" role="img" aria-label="مخطط هندسي لفيلا">
-    <g class="ln th" style="--l:1400"><path d="M20 370h520M60 380v-20M500 380v-20M60 370H40M520 370h-20"/></g>
-    <text x="250" y="398">18.00 م</text>
-    <path class="ln" style="--l:1500" d="M80 360V180h400v180z"/>
-    <path class="ln d2" style="--l:900" d="M60 180l140-90h160l140 90"/>
-    <path class="ln d2 ac" style="--l:700" d="M200 90V60h60v30"/>
-    <path class="ln d3" style="--l:1800" d="M120 210h70v60h-70zM230 210h100v60H230zM370 210h70v60h-70zM120 295h70v45h-70zM370 295h70v45h-70z"/>
-    <path class="ln d3 ac" style="--l:500" d="M250 360v-70h60v70"/>
-    <path class="ln d4 th" style="--l:900" d="M80 180l400 180M480 180L80 360"/>
-    <g class="fill"><rect x="230" y="210" width="100" height="60" fill="#e2463a22"/><circle cx="300" cy="325" r="3" fill="#e2463a"/></g>
-    <g class="ln d4 th" style="--l:700"><path d="M510 180v180M505 180h10M505 360h10"/></g>
-    <text x="520" y="275">7.20 م</text>
+  <svg class="draw" viewBox="0 0 580 470" role="img" aria-label="مخطط هندسي للواجهة الرئيسية لفيلا">
+    <defs>
+      <pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="hz"/></pattern>
+      <marker id="tk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M2 8L8 2" stroke="#cfd8e0" stroke-width="1.4"/></marker>
+      <clipPath id="gl"><rect x="40" y="380" width="500" height="22"/></clipPath>
+    </defs>
+
+    <!-- محاور الإنشاء -->
+    <g class="s1">
+      <path class="ax s1" pathLength="1" d="M110 58V402M230 58V402M350 58V402M470 58V402"/>
+      <g class="f s1"><circle class="bub" cx="110" cy="46" r="11"/><text x="110" y="50" text-anchor="middle">A</text>
+      <circle class="bub" cx="230" cy="46" r="11"/><text x="230" y="50" text-anchor="middle">B</text>
+      <circle class="bub" cx="350" cy="46" r="11"/><text x="350" y="50" text-anchor="middle">C</text>
+      <circle class="bub" cx="470" cy="46" r="11"/><text x="470" y="50" text-anchor="middle">D</text></g>
+    </g>
+
+    <!-- الأرض والتهشير -->
+    <rect x="40" y="380" width="460" height="22" fill="url(#hat)" clip-path="url(#gl)" class="f s2"/>
+    <path class="k s1" pathLength="1" d="M40 380H500"/>
+
+    <!-- الكتلة -->
+    <path class="k s2" pathLength="1" d="M110 380V260H470V380"/>
+    <path class="k s2" pathLength="1" d="M140 260V150H470V260"/>
+    <path class="k s3" pathLength="1" d="M134 150V136H476V150"/>
+    <path class="k s3" pathLength="1" d="M380 136V104H452V136"/>
+    <path class="t s3" pathLength="1" d="M104 260H476M110 266H470"/>
+
+    <!-- فتحات الدور الأرضي -->
+    <path class="k s4" pathLength="1" d="M135 292H205V350H135ZM170 292V350M135 321H205"/>
+    <path class="k s4 ac" pathLength="1" d="M258 380V302H302V380M280 302V380"/>
+    <path class="k s4" pathLength="1" d="M240 296H320"/>
+    <path class="k s4" pathLength="1" d="M385 292H455V350H385ZM420 292V350M385 321H455"/>
+    <!-- الدور الأول -->
+    <path class="k s4" pathLength="1" d="M168 180H222V236H168ZM195 180V236"/>
+    <path class="k s5" pathLength="1" d="M262 176H338V240H262Z"/>
+    <path class="t s5" pathLength="1" d="M271 176V240M280 176V240M289 176V240M298 176V240M307 176V240M316 176V240M325 176V240"/>
+    <path class="k s4" pathLength="1" d="M384 180H438V236H384ZM411 180V236"/>
+    <!-- سور -->
+    <path class="t s3" pathLength="1" d="M40 380V340H96V380"/>
+
+    <!-- مناسيب -->
+    <g class="f s5">
+      <path class="t" d="M476 380H500M476 260H500M476 150H500M476 136H500"/>
+      <path d="M494 374l6 6 6-6z" fill="#e2463a"/><text x="510" y="384">±0.00</text>
+      <path d="M494 254l6 6 6-6z" fill="#e2463a"/><text x="510" y="264">+3.60</text>
+      <path d="M494 144l6 6 6-6z" fill="#e2463a"/><text x="510" y="154">+7.20</text>
+      <text x="510" y="132" class="tl">+7.80</text>
+    </g>
+
+    <!-- أبعاد -->
+    <g class="s5">
+      <path class="t" pathLength="1" d="M110 422H470" marker-start="url(#tk)" marker-end="url(#tk)"/>
+      <path class="t" pathLength="1" d="M230 416V428M350 416V428M110 406V428M470 406V428"/>
+      <path class="t" pathLength="1" d="M70 380V150" marker-start="url(#tk)" marker-end="url(#tk)"/>
+      <path class="t" pathLength="1" d="M64 260H76M64 380H110M64 150H140"/>
+    </g>
+    <g class="f s6">
+      <text x="170" y="416" text-anchor="middle">4.00</text><text x="290" y="416" text-anchor="middle">4.00</text><text x="410" y="416" text-anchor="middle">4.00</text>
+      <text x="62" y="324" text-anchor="middle" transform="rotate(-90 62 320)">3.60</text>
+      <text x="62" y="209" text-anchor="middle" transform="rotate(-90 62 205)">3.60</text>
+    </g>
+
+    <!-- الشمال ومربع العنوان -->
+    <g class="f s6">
+      <g transform="translate(56 64)"><circle r="16" fill="none" stroke="#8a98a6" stroke-width=".8"/><path d="M0-13L6 9 0 4-6 9z" fill="#fff"/><text y="-20" text-anchor="middle" class="tl">N</text></g>
+      <rect x="110" y="438" width="360" height="26" fill="none" stroke="#8a98a6" stroke-width=".8"/>
+      <path d="M290 438v26M390 438v26" stroke="#8a98a6" stroke-width=".8"/>
+      <text x="240" y="455" class="tb" text-anchor="middle">الواجهة الرئيسية</text>
+      <text x="340" y="455" text-anchor="middle">مقياس 1:100</text>
+      <text x="430" y="455" text-anchor="middle">A-01</text>
+      <g transform="translate(120 451)"><rect width="20" height="5" fill="#fff"/><rect x="20" width="20" height="5" fill="none" stroke="#fff" stroke-width=".8"/><rect x="40" width="20" height="5" fill="#fff"/></g>
+    </g>
+
+    <!-- رأس القلم -->
+    <g class="pen" style="transform:translate(520px,40px)"><circle r="5" fill="none" stroke="#e2463a" stroke-width="1.2"/><path d="M-10 0h-6M10 0h6M0-10v-6M0 10v6" stroke="#e2463a" stroke-width="1"/></g>
   </svg>
 </div></header>
 
