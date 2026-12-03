@@ -229,12 +229,12 @@ footer b{color:#fff}
 <header class="hero" id="top"><div class="w">
   <div class="rv">
     <h1>مؤسسة رواد المتحدين للمقاولات العامة<span>مقاولات في بريدة، من المخطط إلى تسليم المفتاح</span></h1>
-    <p>عملاؤنا يقيّمون شغلنا 4.1 من 5 على قوقل ماب. اطلب تسعيرة مشروعك وتوصلنا على الواتساب مباشرة.</p>
+    <p>اطلب تسعيرة مشروعك، وتوصلنا رسالتك على الواتساب مباشرة.</p>
     <div class="ctas">
       <a class="btn b-acc" href="#quote">اطلب تسعيرة مشروعك</a>
       <a class="btn b-ln" href="tel:+966551260254">اتصل بنا</a>
     </div>
-    <div class="rate"><b>4.1</b><div><div class="stars" aria-label="4.1 من 5">★★★★★</div>من 17 تقييم على قوقل ماب</div></div>
+
   </div>
   <svg class="draw" viewBox="0 0 580 470" role="img" aria-label="مخطط هندسي للواجهة الرئيسية لفيلا">
     <defs>
@@ -315,10 +315,10 @@ footer b{color:#fff}
 </div></header>
 
 <section class="strip"><div class="w">
-  <div><b>4.1 ★</b><span>متوسط تقييم قوقل</span></div>
-  <div><b>13 من 17</b><span>عملاء قيّموا 5 نجوم</span></div>
   <div><b>المنتزة</b><span>موقعنا</span></div>
   <div><b>واتساب</b><span>تسعيرة سريعة</span></div>
+  <div><b>معاينة</b><span>قبل التسعير</span></div>
+  <div><b>قوقل ماب</b><span>موقعنا على الخريطة</span></div>
 </div></section>
 
 <section class="band" id="about"><div class="w about">
@@ -371,18 +371,7 @@ footer b{color:#fff}
   <div class="pgrid" id="pgrid"></div>
 </div></section>
 
-<section class="band rev"><div class="w revg">
-  <div class="rv">
-    <div class="kick" style="color:#ffc94d">ثقة عملائنا</div>
-    <div class="big">4.1</div>
-    <div class="stars" style="font-size:24px">★★★★★</div>
-    <p style="color:#c9d2da;margin:8px 0 0">متوسط التقييم من 17 عميل</p>
-  </div>
-  <div class="rv">
-    <div class="bars" id="bars"></div>
-    <p class="src">المصدر: صفحة مؤسسة رواد المتحدين للمقاولات العامة على قوقل ماب، ديسمبر 2026.</p>
-  </div>
-</div></section>
+
 
 <section class="band" id="quote"><div class="w split">
   <div class="rv">
@@ -490,7 +479,7 @@ const scene=(h,c)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid sli
 const PJ=[['فيلا سكنية','عظم وتشطيب',['#9fb4c4','#d9cfbf']],['مبنى تجاري','تنفيذ كامل',['#c9b79c','#efe7da']],['دبلكس','تشطيب',['#b7c3b0','#e8e6dc']],['ترميم واجهة','ترميم',['#c2b1a6','#ebe2da']],['مستودع','هيكل إنشائي',['#a9b2bb','#e1e3e1']]];
 document.getElementById('pgrid').innerHTML=PJ.map((p,i)=>`<figure class="pj rv" style="margin:0">${scene(i,p[2])}<figcaption>${p[0]}<small>${p[1]} · مثال</small></figcaption></figure>`).join('');
 
-const RD=[[5,13],[4,0],[3,0],[2,0],[1,4]],tot=17;
+const RD=[],tot=17;
 const BZ=document.getElementById('bars');if(BZ)BZ.innerHTML=RD.map(r=>`<div class="bar"><span>${r[0]} نجوم</span><div class="t"><i data-w="${r[1]/tot*100}"></i></div><b>${r[1]}</b></div>`).join('');
 
 const TM=[{id:'card-1',n:'المدير العام',t:"رواد المتحدين",a:'ر'},{id:'card-2',n:'مدير المشاريع',t:"رواد المتحدين",a:'ر'},{id:'card-3',n:'مشرف الموقع',t:"رواد المتحدين",a:'ر'},{id:'card-4',n:'خدمة العملاء',t:"رواد المتحدين",a:'ر'}];
