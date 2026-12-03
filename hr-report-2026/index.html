@@ -112,6 +112,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(46,230,201,.08
 @keyframes pulse{0%{r:10;opacity:.9}100%{r:44;opacity:0}}
 .pulse{animation:pulse 2.2s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.slide::before,.slide::after,.map svg,.scan,.route,.tw,.qglow{animation:none!important}.gb,.fl,.qas,.lbl{animation:none!important;opacity:1;transform:none}.draw{stroke-dasharray:none}.ringc{transition:none}.rise{opacity:1;transform:none;transition:none}.row .t i{transition:none}.pulse{animation:none}}
+@media (min-width:901px) and (min-height:640px){.slide{display:flex;flex-direction:column;justify-content:center}.slide>*{width:100%}}
 @media (max-width:900px){.g3,.g2{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.g3 .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kpi{grid-template-columns:1fr}.kpi .ico{display:none}.map{max-height:none}}
 @media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}.g3 .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em;font-size:13px}table{font-size:13px}.slide{padding-bottom:90px}.hide-s{display:none}}
 </style>
