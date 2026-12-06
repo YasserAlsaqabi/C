@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لبسة · LBSA | لكل قصة .. لبسة</title>
+<meta name="description" content="لبسة منصة تجمع صنّاع الأزياء والمصممات والخياطين وعارضات الأزياء والعميلات في مكان واحد.">
+<meta property="og:title" content="لبسة · لكل قصة .. لبسة">
+<meta property="og:description" content="عالم الأزياء في مكان واحد: مصممات، مصانع، خياطين، عارضات، وعميلات.">
+<meta property="og:image" content="img/hero3.jpg">
+<meta name="theme-color" content="#211816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#211816;--dark2:#2c211e;--cream:#f9f8f2;--beige:#f4ece1;--sand:#ebe0d0;--copper:#93602f;--gold:#c9a06a;--rust:#8b3b28;--ink:#211816;--mute:#6e6158;--line:#e2d6c6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.8 Cairo,Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(64px,9vw,120px)}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.kick{color:var(--copper);font-weight:800;font-size:14px;margin-bottom:10px;display:block}
+.lead{color:var(--mute);font-size:18px;max-width:58ch;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:2px;border:0;font:700 16px Cairo,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.b-gold{background:var(--gold);color:var(--dark)}.b-gold:hover{background:#d8b380}
+.b-ln{border:1px solid #ffffff55;color:#fff;background:transparent}.b-ln:hover{border-color:var(--gold);color:var(--gold)}
+.b-dark{background:var(--dark);color:#fff}.b-dark:hover{background:var(--copper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(33,24,22,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 #ffffff12}
+nav .w{display:flex;align-items:center;gap:20px;min-height:72px;color:#fff}
+.logo{font-weight:800;font-size:20px;text-decoration:none;color:var(--gold);letter-spacing:.5px;flex:none}
+.logo small{font-size:13px;color:#e9dccb;margin-inline-start:6px;letter-spacing:2px}
+.menu{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto}
+.menu a{flex:none;padding:8px 12px;text-decoration:none;font-size:15px;color:#e9dccb}
+.menu a:hover{color:var(--gold)}
+.navcta{min-height:42px;padding:0 18px;font-size:14px;flex:none}
+
+/* hero */
+.hero{background:var(--dark);color:#fff;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;background:var(--dark);order:2;min-height:420px}
+.panels div{overflow:hidden;position:relative}
+.panels img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s ease}
+.loaded .panels img{transform:scale(1)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:120px max(5vw,24px) 70px;position:relative}
+.hero .brand{color:var(--gold);font-weight:800;font-size:15px;letter-spacing:2px}
+.hero .bar{width:64px;height:2px;background:var(--gold);margin:44px 0 26px}
+.hero h1{font-size:clamp(44px,5.4vw,78px);font-weight:800;line-height:1.1}
+.hero p{font-size:19px;color:#d9cbbb;font-weight:300;max-width:34ch;margin:22px 0 36px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .line{height:1px;background:linear-gradient(90deg,transparent,var(--gold));margin-top:56px;max-width:520px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.about .ph{position:relative}
+.about .ph img{width:100%;aspect-ratio:1/1.05;object-fit:cover;border:1px solid var(--line)}
+.role{border-inline-start:3px solid var(--copper);padding-inline-start:20px;margin-top:30px}
+.role p{margin:6px 0 0;color:var(--mute);font-size:17px}
+
+/* serve */
+.serve{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.sv{background:var(--beige);border-top:2px solid var(--copper);padding:26px 20px;transition:transform .3s,box-shadow .3s}
+.sv:hover{transform:translateY(-6px);box-shadow:0 20px 40px #2118160f}
+.sv svg{width:26px;height:26px;margin-bottom:14px}
+.sv p{margin:6px 0 0;color:var(--mute);font-size:14.5px;line-height:1.7}
+
+/* feature */
+.feat{background:var(--beige);text-align:center}
+.feat .q{color:var(--copper);font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.feat h2{font-size:clamp(30px,4.6vw,58px);max-width:18ch;margin:34px auto 0;line-height:1.25}
+.feat .u{width:200px;height:2px;background:var(--rust);margin:22px auto}
+.feat p{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight:300;margin:0}
+
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.tr{background:var(--beige);border-bottom:2px solid var(--copper);padding:34px 32px}
+.tr .n{font-size:46px;font-weight:300;color:var(--copper);line-height:1;margin-bottom:22px}
+.tr ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.tr li{display:flex;gap:10px;color:var(--mute)}
+.tr li::before{content:"";width:6px;height:6px;background:var(--ink);margin-top:11px;flex:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:50px;border-bottom:1px solid var(--line);padding-bottom:40px}
+.stp .num{width:56px;height:56px;display:grid;place-items:center;background:var(--dark);color:#fff;font-weight:800;font-size:20px;margin-bottom:18px}
+.stp:last-child .num{background:var(--copper)}
+.stp p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.req{margin-top:34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.req small{color:var(--mute)}
+
+/* designers */
+.des{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.des ol{list-style:none;padding:0;margin:26px 0 0;counter-reset:d}
+.des li{padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--mute)}
+.des li b{color:var(--ink);font-weight:800}
+.des li::before{counter-increment:d;content:counter(d) ". ";font-weight:800;color:var(--ink)}
+.des img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.pl{background:var(--beige);border-top:2px solid #8b7e72;padding:36px}
+.pl.paid{background:#f0e4d3;border-top-color:var(--copper)}
+.pl h3{font-size:22px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--rust);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:4px}
+.price{font-size:clamp(30px,3.6vw,40px);color:var(--copper);font-weight:800;margin:14px 0 6px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.price .alt{font-size:16px;color:var(--mute);font-weight:600}
+.pl ul{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:10px}
+.pl li{display:flex;gap:10px}
+.pl li::before{content:"";width:6px;height:6px;background:var(--ink);margin-top:11px;flex:none}
+
+/* marketing services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.sc{background:var(--beige);padding:26px}
+.sc h3{display:flex;gap:10px;align-items:center;font-size:18px}
+.sc h3 svg{width:22px;height:22px;flex:none}
+.sc p{margin:8px 0 0;color:var(--mute);font-size:15px}
+
+/* factories */
+.fac{background:var(--beige)}
+.facg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.facg>div{padding:10px 0}
+.facg .big{font-size:clamp(64px,9vw,112px);font-weight:800;line-height:1}
+.facg .r{border-inline-start:1px solid #d6c7b2;padding-inline-start:44px}
+.facg .r>div{padding:22px 0;border-bottom:1px solid #d6c7b2}
+.facg .r>div:last-child{border:0}
+.facg .r p{margin:6px 0 0;color:var(--mute)}
+
+/* fees */
+.fees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
+.fee{text-align:center;padding:10px 20px;border-inline-start:1px solid var(--line)}
+.fee:first-child{border:0}
+.fee b{display:block;font-size:clamp(44px,6vw,72px);font-weight:200;line-height:1.1}
+.fee h3{color:var(--copper);margin-top:12px}
+.fee p{margin:6px 0 0;color:var(--mute);font-size:15px}
+
+/* community */
+.com{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.com img{width:100%;aspect-ratio:1/1.05;object-fit:cover}
+.com .it{margin-top:26px}
+.com .it h3{color:var(--copper);font-size:21px}
+.com .it p{margin:6px 0 0;color:var(--mute)}
+
+/* final */
+.final{background:var(--dark);color:#fff;text-align:center}
+.final .brand{color:var(--gold);font-weight:800;letter-spacing:2px}
+.final h2{font-size:clamp(36px,5.6vw,70px);margin-top:18px}
+.final p{color:#d9cbbb;font-weight:300;font-size:19px;max-width:46ch;margin:18px auto 0}
+.final .bar{width:90px;height:2px;background:var(--gold);margin:34px auto}
+.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.final .contact{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:42px;font-size:clamp(18px,2.2vw,26px);font-weight:700}
+.final .contact a{text-decoration:none;direction:ltr}
+footer{background:#170f0d;color:#a89888;font-size:13px;text-align:center;padding:22px}
+
+/* modal */
+.mod{position:fixed;inset:0;z-index:60;background:#000b;display:none;place-items:center;padding:16px;overflow:auto}
+.mod.on{display:grid}
+.mbox{background:var(--cream);width:min(520px,100%);padding:30px;position:relative}
+.mbox .x{position:absolute;top:12px;inset-inline-end:12px;width:42px;height:42px;border:0;background:var(--beige);font-size:22px;cursor:pointer}
+.mbox h3{font-size:24px}
+form{display:grid;gap:14px;margin-top:18px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,select,textarea{font:16px Cairo,sans-serif;padding:10px 14px;min-height:50px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;border-radius:2px}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:var(--rust);font-weight:700;margin:0;min-height:1em;font-size:14px}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok.on{display:block}
+.ok b{display:block;font-size:22px;color:var(--copper);margin-bottom:8px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.panels img{transform:none}}
+
+@media(max-width:1000px){.serve{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{display:none}}
+@media(max-width:860px){
+ .hero{grid-template-columns:minmax(0,1fr);min-height:auto}.panels{order:0;height:56vh;min-height:360px}.hero .txt{padding:46px 22px 60px}
+ .about,.des,.com,.facg{grid-template-columns:minmax(0,1fr)}.facg .r{border:0;padding:20px 0 0}
+ .tracks,.plans,.svc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){.serve,.steps,.fees,.two{grid-template-columns:minmax(0,1fr)}.fee{border:0;border-top:1px solid var(--line);padding:26px 0}.fee:first-child{border:0}.panels{height:48vh}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="w">
+  <a class="logo" href="#top">لبسة<small>LBSA</small></a>
+  <div class="menu"><a href="#about">عن المنصة</a><a href="#serve">من نخدم</a><a href="#custom">تصميم خاص</a><a href="#plans">الباقات</a><a href="#community">المجتمع</a></div>
+  <a class="btn b-gold navcta" href="https://zeawwv.zid.store">سجلي الآن</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="panels">
+    <div><img src="img/hero1.jpg" alt="مانيكان خياطة في مشغل"></div>
+    <div><img src="img/hero2.jpg" alt="عميلة بعباءة عنابية"></div>
+    <div><img src="img/hero3.jpg" alt="عميلة بفستان ساتان نحاسي"></div>
+  </div>
+  <div class="txt">
+    <span class="brand">لبسة · LBSA</span>
+    <div class="bar"></div>
+    <h1>لكل قصة .. لبسة</h1>
+    <p>وفرنا وقتك وجهدك، يهمنا ذوقك وراحتك معنا.</p>
+    <div class="ctas"><a class="btn b-gold" href="https://zeawwv.zid.store">سجلي الآن</a><button class="btn b-ln" type="button" data-open>اطلبي تصميم خاص</button></div>
+    <div class="line"></div>
+  </div>
+</header>
+
+<section class="band" id="about"><div class="w about">
+  <div class="ph rv"><img src="img/muse.jpg" alt="مساحة عرض أنيقة لمصممة" loading="lazy"></div>
+  <div class="rv">
+    <span class="kick">عن المنصة</span>
+    <h2>وش يقدم لبسة؟</h2>
+    <p class="lead">متجر إلكتروني متكامل يجمع صناع الأزياء وموردي الأقمشة والخياطين والعارضين والمستهلكين في وجهة واحدة.</p>
+    <div class="role"><h3>دورنا الأساسي</h3><p>توفير الوقت والجهد وتقليل التكاليف للوصول الذكي لصنّاع العبايات والفساتين وعارضات الأزياء.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="serve" style="padding-top:0"><div class="w">
+  <div class="rv"><span class="kick">منظومة متكاملة</span><h2>من نخدم في لبسة؟</h2></div>
+  <div class="serve">
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="#93602f"><path d="M7 8V7a5 5 0 0 1 10 0v1h3l-1 13H5L4 8zm2 0h6V7a3 3 0 0 0-6 0z"/></svg><h3>الزبائن أو الأفراد أو التجار</h3><p>شراء فساتين وعبايات جاهزة أو تفصيل خاص.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="#93602f"><path d="M14 3l7 7-9 9H5v-7zM4 20h16v2H4z"/></svg><h3>المصممات والبراندات</h3><p>عميلات جدد باشتراك ثابت وبمزايا، أو اشتراك مجاني بعمولات.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="none" stroke="#93602f" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/></svg><h3>المصانع والخياطون</h3><p>حضور مباشر أمام صناع الأزياء وتسويق مستمر.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="#93602f"><path d="M4 7h4l2-3h4l2 3h4v13H4zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><h3>عارضات الأزياء</h3><p>فرص ظهور وتعاون احترافي مع البراندات.</p></div>
+    <div class="sv rv"><svg viewBox="0 0 24 24" fill="#93602f"><path d="M9 4h6v3h4v14H5V7h4zm2 0v3h2V4zm1 7l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></svg><h3>إنشاء البراند وتشغيله وإدارته</h3><p>تأسيس البراند من الفكرة إلى الإطلاق.</p></div>
+  </div>
+</div></section>
+
+<section class="band feat"><div class="w rv">
+  <div class="q">وش يميز لبسة؟</div>
+  <h2>صناع الأناقة والموضة والوجوه الإعلامية في مكان واحد</h2>
+  <div class="u"></div>
+  <p>لقاءات دورية في قهوتنا، وورش عمل، وظهور رقمي في البودكاست.</p>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="rv"><span class="kick">هيكلة المنصة</span><h2>مسارات العمل داخل التطبيق</h2></div>
+  <div class="tracks">
+    <div class="tr rv"><div class="n">01</div><h3>التصميم والإلهام</h3><ul><li>المصممات والبراندات</li><li>أحدث التصاميم</li><li>لبسة المشاهير</li></ul></div>
+    <div class="tr rv"><div class="n">02</div><h3>التنفيذ والإنتاج</h3><ul><li>مصانع الأقمشة</li><li>خياطة وتفصيل</li><li>عارضات الأزياء</li></ul></div>
+    <div class="tr rv"><div class="n">03</div><h3>المجتمع والشراكات</h3><ul><li>قهوتنا وبودكاست لبسة</li><li>مجلسنا للمصممات</li><li>الرعايات الاستراتيجية</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="custom" style="padding-top:0"><div class="w">
+  <div class="rv"><span class="kick">رحلة العميلة</span><h2>طلب تصميم خاص في 4 خطوات</h2></div>
+  <div class="steps">
+    <div class="stp rv"><div class="num">1</div><h3>رفع طلب من قبل المستفيدة</h3><p>وصف التصميم وإرفاق صورة وتحديد المقاس والميزانية.</p></div>
+    <div class="stp rv"><div class="num">2</div><h3>توجيه الطلب لمقدّم الخدمة</h3><p>وصول الطلب فورًا للمصممات والبراندات المسجلة.</p></div>
+    <div class="stp rv"><div class="num">3</div><h3>اختيار المصممة من المنصة</h3><p>استعراض عروض المصممات الراغبات واختيار الأنسب.</p></div>
+    <div class="stp rv"><div class="num">4</div><h3>التنفيذ والمتابعة</h3><p>تواصل مباشر عبر المنصة ومتابعة حالة الطلب.</p></div>
+  </div>
+  <div class="req rv"><button class="btn b-dark" type="button" data-open>ارفعي طلبك الآن</button><small>رسوم رفع الطلب 24 ريال فقط</small></div>
+</div></section>
+
+<section class="band" style="background:var(--beige)"><div class="w des">
+  <div class="rv">
+    <span class="kick">انضمي كمصممة</span>
+    <h2>للمصممات والبراندات</h2>
+    <ol>
+      <li><b>التسجيل:</b> إكمال ملف البراند والبيانات بسهولة.</li>
+      <li><b>الظهور:</b> التواجد ضمن الخيارات المتاحة للعميلات.</li>
+      <li><b>استقبال الطلبات:</b> طلبات واضحة بالمقاسات والميزانية.</li>
+      <li><b>قبول التنفيذ:</b> بدء التواصل الفوري دون أي عمولة.</li>
+    </ol>
+  </div>
+  <img class="rv" src="img/abaya.jpg" alt="عارضة بعباءة مطرزة" loading="lazy">
+</div></section>
+
+<section class="band" id="plans"><div class="w">
+  <div class="rv"><span class="kick">خطط الانضمام</span><h2>باقات المنصة للمصممات والبراندات</h2></div>
+  <div class="plans">
+    <div class="pl rv"><h3>الاشتراك المجاني</h3><div class="price">0 ريال سعودي</div>
+      <ul><li>إنشاء ملف تعريفي أساسي للمنشأة</li><li>إضافة بيانات التواصل ومجالات الخدمات</li><li>الظهور ضمن خيارات البحث الأولية</li><li>إمكانية الترقية في أي وقت</li></ul>
+      <a class="btn b-dark" href="https://zeawwv.zid.store">ابدئي مجانًا</a></div>
+    <div class="pl paid rv"><h3>الاشتراك المدفوع <span class="chip">لمدة 11 شهر</span></h3><div class="price">390 ريال شهريًا <span class="alt">أو 2,990 ريال دفعة واحدة</span></div>
+      <ul><li>استقبال الطلبات الخاصة مباشرة من العميلات</li><li>حملة ومحتوى تسويقي احترافي شهري</li><li>أولوية الظهور في البودكاست والمقاطع المرئية</li><li>دعوات حصرية للقاء «قهوتنا» ومجلس المصممات</li></ul>
+      <a class="btn b-dark" href="https://zeawwv.zid.store" style="background:var(--copper)">اشتركي الآن</a></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="w">
+  <div class="rv"><span class="kick">قيمة مضافة للمشتركات</span><h2>الخدمات التسويقية ضمن الباقة</h2><p class="lead">تتيح للمستفيدة خدمة واحدة كل شهر من الخدمات التالية:</p></div>
+  <div class="svc">
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="#93602f"><path d="M3 10v4h3l5 4V6L6 10zm13-3v10l4 2V5z"/></svg>حملة إعلانية شهرية</h3><p>إدارة كاملة على المنصة التي تختارينها.</p></div>
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="#93602f"><path d="M3 5h18v14H3zm2 2v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zm12-8v2h2V7zm0 4v2h2v-2zm0 4v2h2v-2zM9 7v10h6V7z"/></svg>4 مقاطع مرئية شهريًا</h3><p>من الفكرة والسيناريو حتى الإنتاج النهائي.</p></div>
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="#93602f"><path d="M20 3l1 1-9 9-3 1 1-3zM4 20c2-1 3-4 6-5l1 1c-1 3-4 4-5 6z"/></svg>4 مواد تسويقية مكتوبة</h3><p>كتابة محتوى إعلاني احترافي شهريًا.</p></div>
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="#93602f"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm-2 5v5h1.5V8zm3-2v7h1.5V6z"/></svg>ظهور بالبحث والذكاء الاصطناعي</h3><p>تغذية مقالات لتعزيز الظهور في ChatGPT وGemini.</p></div>
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="#93602f"><path d="M12 2l3 7h-6zM5 22l4-11h6l4 11h-3l-1-3H9l-1 3z"/></svg>تصميم شعارين احترافيين</h3><p>هوية بصرية مشمولة ضمن باقة المصممات.</p></div>
+    <div class="sc rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="#93602f" stroke-width="2.4"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>خصم 25% إضافي</h3><p>على أي خدمة تسويقية أو إعلانية إضافية.</p></div>
+  </div>
+</div></section>
+
+<section class="band fac"><div class="w facg">
+  <div class="rv"><span class="kick">اشتراك المصانع والخياطين</span><div class="big">249 ريال</div><p class="lead">اشتراك ثابت لمدة 3 أشهر كاملة للاستفادة من خدمات المنصة.</p></div>
+  <div class="r rv">
+    <div><h3>الموردون وأصحاب الجملة</h3><p>عرض الأقمشة والمنتجات وإبراز المصنعين لتلبية الطلبات التجارية.</p></div>
+    <div><h3>عارضات الأزياء (3 خطوات)</h3><p>التسجيل في المنصة، والظهور في القائمة، والتعاون المباشر مع البراندات.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w">
+  <div class="rv"><span class="kick">الشفافية المالية</span><h2>رسوم ثابتة وواضحة</h2></div>
+  <div class="fees">
+    <div class="fee rv"><b>24 ريال</b><h3>رفع طلب تصميم خاص</h3><p>تدفعه الزبونة عند إرسال الطلب</p></div>
+    <div class="fee rv"><b>124 ريال</b><h3>تسجيل عارضة الأزياء</h3><p>رسوم انضمام وظهور للعارضة</p></div>
+    <div class="fee rv"><b>249 ريال</b><h3>اشتراك المصانع والخياطين</h3><p>لمدة 3 أشهر شاملة الخدمات</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="community" style="padding-top:0"><div class="w com">
+  <div class="rv">
+    <span class="kick">أكثر من مجرد منصة طلبات</span>
+    <h2>مجتمع لبسة</h2>
+    <div class="it"><h3>لبسة المشاهير</h3><p>إطلالات المشاهير بعبايات مصممات المنصة مع إمكانية طلب تصميم مشابه.</p></div>
+    <div class="it"><h3>بودكاست لبسة</h3><p>لقاءات حوارية ملهمة تبرز قصص المصممات وتمنحهن ظهورًا إعلاميًا.</p></div>
+    <div class="it"><h3>مجلس المصممات ولقاء «قهوتنا»</h3><p>لقاءات دورية لتبادل الخبرات وبناء الشراكات المهنية.</p></div>
+  </div>
+  <img class="rv" src="img/silk.jpg" alt="قماش ساتان نحاسي" loading="lazy">
+</div></section>
+
+<section class="band final"><div class="w rv">
+  <div class="brand">لبسة · LBSA</div>
+  <h2>عالم الأزياء في مكان واحد</h2>
+  <p>انضمي إلى لبسة اليوم، سواء كنتِ عميلة أو مصممة أو براند أو مصنعًا أو عارضة أزياء. مكانكِ في لبسة.</p>
+  <div class="bar"></div>
+  <div class="cta"><a class="btn b-gold" href="https://zeawwv.zid.store">سجلي الآن</a><button class="btn b-ln" type="button" data-open>اطلبي تصميم خاص</button></div>
+  <div class="contact"><a href="tel:+966573520200">+966 57 352 0200</a><a href="mailto:info@dt1marketing.com">info@dt1marketing.com</a></div>
+</div></section>
+<footer>© 2026 لبسة · جميع الحقوق محفوظة</footer>
+
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-label="طلب تصميم خاص"><div class="mbox">
+  <button class="x" type="button" id="mx" aria-label="إغلاق">×</button>
+  <h3>طلب تصميم خاص</h3>
+  <form id="rf" novalidate>
+    <label>نوع القطعة<select id="rt"><option>عباية</option><option>فستان</option><option>جلابية</option><option>أخرى</option></select></label>
+    <label>وصف التصميم<textarea id="rd" placeholder="القصة، القماش، اللون، التطريز…"></textarea></label>
+    <label>صورة مرجعية (اختياري)<input type="file" id="ri" accept="image/*"></label>
+    <div class="two"><label>المقاس<input id="rs" placeholder="مثال: M أو الطول 140"></label><label>الميزانية (ريال)<input id="rb" inputmode="numeric" placeholder="مثال: 800"></label></div>
+    <div class="two"><label>الاسم<input id="rn" autocomplete="name"></label><label>الجوال<input id="rp" type="tel" dir="ltr" placeholder="05xxxxxxxx"></label></div>
+    <p class="err" id="re" role="alert"></p>
+    <button class="btn b-dark" type="submit">متابعة للدفع · 24 ريال</button>
+  </form>
+  <div class="ok" id="ok"><b>تم استلام طلبك</b><p style="color:var(--mute);margin:0 0 18px">الخطوة التالية: دفع رسوم الطلب، ثم يوصل للمصممات المسجلات.</p><a class="btn b-gold" href="https://zeawwv.zid.store">ادفعي 24 ريال</a></div>
+</div></div>
+
+<script>
+{
+document.body.classList.add('loaded');
+const nav=document.getElementById('nav');const sc=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',sc,{passive:true});sc();
+const mod=document.getElementById('mod'),f=document.getElementById('rf'),ok=document.getElementById('ok'),er=document.getElementById('re');
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{mod.classList.add('on');f.style.display='';ok.classList.remove('on')}));
+document.getElementById('mx').onclick=()=>mod.classList.remove('on');
+mod.addEventListener('click',e=>{if(e.target===mod)mod.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')mod.classList.remove('on')});
+const v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();
+ if(!v('rd')){er.textContent='اكتبي وصف التصميم.';return}
+ if(!/^05\d{8}$/.test(v('rp').replace(/\s/g,''))){er.textContent='رقم الجوال لازم يبدأ بـ 05 ويتكون من 10 أرقام.';return}
+ er.textContent='';f.style.display='none';ok.classList.add('on')});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
