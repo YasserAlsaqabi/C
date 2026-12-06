@@ -171,6 +171,62 @@ textarea{min-height:90px;resize:vertical}
 .ok.on{display:block}
 .ok b{display:block;font-size:22px;color:var(--copper);margin-bottom:8px}
 
+/* marquee */
+.mq{background:var(--copper);color:#fff;overflow:hidden;border-block:1px solid #ffffff22}
+.mq .tr{display:flex;width:max-content;padding:14px 0}
+.mq span{font-size:17px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:34px;padding-inline-end:34px}
+.mq span::after{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--gold)}
+@media(prefers-reduced-motion:no-preference){.mq .tr{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(50%)}}}
+/* shop categories */
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.cat{position:relative;aspect-ratio:3/4.2;overflow:hidden;text-decoration:none;color:#fff;background:var(--dark2);display:block}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+.cat:hover img{transform:scale(1.07)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,#211816e6)}
+.cat .t{position:absolute;inset:auto 16px 16px;z-index:1}
+.cat .t b{display:block;font-size:19px;font-weight:800}
+.cat .t small{color:#e9dccb;font-size:13px}
+.cat .soon{position:absolute;top:12px;inset-inline-start:12px;z-index:1;background:#ffffffe6;color:var(--dark);font-size:12px;font-weight:800;padding:3px 10px}
+.cat svg{position:absolute;inset:0;width:100%;height:100%}
+/* builder */
+.bld{background:var(--dark);color:#fff}
+.bld .lead{color:#d9cbbb}
+.bgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;margin-top:40px}
+.stagebox{position:relative;aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%,#3a2c27,#211816 70%);border:1px solid #ffffff14;display:grid;place-items:center;overflow:hidden}
+.stagebox::before{content:"";position:absolute;bottom:8%;left:50%;transform:translateX(-50%);width:60%;height:5%;border-radius:50%;background:#00000066;filter:blur(8px)}
+#sil{width:62%;height:auto;position:relative;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+#sil .body{transition:fill .6s}
+.stagebox .lbl{position:absolute;top:16px;inset-inline-start:16px;font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px}
+.opts h3{font-size:15px;color:var(--gold);margin:22px 0 10px;font-weight:700}
+.opts h3:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border:1px solid #ffffff33;background:transparent;color:#fff;font:600 15px Cairo,sans-serif;cursor:pointer;transition:all .25s}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer;box-shadow:inset 0 0 0 3px var(--dark);transition:transform .2s}
+.sw button.on{border-color:var(--gold);transform:scale(1.08)}
+.sum{margin-top:26px;padding:18px 20px;border:1px solid #ffffff1f;background:#ffffff08;font-size:16px;color:#e9dccb}
+.sum b{color:#fff}
+.bld .btn{margin-top:18px}
+/* fabrics */
+.fabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.fab{aspect-ratio:1;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:16px;color:#fff}
+.fab b{position:relative;z-index:1;font-size:18px}
+.fab small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.fab::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#0007)}
+.f1{background:linear-gradient(115deg,#7a2e1c 0%,#c4693f 25%,#f0b48a 33%,#a8492a 45%,#6d2616 60%,#c26a40 75%,#7a2e1c 100%);background-size:200% 200%}
+.f2{background:repeating-linear-gradient(45deg,#1f1a1a 0 2px,#2a2322 2px 4px)}
+.f3{background:radial-gradient(circle at 30% 30%,#f3e4e6,#d9b8bd 60%,#c69aa1);}
+.f3::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,#ffffff33 0 10px,transparent 10px 26px)}
+.f4{background:#e9dccb;background-image:radial-gradient(circle,#c9a06a 1.5px,transparent 2px),radial-gradient(circle,#b8915e 1px,transparent 1.5px);background-size:18px 18px,9px 9px;background-position:0 0,4px 4px}
+.f4 b,.f4 small{color:var(--dark)}.f4::after{background:linear-gradient(transparent 50%,#ffffff99)}
+@media(prefers-reduced-motion:no-preference){.f1{animation:sh 7s ease-in-out infinite alternate}@keyframes sh{to{background-position:100% 100%}}
+ .panels img{animation:kb 18s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.08) translateY(-2%)}}
+ #sil{animation:sway 6s ease-in-out infinite}@keyframes sway{50%{transform:rotate(-1.2deg) translateY(-4px)}}}
+@media(max-width:1000px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.bgrid{grid-template-columns:minmax(0,1fr)}.fabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stagebox{max-width:420px;margin:0 auto;width:100%}}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.panels img{transform:none}}
@@ -188,7 +244,7 @@ textarea{min-height:90px;resize:vertical}
 
 <nav id="nav"><div class="w">
   <a class="logo" href="#top">لبسة<small>LBSA</small></a>
-  <div class="menu"><a href="#about">عن المنصة</a><a href="#serve">من نخدم</a><a href="#custom">تصميم خاص</a><a href="#plans">الباقات</a><a href="#community">المجتمع</a></div>
+  <div class="menu"><a href="#about">عن المنصة</a><a href="#shop">المتجر</a><a href="#design">صمّمي لبستك</a><a href="#custom">تصميم خاص</a><a href="#plans">الباقات</a><a href="#community">المجتمع</a></div>
   <a class="btn b-gold navcta" href="https://zeawwv.zid.store">سجلي الآن</a>
 </div></nav>
 
@@ -207,6 +263,8 @@ textarea{min-height:90px;resize:vertical}
     <div class="line"></div>
   </div>
 </header>
+
+<div class="mq" aria-hidden="true"><div class="tr" id="mqt"></div></div>
 
 <section class="band" id="about"><div class="w about">
   <div class="ph rv"><img src="img/muse.jpg" alt="مساحة عرض أنيقة لمصممة" loading="lazy"></div>
@@ -229,6 +287,17 @@ textarea{min-height:90px;resize:vertical}
   </div>
 </div></section>
 
+<section class="band" id="shop" style="padding-top:0"><div class="w">
+  <div class="rv"><span class="kick">متجر لبسة</span><h2>تسوّقي حسب اللي تبينه</h2><p class="lead">كل أقسام المتجر في مكان واحد، من المصممة إلى القماش إلى الخياطة.</p></div>
+  <div class="cats">
+    <a class="cat rv" href="https://zeawwv.zid.store"><img src="img/abaya.jpg" alt="" loading="lazy"><div class="t"><b>المصممات</b><small>عبايات وفساتين بتوقيع مصممات</small></div></a>
+    <a class="cat rv" href="https://zeawwv.zid.store"><img src="img/hero3.jpg" alt="" loading="lazy"><div class="t"><b>عارضات الأزياء</b><small>وجوه لعرض تصاميمك</small></div></a>
+    <a class="cat rv" href="https://zeawwv.zid.store"><img src="img/silk.jpg" alt="" loading="lazy"><span class="soon">قريبًا</span><div class="t"><b>مصانع الأقمشة</b><small>ساتان، كريب، شيفون</small></div></a>
+    <a class="cat rv" href="https://zeawwv.zid.store"><img src="img/hero1.jpg" alt="" loading="lazy"><span class="soon">قريبًا</span><div class="t"><b>خياطة وتفصيل</b><small>تفصيل على مقاسك</small></div></a>
+    <a class="cat rv" href="https://zeawwv.zid.store"><img src="img/muse.jpg" alt="" loading="lazy"><div class="t"><b>الشراكة والخدمات</b><small>شحن وتسويق وشراكات</small></div></a>
+  </div>
+</div></section>
+
 <section class="band feat"><div class="w rv">
   <div class="q">وش يميز لبسة؟</div>
   <h2>صناع الأناقة والموضة والوجوه الإعلامية في مكان واحد</h2>
@@ -242,6 +311,45 @@ textarea{min-height:90px;resize:vertical}
     <div class="tr rv"><div class="n">01</div><h3>التصميم والإلهام</h3><ul><li>المصممات والبراندات</li><li>أحدث التصاميم</li><li>لبسة المشاهير</li></ul></div>
     <div class="tr rv"><div class="n">02</div><h3>التنفيذ والإنتاج</h3><ul><li>مصانع الأقمشة</li><li>خياطة وتفصيل</li><li>عارضات الأزياء</li></ul></div>
     <div class="tr rv"><div class="n">03</div><h3>المجتمع والشراكات</h3><ul><li>قهوتنا وبودكاست لبسة</li><li>مجلسنا للمصممات</li><li>الرعايات الاستراتيجية</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band bld" id="design"><div class="w">
+  <div class="rv"><span class="kick" style="color:var(--gold)">جرّبي الحين</span><h2>صمّمي لبستك</h2><p class="lead">اختاري القطعة والقماش واللون، وشوفيها قدامك، ثم أرسليها للمصممات كطلب تصميم خاص.</p></div>
+  <div class="bgrid">
+    <div class="stagebox rv"><span class="lbl" id="slbl">عباية · كريب</span>
+      <svg id="sil" viewBox="0 0 200 400" aria-label="معاينة القطعة">
+        <defs>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+          <pattern id="lace" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2" fill="none" stroke="#fff" stroke-opacity=".35"/></pattern>
+          <clipPath id="cp"></clipPath>
+          <linearGradient id="chif" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>
+        </defs>
+        <circle cx="100" cy="32" r="16" fill="#e8cdb6"/>
+        <path d="M92 46h16v10H92z" fill="#e8cdb6"/>
+        <g id="shape"></g>
+        <rect id="fab" x="0" y="0" width="200" height="400" fill="none" clip-path="url(#cp)"/>
+        <g id="emb" fill="none" stroke="#e7c07a" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" opacity="0"></g>
+      </svg>
+    </div>
+    <div class="opts rv">
+      <h3>القطعة</h3><div class="chips" id="o-type"></div>
+      <h3>القماش</h3><div class="chips" id="o-fab"></div>
+      <h3>اللون</h3><div class="sw" id="o-col"></div>
+      <h3>التطريز</h3><div class="chips" id="o-emb"></div>
+      <div class="sum" id="sum"></div>
+      <button class="btn b-gold" type="button" id="sendDesign">اطلبي هذا التصميم</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:clamp(64px,9vw,120px)"><div class="w">
+  <div class="rv"><span class="kick">من مصانع المنصة</span><h2>أقمشة تحكي قصتك</h2></div>
+  <div class="fabs">
+    <div class="fab f1 rv"><b>ساتان<small>لمعة فخمة للسهرات</small></b></div>
+    <div class="fab f2 rv"><b>كريب<small>العباية الكلاسيكية</small></b></div>
+    <div class="fab f3 rv"><b>شيفون<small>خفة وانسيابية</small></b></div>
+    <div class="fab f4 rv"><b>دانتيل مطرّز<small>تفاصيل يدوية</small></b></div>
   </div>
 </div></section>
 
@@ -361,6 +469,36 @@ f.addEventListener('submit',e=>{e.preventDefault();
  if(!v('rd')){er.textContent='اكتبي وصف التصميم.';return}
  if(!/^05\d{8}$/.test(v('rp').replace(/\s/g,''))){er.textContent='رقم الجوال لازم يبدأ بـ 05 ويتكون من 10 أرقام.';return}
  er.textContent='';f.style.display='none';ok.classList.add('on')});
+const MQ=['عبايات سوداء','فساتين سهرة','جلابيات','عبايات ملونة','تطريز يدوي','فساتين ناعمة','قماش ساتان','تفصيل على المقاس','كريب ملكي','مصممات سعوديات'];
+const mqt=document.getElementById('mqt');if(mqt)mqt.innerHTML=[...MQ,...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
+const SH={
+ 'عباية':'<path class="body" d="M86 54 C70 58 58 66 52 82 L22 190 C20 196 26 200 32 196 L58 150 L50 372 C80 382 120 382 150 372 L142 150 L168 196 C174 200 180 196 178 190 L148 82 C142 66 130 58 114 54 Q100 64 86 54Z"/>',
+ 'فستان':'<path class="body" d="M88 54 C78 57 71 63 70 74 C70 100 74 128 78 150 C60 220 40 300 26 372 C70 388 130 388 174 372 C160 300 140 220 122 150 C126 128 130 100 130 74 C129 63 122 57 112 54 Q100 62 88 54Z"/><path class="body" d="M71 70 C62 80 56 110 52 162 L60 164 C64 122 70 100 76 88Z M129 70 C138 80 144 110 148 162 L140 164 C136 122 130 100 124 88Z"/>',
+ 'جلابية':'<path class="body" d="M86 54 C72 58 62 64 58 78 L40 168 C40 174 48 176 52 170 L66 120 L60 372 C86 380 114 380 140 372 L134 120 L148 170 C152 176 160 174 160 168 L142 78 C138 64 128 58 114 54 Q100 64 86 54Z"/>'
+};
+const EMB={'عباية':'<path d="M86 56 Q100 70 114 56 M58 150 L32 196 M142 150 L168 196 M52 372 C80 380 120 380 148 372"/>','فستان':'<path d="M88 56 Q100 66 112 56 M78 150 C92 157 108 157 122 150 M30 372 C70 386 130 386 170 372"/>','جلابية':'<path d="M86 56 Q100 72 114 56 M100 66 L100 140 M62 372 C86 378 114 378 138 372"/>'};
+const COL=[['أسود','#1c1716'],['عنابي','#6e1f24'],['نحاسي','#a5532c'],['بيج','#cdb79e'],['زيتي','#4f5a3c'],['كحلي','#1f2a44'],['وردي','#c98a92'],['أوف وايت','#efe6d8']];
+const FAB={'كريب':'none','ساتان':'url(#sheen)','شيفون':'url(#chif)','دانتيل':'url(#lace)'};
+const st={type:'عباية',fab:'كريب',col:0,emb:'بدون'};
+const mk=(id,arr,key)=>{const el=document.getElementById(id);el.innerHTML=arr.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;draw()})};
+mk('o-type',Object.keys(SH),'type');mk('o-fab',Object.keys(FAB),'fab');mk('o-emb',['بدون','تطريز ذهبي'],'emb');
+const oc=document.getElementById('o-col');oc.innerHTML=COL.map((c,i)=>`<button type="button" aria-label="${c[0]}" title="${c[0]}" data-i="${i}" style="background:${c[1]}"></button>`).join('');
+oc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.col=+b.dataset.i;draw()});
+function draw(){
+ const g=document.getElementById('shape');g.innerHTML=SH[st.type];g.querySelectorAll('.body').forEach(p=>p.setAttribute('fill',COL[st.col][1]));
+ document.getElementById('cp').innerHTML=SH[st.type];document.getElementById('fab').setAttribute('fill',FAB[st.fab]);
+ const em=document.getElementById('emb');em.innerHTML=EMB[st.type];em.style.opacity=st.emb==='بدون'?0:1;
+ document.querySelectorAll('#o-type button,#o-fab button,#o-emb button').forEach(b=>b.classList.toggle('on',[st.type,st.fab,st.emb].includes(b.dataset.v)));
+ oc.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.i===st.col));
+ document.getElementById('slbl').textContent=st.type+' · '+st.fab;
+ document.getElementById('sum').innerHTML=`تصميمك: <b>${st.type}</b> من قماش <b>${st.fab}</b> باللون <b>${COL[st.col][0]}</b>${st.emb==='بدون'?'':' مع <b>تطريز ذهبي</b>'}.`;
+}
+draw();
+document.getElementById('sendDesign').addEventListener('click',()=>{
+ const sel=document.getElementById('rt');[...sel.options].forEach((o,i)=>{if(o.text===st.type)sel.selectedIndex=i});
+ document.getElementById('rd').value=`${st.type} من قماش ${st.fab}، اللون ${COL[st.col][0]}${st.emb==='بدون'?'':'، مع تطريز ذهبي'}.`;
+ mod.classList.add('on');f.style.display='';ok.classList.remove('on');
+});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 }

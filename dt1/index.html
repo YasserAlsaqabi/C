@@ -6,72 +6,105 @@
 <title>DT1 · المشاريع</title>
 <meta property="og:title" content="DT1 للتسويق الرقمي · المشاريع">
 <meta property="og:description" content="لبسة · تستاهلها · محامينا">
-<meta name="theme-color" content="#0e0f12">
+<meta property="og:image" content="lebsa/img/hero3.jpg">
+<meta name="theme-color" content="#f6f1e9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e0f12;--card:#17191e;--line:#2a2d35;--mute:#9aa0ab;--acc:#ff5a3c}
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#2a1f1b;--mute:#7b6d63;--line:#e7dccd;--copper:#93602f;--gold:#c9a06a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:#f2f3f5;font:16px/1.7 Cairo,Tahoma,sans-serif;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Cairo,Tahoma,sans-serif;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;position:relative}
 a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding-inline:max(5vw,18px);width:100%}
-header{padding-block:clamp(40px,7vw,90px) 30px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:1px}
-.logo i{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;color:#fff}
-h1{font-size:clamp(36px,6vw,66px);font-weight:900;line-height:1.08;margin:36px 0 12px}
-header p{color:var(--mute);font-size:18px;margin:0;max-width:52ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:30px 70px}
-.card{position:relative;border-radius:24px;overflow:hidden;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .3s,border-color .3s;text-align:start;font:inherit;color:inherit}
-.card:hover{transform:translateY(-6px);border-color:#ffffff40}
-.card .bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s}
-.card:hover .bg{transform:scale(1.05)}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000000d9)}
-.card>*:not(.bg){position:relative;z-index:1}
-.card small{font-weight:700;color:#ffffffb0}
-.card h2{font-size:38px;font-weight:900;margin:4px 0 6px;line-height:1.1}
-.card p{margin:0;color:#ffffffc0;font-size:15px}
-.st{position:absolute!important;top:20px;inset-inline-start:20px;font-size:13px;font-weight:800;padding:6px 12px;border-radius:20px}
-.live{background:#1fa855;color:#fff}.soon{background:#ffffff1f;color:#fff;backdrop-filter:blur(6px)}
-.go{display:inline-flex;margin-top:16px;font-weight:800;font-size:15px;gap:6px}
-.c1 .bg{background-image:url(lebsa/img/hero3.jpg)}
-.c2 .bg{background:radial-gradient(circle at 30% 20%,#ff8a6b,#7a1f3d 60%,#2b0f1e)}
-.c3 .bg{background:radial-gradient(circle at 70% 20%,#5b7cff,#1b2a5e 60%,#0b1026)}
-.mark{position:absolute!important;top:50%;left:50%;transform:translate(-50%,-70%);font-size:110px;font-weight:900;color:#ffffff1a;line-height:1;pointer-events:none}
-.ov{position:fixed;inset:0;z-index:50;background:#000c;display:none;place-items:center;padding:20px}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:420px;height:420px;background:#ead8c1;top:-140px;inset-inline-end:-120px}
+.b2{width:360px;height:360px;background:#f0dfd5;bottom:-120px;inset-inline-start:-100px}
+@media(prefers-reduced-motion:no-preference){.b1{animation:fl 14s ease-in-out infinite alternate}.b2{animation:fl 18s ease-in-out -6s infinite alternate}@keyframes fl{to{transform:translate(40px,30px) scale(1.08)}}}
+.w{max-width:960px;margin:0 auto;padding-inline:max(5vw,20px);width:100%;position:relative;z-index:1}
+header{padding-block:clamp(40px,7vw,80px) 10px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mute)}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;letter-spacing:.5px}
+h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;margin:22px 0 6px;line-height:1.2}
+header p{color:var(--mute);margin:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";width:56px;height:1px;background:var(--gold)}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-block:44px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.3,.7,.2,1),box-shadow .35s;text-align:start;font:inherit;color:inherit;cursor:pointer;padding:0;opacity:0;transform:translateY(16px)}
+.in .card{opacity:1;transform:none}
+.card:nth-child(2){transition-delay:.08s}.card:nth-child(3){transition-delay:.16s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px #93602f1f}
+.thumb{height:170px;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform 1.2s}
+.card:hover .thumb img{transform:scale(1.06)}
+.mono{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:300;color:#fff9}
+.t2{background:linear-gradient(135deg,#d9b2a6,#b77f73)}
+.t3{background:linear-gradient(135deg,#b9b4a8,#7f7a70)}
+.body{padding:18px 20px 20px;display:grid;gap:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.body h2{font-size:22px;font-weight:800;margin:0}
+.body p{margin:0;color:var(--mute);font-size:14px}
+.st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.live{background:#e7f3ea;color:#22703d}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22a352}
+@media(prefers-reduced-motion:no-preference){.live::before{animation:pu 1.8s infinite}@keyframes pu{50%{box-shadow:0 0 0 5px #22a35233}}}
+.soon{background:#f3ece2;color:var(--copper)}
+.go{margin-top:10px;font-weight:700;font-size:14px;color:var(--copper)}
+.ov{position:fixed;inset:0;z-index:50;background:#2a1f1b66;backdrop-filter:blur(4px);display:none;place-items:center;padding:20px}
 .ov.on{display:grid}
-.box{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px 30px;text-align:center;width:min(440px,100%)}
-.box b{display:block;font-size:46px;font-weight:900;color:var(--acc)}
-.box h3{font-size:26px;margin:6px 0}
+.box{background:var(--card);border-radius:22px;padding:34px 28px;text-align:center;width:min(380px,100%);box-shadow:0 30px 60px #2a1f1b33}
+.box b{display:block;font-size:13px;color:var(--copper);font-weight:800;letter-spacing:1px}
+.box h3{font-size:28px;margin:8px 0 4px}
 .box p{color:var(--mute);margin:0 0 22px}
-.box button{min-height:50px;padding:0 26px;border-radius:12px;border:0;background:#fff;color:#0e0f12;font:800 16px Cairo,sans-serif;cursor:pointer}
-footer{margin-top:auto;border-top:1px solid #ffffff12;padding:20px 0;color:var(--mute);font-size:13px}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.card{min-height:320px}}
+.box button{min-height:46px;padding:0 26px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 15px Cairo,sans-serif;cursor:pointer}
+footer{margin-top:auto;text-align:center;padding:20px 0 26px;color:var(--mute);font-size:13px;position:relative;z-index:1}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+@media(max-width:760px){
+ .list{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:30px}
+ .card{flex-direction:row;align-items:stretch}
+ .thumb{height:auto;width:112px;flex:none}
+ .mono{font-size:40px}
+ .body{padding:14px 16px;align-content:center}
+ .body h2{font-size:19px}.go{margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="blob b1"></div><div class="blob b2"></div>
+
 <header><div class="w">
   <div class="logo"><i>DT1</i>DT1 للتسويق الرقمي</div>
   <h1>مشاريعنا</h1>
-  <p>اختر المشروع لاستعراض موقعه.</p>
+  <p>اختر المشروع لاستعراض موقعه</p>
+  <div class="orn">✦</div>
 </div></header>
 
-<main class="w grid">
-  <a class="card c1" href="lebsa/"><div class="bg"></div><span class="st live">متاح الآن</span><small>منصة أزياء</small><h2>لبسة</h2><p>لكل قصة .. لبسة</p><span class="go">ادخل الموقع ←</span></a>
-  <button class="card c2" type="button" data-soon="تستاهلها"><div class="bg"></div><span class="mark">ت</span><span class="st soon">قريبًا</span><small>مشروع قادم</small><h2>تستاهلها</h2><p>نعمل عليه حاليًا</p></button>
-  <button class="card c3" type="button" data-soon="محامينا"><div class="bg"></div><span class="mark">م</span><span class="st soon">قريبًا</span><small>مشروع قادم</small><h2>محامينا</h2><p>نعمل عليه حاليًا</p></button>
+<main class="w list" id="list">
+  <a class="card" href="lebsa/">
+    <div class="thumb"><img src="lebsa/img/abaya.jpg" alt="لبسة"></div>
+    <div class="body"><div class="top"><h2>لبسة</h2><span class="st live">متاح الآن</span></div><p>منصة الأزياء · لكل قصة .. لبسة</p><span class="go">استعرض الموقع ←</span></div>
+  </a>
+  <button class="card" type="button" data-soon="تستاهلها">
+    <div class="thumb t2"><span class="mono">ت</span></div>
+    <div class="body"><div class="top"><h2>تستاهلها</h2><span class="st soon">قريبًا</span></div><p>نعمل عليه حاليًا</p></div>
+  </button>
+  <button class="card" type="button" data-soon="محامينا">
+    <div class="thumb t3"><span class="mono">م</span></div>
+    <div class="body"><div class="top"><h2>محامينا</h2><span class="st soon">قريبًا</span></div><p>نعمل عليه حاليًا</p></div>
+  </button>
 </main>
 
-<footer><div class="w">© 2026 DT1 للتسويق الرقمي</div></footer>
+<footer>© 2026 DT1 للتسويق الرقمي</footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="box"><b>قريبًا</b><h3 id="nm"></h3><p>نعمل على هذا المشروع، وبيكون متاح قريبًا.</p><button type="button" id="cl">رجوع</button></div></div>
 <script>
 {
+requestAnimationFrame(()=>document.getElementById('list').classList.add('in'));
 const ov=document.getElementById('ov'),nm=document.getElementById('nm');
 document.querySelectorAll('[data-soon]').forEach(b=>b.addEventListener('click',()=>{nm.textContent=b.dataset.soon;ov.classList.add('on')}));
 document.getElementById('cl').onclick=()=>ov.classList.remove('on');
 ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')ov.classList.remove('on')});
 }
 </script>
 </body>
