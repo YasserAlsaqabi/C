@@ -41,13 +41,12 @@ main{position:relative;z-index:2}
 .cta:hover{box-shadow:0 10px 30px #b9a0e655;transform:translateY(-2px)}
 .cta.ghost{background:transparent;color:var(--w);border:1px solid #ffffff40}
 
-/* scene counter */
-.counter{position:fixed;inset-inline-start:max(2vw,12px);top:50%;transform:translateY(-50%);z-index:30;display:grid;gap:8px}
-.counter a{display:block;width:4px;height:22px;border-radius:3px;background:#ffffff26;transition:all .3s}
-.counter a.on{background:var(--l);height:40px}
-.scene-no{padding:2px 12px;border-radius:20px;background:#0f0719cc;backdrop-filter:blur(8px);position:fixed;bottom:max(18px,env(safe-area-inset-bottom));inset-inline-start:max(2vw,14px);z-index:30;font-weight:900;direction:ltr;font-size:13px;color:var(--mute);letter-spacing:2px}
-.scene-no b{color:var(--w);font-size:20px}
-
+/* floating logo mark */
+.emblem{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-start:max(2vw,14px);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;width:86px;height:86px;border-radius:50%;text-decoration:none;background:radial-gradient(circle at 50% 30%,#7a5fb0,#2a1b47 70%);border:1px solid #d9c7f566;box-shadow:0 14px 30px #0009,0 0 0 6px #b9a0e61a;line-height:1.1;transition:transform .4s}
+.emblem:hover{transform:rotate(-8deg) scale(1.05)}
+.emblem b{font-weight:1000;font-size:17px;color:var(--w)}
+.emblem span{direction:ltr;font-size:7px;letter-spacing:1.5px;font-weight:800;color:var(--l2);margin-top:3px}
+.emblem i{width:6px;height:6px;border-radius:50%;background:#ff4d6d;margin-bottom:4px;animation:rec 1.6s infinite}
 /* scenes */
 .scene{min-height:100svh;padding:120px 0 90px;display:flex;align-items:center;position:relative}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--l2);padding:4px 14px;border-radius:20px;border:1px solid #b9a0e64d;background:#b9a0e614}
@@ -222,7 +221,6 @@ h2.t span{color:var(--l)}
  .scene{padding:96px 0 70px}
  .g4{grid-template-columns:minmax(0,1fr)}
  .form{grid-template-columns:minmax(0,1fr);padding:22px}
- .counter{display:none}
  .goal .bd p{padding-inline-start:24px}
  .bar .cta{height:40px;padding:0 14px;font-size:14px}
  .ring{max-width:300px}
@@ -238,8 +236,7 @@ h2.t span{color:var(--l)}
   <a class="brand" href="#s1"><i aria-hidden="true"></i>تستاهلها</a>
   <a class="cta" href="#s10">سجّل منشأتك</a>
 </header>
-<nav class="counter" id="counter" aria-label="المشاهد"></nav>
-<div class="scene-no" aria-hidden="true"><b id="sn">01</b> / 11</div>
+<a class="emblem" href="#s1" aria-label="تستاهلها، للأعلى"><i aria-hidden="true"></i><b>تستاهلها</b><span>TASTAHILHA</span></a>
 
 <main>
 <!-- 01 -->
@@ -443,11 +440,9 @@ document.querySelectorAll('.c').forEach(c=>c.addEventListener('pointermove',e=>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-/* scene counter + moving light band */
-const scenes=[...document.querySelectorAll('.scene')],counter=document.getElementById('counter'),sn=document.getElementById('sn'),band=document.getElementById('band'),bar=document.getElementById('bar');
-counter.innerHTML=scenes.map((s,i)=>`<a href="#${s.id}" aria-label="المشهد ${i+1}"></a>`).join('');
-const dots=[...counter.children];
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=scenes.indexOf(e.target);dots.forEach((d,k)=>d.classList.toggle('on',k===i));sn.textContent=String(i+1).padStart(2,'0');band.style.setProperty('--bx',e.target.dataset.band+'%')}}),{rootMargin:'-45% 0px -45% 0px'});
+/* moving light band */
+const scenes=[...document.querySelectorAll('.scene')],band=document.getElementById('band'),bar=document.getElementById('bar');
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)band.style.setProperty('--bx',e.target.dataset.band+'%')}),{rootMargin:'-45% 0px -45% 0px'});
 scenes.forEach(s=>sio.observe(s));
 addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>40),{passive:true});
 
