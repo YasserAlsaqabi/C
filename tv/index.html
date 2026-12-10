@@ -46,9 +46,9 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .cds{display:flex;gap:.8vw;justify-content:flex-start;margin-top:1.1vw}
 .cdc{display:flex;align-items:center;gap:.7vw;padding:.6vw 1vw .6vw 1.3vw;border-radius:1.1vw}
 .cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
-.cdc b{display:block;font-size:1.05em;font-weight:700;line-height:1.3}
+.cdc b{display:block;white-space:nowrap;font-size:1.05em;font-weight:700;line-height:1.3}
 .cdc b i{font-style:normal;color:var(--gold)}
-.cdc span{display:block;font-size:.85em;color:var(--mute);font-weight:500}
+.cdc span{display:block;font-size:.85em;color:var(--mute);font-weight:500;max-width:27vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard .mt{display:flex;align-items:center;gap:.6vw;white-space:nowrap}
 .mcard .s{font-weight:500;color:var(--mute);direction:ltr}
 .logo{width:2.4vw;height:2.4vw;border-radius:50%;background:#fff;display:inline-grid;place-items:center;overflow:hidden;color:#2442c2;font-weight:700;font-size:.45em;flex:none}
@@ -253,14 +253,14 @@ const CFG={
   idleArtMin:15,                      // بعد كم دقيقة بدون استخدام تتحول للوحة (0 = إيقاف)
   art:['art/1.jpg','art/2.jpg','art/3.jpg','art/4.jpg','art/5.jpg','art/6.jpg','art/7.jpg','art/8.jpg','art/9.jpg'],
   countdowns:[                       // العدّادات (التاريخ: سنة-شهر-يوم)
-    {t:'رحلة إسطنبول',d:'2027-01-10',e:'✈️',kind:'trip'},
-    {t:'ولادة حبيبتي',d:'2027-06-09',e:'👶',kind:'baby'}
+    {t:'رحلة إسطنبول',d:'2027-01-10',e:'✈️',kind:'trip',city:'إسطنبول',lat:41.0082,lng:28.9784,tz:'Europe/Istanbul',cur:'TRY',curName:'ليرة'},
+    {t:'حبيبتي',d:'2027-06-09',e:'👶',kind:'baby'}       // موعد الولادة المتوقع
   ],
   artEveryMin:10                      // كل كم دقيقة تتغير اللوحة
 };
 // ==============================================
 // ===== الإعدادات المحفوظة =====
-const SET=Object.assign({city:'بريدة',lat:26.3260,lng:43.9750,method:'UmmAlQura',h24:false,hijriAdj:0,timeOff:0,adhan:true,pre:true,night:true,idle:15},(()=>{try{return JSON.parse(localStorage.getItem('set'))||{}}catch(e){return {}}})());
+const SET=Object.assign({city:'بريدة',lat:26.3260,lng:43.9750,method:'UmmAlQura',h24:false,hijriAdj:0,timeOff:0,adhan:true,pre:true,night:true,idle:15,adhanSnd:true,preSnd:true},(()=>{try{return JSON.parse(localStorage.getItem('set'))||{}}catch(e){return {}}})());
 const saveSet=()=>{try{localStorage.setItem('set',JSON.stringify(SET))}catch(e){}};
 const NOW=()=>new Date(Date.now()+SET.timeOff*60000);
 const API='https://www.thesportsdb.com/api/v1/json/'+CFG.key+'/';
@@ -453,6 +453,11 @@ async function weather(){try{
   $('wx').textContent=Math.round(j.current.temperature_2m)+'° '+(WX[j.current.weather_code]||'')+' · بكرة '+Math.round(j.daily.temperature_2m_max[1])+'°';$('net').textContent='متصل'}catch(e){$('net').textContent=navigator.onLine?'متصل':'غير متصل'}}
 
 // ===== التنقل والطبقات =====
+// الأصوات: نغمة هادئة قبل الأذان، وتكبيرة عند دخول الوقت
+let AC=null;function chime(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const t=AC.currentTime;
+  [[659.25,0],[987.77,.45],[659.25,1.6],[987.77,2.05]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d+1.6);o.connect(g).connect(AC.destination);o.start(t+d);o.stop(t+d+1.7)})}catch(e){}}
+const TAKBIR=new Audio('sounds/takbir.mp3');TAKBIR.preload='auto';
+function takbir(){try{TAKBIR.currentTime=0;const p=TAKBIR.play();if(p&&p.catch)p.catch(()=>chime())}catch(e){chime()}}
 let preKey='';function toast(t){$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),60000)}
 let cur=null,alertKey='',alertAt=0,lastInput=Date.now(),lastFocus=null;
 const navItems=()=>[...document.querySelectorAll(cur==='all'?'#agrid .app':'#home .tile,#home .app')].filter(e=>e.offsetParent);
@@ -516,15 +521,15 @@ function tick(){
   $('zkIcon').setAttribute('d',morn?'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z':'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z');
   // تنبيه الأذان
   $('pK').textContent='الصلاة القادمة · '+SET.city;
-  const pre=n.t-now;if(SET.pre&&pre<=600000&&pre>590000&&preKey!==ymd(now)+n.k){preKey=ymd(now)+n.k;toast('باقي 10 دقائق على أذان '+pName(n.k,n.t))}
+  const pre=n.t-now;if(SET.pre&&pre<=600000&&pre>590000&&preKey!==ymd(now)+n.k){preKey=ymd(now)+n.k;toast('باقي 10 دقائق على أذان '+pName(n.k,n.t));if(SET.preSnd)chime()}
   document.body.classList.toggle('night',SET.night&&!cur&&(now>=new Date(p.isha.getTime()+3600000)||now<p.fajr));
-  for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(SET.adhan&&d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent=SET.city+' · '+fT(p[k])+' '+ap(p[k]);open('adhan')}}
+  for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(SET.adhan&&d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent=SET.city+' · '+fT(p[k])+' '+ap(p[k]);open('adhan');if(SET.adhanSnd)takbir()}}
   if(cur==='adhan'&&Date.now()-alertAt>10*60000)close();
   const nx=pName(n.k,n.t)+' '+inText(n.t-now),clk=fT(now);
   $('aMini').textContent='الصلاة القادمة: '+nx;$('aClk').textContent=clk;$('artClk').textContent=clk;$('lgClk').textContent=clk;$('msgClk').textContent=clk;
   $('artInfo').textContent='الصلاة القادمة: '+nx+' · OK للوحة التالية';
   buildOcc(now);if(now.getSeconds()===0||$('occT').textContent==='--')$('occT').textContent=occText(OCC[occI]);
-  hilCd(now);if(now.getSeconds()===0||!$('cds').innerHTML)renderCds(now);
+  hilCd(now);if(now.getSeconds()%8===0){cdRot++;renderCds(now)}else if(!$('cds').innerHTML)renderCds(now);
   if(!cur&&SET.idle&&Date.now()-lastInput>SET.idle*60000){open('art');lastInput=Date.now()}
 }
 
@@ -533,11 +538,26 @@ function cdMsg(c,n){
   if(c.kind==='trip')return n===0?'رحلة سعيدة، استمتعوا ✈️':n===1?'بكرة نطير! تأكدوا من الجوازات 🛂':n<=7?'الأسبوع هذا نطير، جهّزوا الشنط 🧳':n<=30?'قرّب الموعد، خططوا لأماكن الزيارة 🗺️':'العدّ بدأ، والرحلة تستاهل الانتظار 🌍';
   if(c.kind==='baby')return n===0?'اليوم يوم الفرحة 💗':n<=14?'قربت الفرحة، الله يتمم على خير 🤍':n<=60?'كل يوم أقرب لأحلى لقاء 🍼':'ننتظر قدومك بشوق 💗';
   return ''}
+// متابعة الحمل: [حجم البيبي, إيموجي] لكل أسبوع، ونصيحة + المطلوب حسب المرحلة (معلومات عامة)
+const PSIZE={4:['بذرة صغيرة','🌱'],5:['بذرة سمسم','🌱'],6:['حبة عدس','🌱'],7:['توتة','🫐'],8:['حبة توت','🫐'],9:['حبة كرز','🍒'],10:['فراولة','🍓'],11:['تينة','🫒'],12:['ليمونة صغيرة','🍋'],13:['ليمونة','🍋'],14:['ليمونة كبيرة','🍋'],15:['تفاحة','🍎'],16:['أفوكادو','🥑'],17:['رمانة','🍎'],18:['فلفل رومي','🫑'],19:['مانجو','🥭'],20:['موزة','🍌'],21:['جزرة','🥕'],22:['بابايا','🥭'],23:['جريب فروت','🍊'],24:['كوز ذرة','🌽'],25:['قرنبيط','🥦'],26:['خسّة','🥬'],27:['ملفوف','🥬'],28:['باذنجانة','🍆'],29:['قرعة صغيرة','🎃'],30:['كرنب كبير','🥬'],31:['جوز هند','🥥'],32:['كوسا كبيرة','🥒'],33:['أناناس','🍍'],34:['شمام','🍈'],35:['شمام كبير','🍈'],36:['خس روماني','🥬'],37:['بطيخة صغيرة','🍉'],38:['بطيخة صغيرة','🍉'],39:['بطيخة','🍉'],40:['بطيخة','🍉']};
+const PSTAGE=[[4,'الفوليك أسيد يوميًا مهم بهالمرحلة','أول زيارة للطبيبة وتأكيد الحمل'],[9,'وجبات صغيرة متكررة تخفف الغثيان','تحاليل الحمل الأولى (الدم والفصيلة)'],[11,'اشربي ماء كثير، 8 أكواب باليوم','سونار الأسابيع 11-14 حسب الطبيبة'],[15,'المشي الخفيف 20 دقيقة باليوم يفيد','زيارة المتابعة الشهرية'],[18,'النوم على الجنب الأيسر أريح','سونار الأعضاء المفصّل (18-22 أسبوع)'],[23,'خذي وجبة خفيفة صحية بين الوجبات','زيارة المتابعة الشهرية'],[24,'خففي السكريات والعصيرات','تحليل سكر الحمل (24-28 أسبوع)'],[29,'ارفعي رجولك وقت الراحة يخف التورم','المتابعة صارت كل أسبوعين'],[34,'خذي راحة أكثر خلال اليوم','جهّزوا شنطة المستشفى 🎒'],[36,'انتبهي لحركة البيبي يوميًا','مسحة الأسبوع 36 والمتابعة الأسبوعية'],[38,'خلّوا الشنطة والأوراق جاهزة عند الباب','متابعة أسبوعية، الفرحة قريبة 🤍']];
+let TRIP={},cdRot=0;
+async function loadTrip(){const c=CFG.countdowns.find(x=>x.kind==='trip');if(!c)return;
+  try{const j=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lng+'&current=temperature_2m,weather_code&timezone=auto');TRIP.wx=Math.round(j.current.temperature_2m)+'° '+(WX[j.current.weather_code]||'')}catch(e){}
+  try{const j=await getJSON('https://open.er-api.com/v6/latest/SAR');const r=j.rates&&j.rates[c.cur];if(r)TRIP.rate=r}catch(e){}
+  renderCds(NOW())}
 function renderCds(now){
   const t0=new Date(now);t0.setHours(0,0,0,0);
-  $('cds').innerHTML=CFG.countdowns.map(c=>{const [y,m,d]=c.d.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-t0)/864e5);
+  $('cds').innerHTML=CFG.countdowns.map(c=>{const [y,m,d]=c.d.split('-').map(Number),due=new Date(y,m-1,d),n=Math.round((due-t0)/864e5);
     if(n<0)return '';const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
-    return '<div class="cdc glass"><div class="em">'+c.e+'</div><div><b>'+esc(c.t)+' '+when+'</b><span>'+cdMsg(c,n)+'</span></div></div>'}).join('')}
+    let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)];
+    if(c.kind==='baby'){const days=280-n,wk=Math.max(4,Math.min(40,Math.floor(days/7)));const sz=PSIZE[wk]||PSIZE[40];let st=PSTAGE[0];for(const p of PSTAGE)if(wk>=p[0])st=p;
+      em=sz[1];title=esc(c.t)+' · الأسبوع <i>'+wk+'</i>';
+      subs=['حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ هالأسبوع: '+st[2]]}
+    if(c.kind==='trip'){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
+      subs=[cdMsg(c,n),c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];
+      if(TRIP.rate)subs.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال')}
+    return '<div class="cdc glass"><div class="em">'+em+'</div><div><b>'+title+'</b><span>'+subs[cdRot%subs.length]+'</span></div></div>'}).join('')}
 
 // ===== شاشة الإعدادات =====
 const CITIES=[['الرياض',24.7136,46.6753],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9930],['الرس',25.8694,43.4973],['جدة',21.5433,39.1728],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الأحساء',25.3830,49.5860],['الجبيل',27.0046,49.6460],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3000,42.7333],['جازان',16.8892,42.5511],['نجران',17.4933,44.1277],['الطائف',21.2703,40.4158],['الباحة',20.0129,41.4677],['ينبع',24.0890,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381]];
@@ -550,7 +570,9 @@ const OPTS=[
   {k:'hijriAdj',t:'تعديل التاريخ الهجري',v:()=>SET.hijriAdj?(SET.hijriAdj>0?'+':'')+SET.hijriAdj+' يوم':'بدون تعديل',ch:s=>SET.hijriAdj=Math.max(-2,Math.min(2,SET.hijriAdj+s))},
   {k:'timeOff',t:'الوقت المعروض',d:'لو ساعة الشاشة تختلف عن ساعة التلفزيون',v:()=>SET.timeOff?(SET.timeOff>0?'+':'')+SET.timeOff+' دقيقة':'مطابق للتلفزيون',ch:s=>SET.timeOff=Math.max(-60,Math.min(60,SET.timeOff+s))},
   {k:'adhan',t:'تنبيه وقت الأذان',v:()=>onOff(SET.adhan),ch:()=>SET.adhan=!SET.adhan},
+  {k:'adhanSnd',t:'صوت التكبير عند الأذان',d:'الله أكبر الله أكبر',v:()=>onOff(SET.adhanSnd),ch:()=>{SET.adhanSnd=!SET.adhanSnd;if(SET.adhanSnd)takbir()}},
   {k:'pre',t:'تنبيه قبل الأذان بـ 10 دقائق',v:()=>onOff(SET.pre),ch:()=>SET.pre=!SET.pre},
+  {k:'preSnd',t:'نغمة التذكير قبل الأذان',d:'نغمة هادئة قصيرة',v:()=>onOff(SET.preSnd),ch:()=>{SET.preSnd=!SET.preSnd;if(SET.preSnd)chime()}},
   {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
   {k:'idle',t:'تحويل للوحة الجدارية بعد',v:()=>SET.idle?SET.idle+' دقيقة بدون استخدام':'إيقاف',ch:s=>{const L=[0,5,10,15,30,60];SET.idle=L[(L.indexOf(SET.idle)+s+L.length)%L.length]}}];
 let setMode='main';
@@ -599,7 +621,7 @@ $('artIc').style.backgroundImage=ARTS[0];$('artIc').style.backgroundSize=CFG.art
 $('artS').textContent=CFG.art.length?CFG.art.length+' لوحات من عندنا':'نقشة السدو';
 setBg();loadApps();nextMsg();setInterval(nextMsg,20000);
 tick();setInterval(tick,1000);focusEl(document.querySelector('#tiles .tile'));
-render();weather();setInterval(weather,30*60000);
+render();weather();setInterval(weather,30*60000);loadTrip();setInterval(loadTrip,3*3600000);
 loadBadges();
 const c0=store.get('ev');if(!c0||Date.now()-c0.t>20*60000)loadMatches();
 setInterval(()=>{if(hilNext&&isLive(hilNext,new Date()))loadMatches()},5*60000);
