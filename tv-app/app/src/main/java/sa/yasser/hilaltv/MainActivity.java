@@ -72,6 +72,7 @@ public class MainActivity extends Activity {
                         boolean banner = d != null;
                         if (d == null) d = pm.getApplicationIcon(ai);
                         o.put("b", banner);
+                        o.put("sys", (ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0);
                         o.put("img", toB64(d, banner ? 320 : 144, banner ? 180 : 144));
                         out.put(o);
                     } catch (Exception e) { }
@@ -91,7 +92,26 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.1"; }
+        public String version() { return "1.2"; }
+
+        // جلب بيانات من الإنترنت بدون قيود المتصفح
+        @JavascriptInterface
+        public void httpGet(final int id, final String url) {
+            new Thread(() -> {
+                boolean ok = false; String body;
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
+                    c.setConnectTimeout(12000); c.setReadTimeout(15000);
+                    c.setRequestProperty("User-Agent", "BaitHubna/1.2");
+                    java.io.InputStream in = c.getResponseCode() < 400 ? c.getInputStream() : c.getErrorStream();
+                    ByteArrayOutputStream bo = new ByteArrayOutputStream(); byte[] buf = new byte[8192]; int n;
+                    while (in != null && (n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                    body = bo.toString("UTF-8"); ok = c.getResponseCode() < 400;
+                } catch (Exception e) { body = String.valueOf(e.getMessage()); }
+                final String js = "window.__httpCb&&__httpCb(" + id + "," + ok + "," + JSONObject.quote(body) + ")";
+                runOnUiThread(() -> web.evaluateJavascript(js, null));
+            }).start();
+        }
     }
 
     private static String toB64(Drawable d, int w, int h) {
