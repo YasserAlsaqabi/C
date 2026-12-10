@@ -6,12 +6,12 @@
 <title>بيت حبنا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g1:#3557e0;--g2:#2340c4;--g3:#1a2f9c;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.14);--mute:rgba(255,255,255,.7);--gold:#ffd56b;--win:#34d27b;--draw:#a9b4d6;--loss:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
-body{font-family:'Readex Pro','Cairo',sans-serif;color:#fff;font-size:1vw;background:radial-gradient(60vw 50vw at 35% 35%,rgba(110,140,255,.35) 0%,transparent 70%),linear-gradient(150deg,#3b5de8,#2c4bd4 50%,#2442c2);cursor:none}
+body{font-family:'Tajawal','Cairo',sans-serif;color:#fff;font-size:1vw;background:radial-gradient(60vw 50vw at 35% 35%,rgba(110,140,255,.35) 0%,transparent 70%),linear-gradient(150deg,#3b5de8,#2c4bd4 50%,#2442c2);cursor:none}
 body.mouse{cursor:default}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:1.3vw;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .mute{color:var(--mute)}
@@ -35,6 +35,12 @@ img{display:block}
 .chip svg{width:1.1vw;height:1.1vw}
 .hero{display:grid;grid-template-columns:1fr auto auto;gap:1.2vw;align-items:stretch;margin-top:1vw}
 .hero .clk{align-self:center}
+.cds{display:flex;gap:.8vw;justify-content:flex-start;margin-top:1.1vw}
+.cdc{display:flex;align-items:center;gap:.7vw;padding:.6vw 1vw .6vw 1.3vw;border-radius:1.1vw}
+.cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
+.cdc b{display:block;font-size:1.05em;font-weight:700;line-height:1.3}
+.cdc b i{font-style:normal;color:var(--gold)}
+.cdc span{display:block;font-size:.85em;color:var(--mute);font-weight:500}
 .mcard .mt{display:flex;align-items:center;gap:.6vw;white-space:nowrap}
 .mcard .s{font-weight:500;color:var(--mute);direction:ltr}
 .logo{width:2.4vw;height:2.4vw;border-radius:50%;background:#fff;display:inline-grid;place-items:center;overflow:hidden;color:#2442c2;font-weight:700;font-size:.45em;flex:none}
@@ -68,7 +74,7 @@ img{display:block}
   </div>
 
   <div class="hero">
-    <div class="clk"><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div></div>
+    <div class="clk"><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div><div class="cds" id="cds"></div></div>
     <div class="pray glass">
       <div class="k">الصلاة القادمة · بريدة</div>
       <div class="n"><span id="pN">--</span><b id="pT"></b></div>
@@ -218,6 +224,10 @@ const CFG={
   ],
   idleArtMin:15,                      // بعد كم دقيقة بدون استخدام تتحول للوحة (0 = إيقاف)
   art:['art/1.jpg','art/2.jpg','art/3.jpg','art/4.jpg','art/5.jpg','art/6.jpg','art/7.jpg','art/8.jpg','art/9.jpg'],
+  countdowns:[                       // العدّادات (التاريخ: سنة-شهر-يوم)
+    {t:'رحلة إسطنبول',d:'2027-01-10',e:'✈️',kind:'trip'},
+    {t:'ولادة حبيبتي',d:'2027-06-09',e:'👶',kind:'baby'}
+  ],
   artEveryMin:10                      // كل كم دقيقة تتغير اللوحة
 };
 // ==============================================
@@ -475,9 +485,20 @@ function tick(){
   $('aMini').textContent='الصلاة القادمة: '+nx;$('aClk').textContent=clk;$('artClk').textContent=clk;$('lgClk').textContent=clk;$('msgClk').textContent=clk;
   $('artInfo').textContent='الصلاة القادمة: '+nx+' · OK للوحة التالية';
   buildOcc(now);if(now.getSeconds()===0||$('occT').textContent==='--')$('occT').textContent=occText(OCC[occI]);
-  hilCd(now);
+  hilCd(now);if(now.getSeconds()===0||!$('cds').innerHTML)renderCds(now);
   if(!cur&&CFG.idleArtMin&&Date.now()-lastInput>CFG.idleArtMin*60000){open('art');lastInput=Date.now()}
 }
+
+// ===== العدّادات =====
+function cdMsg(c,n){
+  if(c.kind==='trip')return n===0?'رحلة سعيدة، استمتعوا ✈️':n===1?'بكرة نطير! تأكدوا من الجوازات 🛂':n<=7?'الأسبوع هذا نطير، جهّزوا الشنط 🧳':n<=30?'قرّب الموعد، خططوا لأماكن الزيارة 🗺️':'العدّ بدأ، والرحلة تستاهل الانتظار 🌍';
+  if(c.kind==='baby')return n===0?'اليوم يوم الفرحة 💗':n<=14?'قربت الفرحة، الله يتمم على خير 🤍':n<=60?'كل يوم أقرب لأحلى لقاء 🍼':'ننتظر قدومك بشوق 💗';
+  return ''}
+function renderCds(now){
+  const t0=new Date(now);t0.setHours(0,0,0,0);
+  $('cds').innerHTML=CFG.countdowns.map(c=>{const [y,m,d]=c.d.split('-').map(Number),n=Math.round((new Date(y,m-1,d)-t0)/864e5);
+    if(n<0)return '';const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
+    return '<div class="cdc glass"><div class="em">'+c.e+'</div><div><b>'+esc(c.t)+' '+when+'</b><span>'+cdMsg(c,n)+'</span></div></div>'}).join('')}
 
 // ===== الرسائل =====
 let msgI=0;function nextMsg(){const el=$('sub'),M=CFG.messages;if(!M.length)return;el.style.opacity=0;setTimeout(()=>{el.textContent=M[msgI++%M.length];el.style.opacity=1},800)}
