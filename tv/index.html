@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شاشة البيت - الهلال</title>
+<title>بيت حبنا</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--g1:#3557e0;--g2:#2340c4;--g3:#1a2f9c;--glass:rgba(255,255,255,.10);--glass2:rgba(255,255,255,.16);--line:rgba(255,255,255,.22);--mute:rgba(255,255,255,.72);--gold:#ffd56b;--win:#34d27b;--draw:#a9b4d6;--loss:#ff6b6b}
+:root{--g1:#3557e0;--g2:#2340c4;--g3:#1a2f9c;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);--line:rgba(255,255,255,.14);--mute:rgba(255,255,255,.7);--gold:#ffd56b;--win:#34d27b;--draw:#a9b4d6;--loss:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden}
-body{font-family:'Cairo',sans-serif;color:#fff;font-size:1vw;background:radial-gradient(70vw 60vw at 80% 0%,#4a6cf0 0%,transparent 60%),radial-gradient(60vw 50vw at 10% 100%,#1b2a8f 0%,transparent 65%),linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3));cursor:none}
+body{font-family:'Cairo',sans-serif;color:#fff;font-size:1vw;background:radial-gradient(60vw 50vw at 35% 35%,rgba(110,140,255,.35) 0%,transparent 70%),linear-gradient(150deg,#3b5de8,#2c4bd4 50%,#2442c2);cursor:none}
 body.mouse{cursor:default}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:1.4vw;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:1.3vw;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .mute{color:var(--mute)}
 img{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,27 +23,27 @@ img{display:block}
 
 <!-- ===== الشاشة الرئيسية ===== -->
 <style>
-#home{position:fixed;inset:0;padding:2.2vw 3vw 1.4vw;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:1.3vw}
+#home{position:fixed;inset:0;padding:2.6vw 4vw 1.4vw;display:grid;grid-template-rows:auto auto 1fr auto auto auto;gap:1.2vw}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
-.hi h1{font-size:2em;font-weight:800;line-height:1.3}
-.hi p{font-size:1.15em;color:var(--mute);font-weight:600}
-.chips{display:flex;gap:.8vw}
-.chip{display:flex;align-items:center;gap:.6vw;padding:.55vw 1.3vw;border-radius:3vw;font-weight:700;font-size:1.1em}
-.chip svg{width:1.3vw;height:1.3vw}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:2vw;align-items:center}
-.clk .t{font-size:8.6em;font-weight:800;line-height:1;direction:ltr;text-align:right;letter-spacing:-.02em}
-.clk .t small{font-size:.3em;font-weight:700;margin-left:.6vw}
-.clk .d{font-size:1.45em;font-weight:700;margin-top:.5vw}
-.pray{padding:1.3vw 1.8vw;justify-self:start;width:36vw}
-.pray .k{font-size:1.05em;color:var(--mute);font-weight:600}
-.pray .n{font-size:2.7em;font-weight:900;line-height:1.35}
-.pray .n b{direction:ltr;display:inline-block;margin-right:1vw}
-.pray .c{font-size:1.2em;font-weight:700}
-.prs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:1vw;padding:.6vw .4vw;border-radius:1vw;background:rgba(255,255,255,.08);border:1px solid var(--line)}
-.prs div{text-align:center;border-radius:.7vw;padding:.25vw 0}
-.prs span{display:block;font-size:.95em;color:var(--mute);font-weight:700}
-.prs b{font-size:1.3em;direction:ltr;display:block}
-.prs .on{background:rgba(255,255,255,.18)}.prs .on span{color:#fff}
+.hi h1{font-size:1.7em;font-weight:700;line-height:1.4}
+.hi p{font-size:1em;color:var(--mute);font-weight:500}
+.chips{display:flex;gap:.7vw}
+.chip{display:flex;align-items:center;gap:.5vw;padding:.4vw 1.1vw;border-radius:3vw;font-weight:600;font-size:.95em}
+.chip svg{width:1.1vw;height:1.1vw}
+.hero{display:grid;grid-template-columns:1fr auto;gap:2vw;align-items:center;margin-top:1vw}
+.clk .t{font-size:7em;font-weight:700;line-height:1;direction:ltr;text-align:right;letter-spacing:-.01em}
+.clk .t small{font-size:.3em;font-weight:600;margin-left:.5vw}
+.clk .d{font-size:1.25em;font-weight:600;margin-top:.6vw}
+.pray{padding:1.1vw 1.4vw;width:25vw}
+.pray .k{font-size:.9em;color:var(--mute);font-weight:500}
+.pray .n{font-size:1.9em;font-weight:800;line-height:1.5}
+.pray .n b{direction:ltr;display:inline-block;margin-right:.8vw}
+.pray .c{font-size:1em;font-weight:600}
+.prs{display:grid;grid-template-columns:repeat(5,1fr);margin-top:.8vw;padding:.4vw .3vw;border-radius:.9vw;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.prs div{text-align:center;border-radius:.6vw;padding:.15vw 0}
+.prs span{display:block;font-size:.8em;color:var(--mute);font-weight:600}
+.prs b{font-size:1em;font-weight:700;direction:ltr;display:block}
+.prs .on{background:rgba(255,255,255,.16)}.prs .on span{color:#fff}
 </style>
 <div id="home">
   <div class="top">
@@ -64,77 +64,64 @@ img{display:block}
     </div>
   </div>
 
-  <!-- الهلال + الدوري -->
+  <div></div>
+
+  <!-- صف الهلال -->
   <style>
-  .mid{display:grid;grid-template-columns:1.15fr 1fr;gap:1.3vw;min-height:0}
-  .hil{padding:1.3vw 1.8vw;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-  .hh{display:flex;justify-content:space-between;align-items:center}
-  .hh h2{font-size:1.4em;font-weight:800}
-  .tag{font-size:.95em;font-weight:700;padding:.15vw 1vw;border-radius:2vw;background:var(--glass2)}
+  .sec{font-size:1.05em;font-weight:700;color:var(--mute);margin-bottom:.7vw}
+  .hrow{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:1.1vw}
+  .mcard{display:flex;align-items:center;justify-content:space-between;padding:1vw 1.5vw}
+  .side{display:flex;align-items:center;gap:.8vw;font-size:1.25em;font-weight:700}
+  .side.away{flex-direction:row-reverse}
+  .mcard .side span{color:#fff;font-size:1em;font-weight:700}
+  .mcard .tag{display:inline-block;color:#fff}
+  .logo{width:3.4vw;height:3.4vw;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;color:var(--g3);font-weight:800;font-size:1.3em;flex:none}
+  .logo img{width:78%;height:78%;object-fit:contain}
+  .mm{text-align:center;line-height:1.35}
+  .mm .s{font-size:1.7em;font-weight:800;direction:ltr}
+  .mm .w{font-size:.95em;font-weight:600;color:var(--mute)}
+  .mm .cd{font-size:.9em;font-weight:700;color:var(--gold)}
+  .tag{display:inline-block;font-size:.8em;font-weight:700;padding:0 .8vw;border-radius:2vw;background:rgba(255,255,255,.14);margin-bottom:.2vw}
   .tag.live{background:#ff4d5e;animation:bl 1.4s infinite}
   @keyframes bl{50%{opacity:.5}}
-  .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1vw}
-  .tm{text-align:center}
-  .logo{width:5.6vw;height:5.6vw;margin:0 auto .4vw;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 .6vw 1.6vw rgba(0,0,0,.2);overflow:hidden;color:var(--g3);font-weight:900;font-size:2em}
-  .logo img{width:78%;height:78%;object-fit:contain}
-  .tm b{font-size:1.6em;font-weight:800}
-  .sc{text-align:center}
-  .sc .s{font-size:3.3em;font-weight:900;line-height:1;direction:ltr}
-  .sc .w{font-size:1.2em;font-weight:700}
-  .sc .cd{font-size:1.1em;font-weight:800;color:var(--gold)}
-  .form{display:flex;gap:.6vw;justify-content:center}
-  .fm{display:flex;align-items:center;gap:.45vw;background:rgba(0,0,0,.14);border-radius:2vw;padding:.25vw .5vw .25vw 1vw;font-weight:700;font-size:1em}
-  .fm i{font-style:normal;width:1.7vw;height:1.7vw;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.9em}
-  .fm img{width:1.5vw;height:1.5vw;object-fit:contain}
+  .rcard{display:flex;align-items:center;gap:.9vw;padding:1vw 1.2vw}
+  .rcard .logo{width:2.8vw;height:2.8vw}
+  .rcard b{display:block;font-size:1.1em;font-weight:700}
+  .rcard span{display:flex;align-items:center;gap:.4vw;font-size:.95em;color:var(--mute);font-weight:600}
+  .dot{width:.7vw;height:.7vw;border-radius:50%;display:inline-block}
   .W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--loss)}
-  .lg{padding:1.1vw 1.5vw;display:flex;flex-direction:column;min-height:0}
-  .lg .hh{margin-bottom:.4vw}
-  .rows{flex:1;overflow:hidden;min-height:0}
-  .day{font-size:.95em;font-weight:800;color:var(--gold);margin:.45vw 0 .1vw}
-  .row{display:grid;grid-template-columns:1fr 6.4vw 1fr;align-items:center;gap:.5vw;padding:.3vw 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700;font-size:1.08em}
-  .row .h,.row .a{display:flex;align-items:center;gap:.5vw}
-  .row .a{flex-direction:row-reverse}
-  .row img,.row .ph{width:1.7vw;height:1.7vw;object-fit:contain;flex:none}
-  .row .ph{border-radius:50%;background:rgba(255,255,255,.25)}
-  .row .c{text-align:center;direction:ltr;background:rgba(255,255,255,.12);border-radius:.6vw;padding:.05vw 0;white-space:nowrap}
-  .row.me{color:var(--gold)}
-  .empty{color:var(--mute);text-align:center;padding:2.5vw 0;font-weight:700}
   </style>
-  <div class="mid">
-    <div class="hil glass">
-      <div class="hh"><h2 id="hT">مباراة الهلال القادمة</h2><span class="tag" id="hC">...</span></div>
-      <div class="vs">
-        <div class="tm"><div class="logo" id="lH"></div><b id="nH">--</b></div>
-        <div class="sc"><div class="s" id="hS">VS</div><div class="w" id="hW">جاري التحميل...</div><div class="cd" id="hD"></div></div>
-        <div class="tm"><div class="logo" id="lA"></div><b id="nA">--</b></div>
+  <div>
+    <div class="sec">الهلال</div>
+    <div class="hrow" id="hrow">
+      <div class="glass tile mcard" tabindex="0" data-act="lg" data-row="0">
+        <div class="side"><div class="logo" id="lH"></div><span id="nH">--</span></div>
+        <div class="mm"><span class="tag" id="hC">...</span><div class="s" id="hS">VS</div><div class="w" id="hW">جاري التحميل...</div><div class="cd" id="hD"></div></div>
+        <div class="side away"><div class="logo" id="lA"></div><span id="nA">--</span></div>
       </div>
-      <div class="form" id="form"></div>
-    </div>
-    <div class="lg glass">
-      <div class="hh"><h2>دوري روشن هذا الأسبوع</h2><span class="mute" id="upd"></span></div>
-      <div class="rows" id="rows"><div class="empty">جاري تحميل المباريات...</div></div>
+      <div class="glass rcard" id="r0"></div><div class="glass rcard" id="r1"></div><div class="glass rcard" id="r2"></div>
     </div>
   </div>
 
   <!-- البلاطات -->
   <style>
-  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3vw}
-  .tile{display:flex;align-items:center;gap:1.1vw;padding:1.1vw 1.3vw;outline:none;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
-  .tile:focus,.tile.f{background:rgba(255,255,255,.22);box-shadow:0 0 0 .25vw #fff,0 1vw 2.4vw rgba(0,0,0,.25);transform:scale(1.04)}
-  .ic{width:3.6vw;height:3.6vw;border-radius:1vw;display:grid;place-items:center;flex:none;background:var(--glass2);border:1px solid var(--line);overflow:hidden}
-  .ic svg{width:1.9vw;height:1.9vw}
-  .ic.cal{background:linear-gradient(135deg,#59c3f5,#3a8ee8)}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1vw}
+  .tile{display:flex;align-items:center;gap:1vw;padding:.95vw 1.2vw;outline:none;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer}
+  .tile:focus{background:rgba(255,255,255,.2);box-shadow:0 0 0 .2vw #fff,0 .8vw 2vw rgba(0,0,0,.18);transform:scale(1.03)}
+  .ic{width:3vw;height:3vw;border-radius:.9vw;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);overflow:hidden}
+  .ic svg{width:1.6vw;height:1.6vw}
+  .ic.cal{background:linear-gradient(135deg,#5ccaf6,#3b90e9)}
   .ic.art{background-size:cover;background-position:center}
-  .tile b{display:block;font-size:1.35em;font-weight:800;line-height:1.35}
-  .tile span{display:block;font-size:1em;color:var(--mute);font-weight:600}
-  .hint{display:flex;justify-content:center;gap:.6vw;align-items:center;font-size:.95em;color:var(--mute);font-weight:600}
-  .key{border:1px solid var(--line);border-radius:.4vw;padding:0 .5vw;color:#fff;font-weight:700}
+  .tile b{display:block;font-size:1.15em;font-weight:700;line-height:1.4}
+  .tile span{display:block;font-size:.9em;color:var(--mute);font-weight:500}
+  .hint{display:flex;justify-content:center;gap:.6vw;align-items:center;font-size:.85em;color:var(--mute);font-weight:500}
+  .key{border:1px solid var(--line);border-radius:.4vw;padding:0 .5vw;color:#fff;font-weight:600}
   </style>
   <div class="tiles" id="tiles">
-    <div class="tile glass" tabindex="0" data-act="zk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path id="zkIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><b id="zkT">أذكار المساء</b><span>دقيقتين مع الذكر</span></div></div>
-    <div class="tile glass" tabindex="0" data-act="art"><div class="ic art" id="artIc"></div><div><b>اللوحة الجدارية</b><span id="artS">لوحات من عندنا</span></div></div>
-    <div class="tile glass" tabindex="0" data-act="occ"><div class="ic cal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b id="occT">--</b><span>OK للمناسبة التالية</span></div></div>
-    <div class="tile glass" tabindex="0" data-act="msg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><b>رسالة العائلة</b><span id="msgS"></span></div></div>
+    <div class="tile glass" tabindex="0" data-row="1" data-act="zk"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path id="zkIcon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div><b id="zkT">أذكار المساء</b><span>دقيقتين مع الذكر</span></div></div>
+    <div class="tile glass" tabindex="0" data-row="1" data-act="art"><div class="ic art" id="artIc"></div><div><b>اللوحة الجدارية</b><span id="artS">لوحات من عندنا</span></div></div>
+    <div class="tile glass" tabindex="0" data-row="1" data-act="occ"><div class="ic cal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b id="occT">--</b><span>OK للمناسبة التالية</span></div></div>
+    <div class="tile glass" tabindex="0" data-row="1" data-act="msg"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><b>رسالة العائلة</b><span id="msgS"></span></div></div>
   </div>
   <div class="hint"><span class="key">◄ ►</span>للتنقل<span class="key">OK</span>للفتح<span class="key">رجوع</span>للرئيسية</div>
 </div>
@@ -167,6 +154,19 @@ img{display:block}
 #art{background:#000}
 #art .pic{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s}
 #art .shade{position:absolute;inset:auto 0 0 0;height:24vh;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+#lg{background:linear-gradient(150deg,var(--g1),var(--g2) 60%,var(--g3))}
+.lgw{position:absolute;top:3vw;bottom:6vw;left:14vw;right:14vw;display:flex;flex-direction:column}
+.lgw h2{font-size:1.8em;font-weight:800}
+.rows{flex:1;overflow:hidden;min-height:0}
+.day{font-size:1em;font-weight:700;color:var(--gold);margin:.8vw 0 .2vw}
+.row{display:grid;grid-template-columns:1fr 8vw 1fr;align-items:center;gap:1vw;padding:.55vw 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:600;font-size:1.3em}
+.row .h,.row .a{display:flex;align-items:center;gap:.7vw}
+.row .a{flex-direction:row-reverse}
+.row img,.row .ph{width:2.2vw;height:2.2vw;object-fit:contain;flex:none}
+.row .ph{border-radius:50%;background:rgba(255,255,255,.25)}
+.row .c{text-align:center;direction:ltr;background:rgba(255,255,255,.12);border-radius:.6vw;white-space:nowrap}
+.row.me{color:var(--gold)}
+.empty{color:var(--mute);text-align:center;padding:3vw 0;font-weight:600}
 #msg{background:linear-gradient(160deg,var(--g1),var(--g3))}
 #msg .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 10vw}
 #msg p{font-size:4.4em;font-weight:900;line-height:1.5}
@@ -184,6 +184,11 @@ img{display:block}
 
 <div class="ov" id="art"><div class="pic" id="artA"></div><div class="pic" id="artB" style="opacity:0"></div><div class="shade"></div>
   <div class="mini"><span id="artInfo"></span><span class="t" id="artClk"></span></div></div>
+
+<div class="ov" id="lg"><div class="lgw">
+  <div class="zh" style="position:static;margin-bottom:1.4vw"><h2>دوري روشن هذا الأسبوع</h2><span class="mute" id="upd"></span></div>
+  <div class="rows" id="rows"><div class="empty">جاري تحميل المباريات...</div></div></div>
+  <div class="mini"><span>رجوع للرئيسية</span><span class="t" id="lgClk"></span></div></div>
 
 <div class="ov" id="msg"><div class="in"><p id="msgP"></p></div><div class="mini"><span>رسالة العائلة</span><span class="t" id="msgClk"></span></div></div>
 
@@ -347,14 +352,16 @@ function render(){
     logo($('lH'),badgeOf(m.idHomeTeam,m.strHomeTeam,m.strHomeTeamBadge),H);logo($('lA'),badgeOf(m.idAwayTeam,m.strAwayTeam,m.strAwayTeamBadge),A);
     $('hC').textContent=cn(m.strLeague);$('hC').className='tag';
     const when=DAYS[t.getDay()]+' '+t.getDate()+'/'+(t.getMonth()+1);
-    if(live){$('hT').textContent='الهلال الآن';$('hC').textContent='مباشر';$('hC').className='tag live';$('hS').textContent=(m.intAwayScore??0)+' - '+(m.intHomeScore??0);$('hW').textContent=cn(m.strLeague)}
-    else if(fut[0]===m){$('hT').textContent='مباراة الهلال القادمة';$('hS').textContent='VS';$('hW').textContent=when+' · '+fT(t)+' '+ap(t)}
-    else{$('hT').textContent='آخر مباراة للهلال';$('hS').textContent=m.intAwayScore+' - '+m.intHomeScore;$('hW').textContent=when}
+    if(live){$('hC').textContent='مباشر';$('hC').className='tag live';$('hS').textContent=(m.intAwayScore??0)+' - '+(m.intHomeScore??0);$('hW').textContent=cn(m.strLeague)}
+    else if(fut[0]===m){$('hS').textContent='VS';$('hW').textContent=when+' · '+fT(t)+' '+ap(t)}
+    else{$('hC').textContent='آخر مباراة';$('hS').textContent=m.intAwayScore+' - '+m.intHomeScore;$('hW').textContent=when}
   }else{$('nH').textContent=$('nA').textContent='';$('hW').textContent=loading||!EV.length?'جاري التحميل...':'لا توجد مباريات قريبة';$('hC').textContent='—'}
-  $('form').innerHTML=past.slice(-4).reverse().map(e=>{
+  const rs=past.slice(-3).reverse();
+  for(let i=0;i<3;i++){const el=$('r'+i),e=rs[i];if(!e){el.innerHTML='<div><b class="mute">—</b><span>آخر النتائج</span></div>';continue}
     const home=e.idHomeTeam===CFG.teamId,us=+(home?e.intHomeScore:e.intAwayScore),th=+(home?e.intAwayScore:e.intHomeScore);
-    const r=us>th?'W':us<th?'L':'D',opp=home?e.strAwayTeam:e.strHomeTeam;
-    return '<div class="fm"><i class="'+r+'">'+{W:'ف',D:'ت',L:'خ'}[r]+'</i>'+imgTag(badgeOf(home?e.idAwayTeam:e.idHomeTeam,opp,home?e.strAwayTeamBadge:e.strHomeTeamBadge))+esc(tn(opp))+' <span dir="ltr">'+us+'-'+th+'</span></div>'}).join('');
+    const r=us>th?'W':us<th?'L':'D',opp=home?e.strAwayTeam:e.strHomeTeam,t=evTime(e);
+    el.innerHTML='<div class="logo"></div><div><b>'+esc(tn(opp))+' <span style="display:inline;color:#fff" dir="ltr">'+us+'-'+th+'</span></b><span><i class="dot '+r+'"></i>'+{W:'فوز',D:'تعادل',L:'خسارة'}[r]+' · '+t.getDate()+'/'+(t.getMonth()+1)+'</span></div>';
+    logo(el.querySelector('.logo'),badgeOf(home?e.idAwayTeam:e.idHomeTeam,opp,home?e.strAwayTeamBadge:e.strHomeTeamBadge),tn(opp));}
   const from=new Date(now);from.setDate(from.getDate()-3);from.setHours(0,0,0,0);const to=new Date(now);to.setDate(to.getDate()+7);
   let list=EV.filter(e=>e.idLeague===CFG.leagueId&&evTime(e)>=from&&evTime(e)<=to).sort((a,b)=>evTime(a)-evTime(b));
   if(!list.length)list=EV.filter(e=>e.idLeague===CFG.leagueId&&evTime(e)>now).sort((a,b)=>evTime(a)-evTime(b)).slice(0,9);
@@ -410,6 +417,7 @@ document.addEventListener('keydown',e=>{
     if(ok)close();return;
   }
   if(L){e.preventDefault();focusTile(tileI+1)}else if(R){e.preventDefault();focusTile(tileI-1)}
+  else if(k==='ArrowUp'||c===38){e.preventDefault();focusTile(0)}else if(k==='ArrowDown'||c===40){e.preventDefault();if(tileI===0)focusTile(1)}
   else if(ok){e.preventDefault();act(tiles[tileI].dataset.act)}
 });
 $('adhan').addEventListener('click',()=>close());$('msg').addEventListener('click',()=>close());
@@ -432,7 +440,7 @@ function tick(){
   for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent='بريدة · '+fT(p[k])+' '+ap(p[k]);open('adhan')}}
   if(cur==='adhan'&&Date.now()-alertAt>10*60000)close();
   const nx=pName(n.k,n.t)+' '+inText(n.t-now),clk=fT(now);
-  $('aMini').textContent='الصلاة القادمة: '+nx;$('aClk').textContent=clk;$('artClk').textContent=clk;$('msgClk').textContent=clk;
+  $('aMini').textContent='الصلاة القادمة: '+nx;$('aClk').textContent=clk;$('artClk').textContent=clk;$('lgClk').textContent=clk;$('msgClk').textContent=clk;
   $('artInfo').textContent='الصلاة القادمة: '+nx+' · OK للوحة التالية';
   buildOcc(now);if(now.getSeconds()===0||$('occT').textContent==='--')$('occT').textContent=occText(OCC[occI]);
   hilCd(now);
@@ -443,7 +451,7 @@ function tick(){
 $('msgS').textContent='«'+CFG.familyMsg+'»';
 $('artIc').style.backgroundImage=ARTS[0];$('artIc').style.backgroundSize=CFG.art.length?'cover':'7vw auto';
 $('artS').textContent=CFG.art.length?CFG.art.length+' لوحات من عندنا':'نقشة السدو';
-tick();setInterval(tick,1000);focusTile(0);
+tick();setInterval(tick,1000);focusTile(1);
 render();weather();setInterval(weather,30*60000);
 loadBadges();
 const c0=store.get('ev');if(!c0||Date.now()-c0.t>20*60000)loadMatches();
