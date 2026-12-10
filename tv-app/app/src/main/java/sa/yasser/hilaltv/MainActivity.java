@@ -1,13 +1,28 @@
 package sa.yasser.hilaltv;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.ByteArrayOutputStream;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 public class MainActivity extends Activity {
     private static final String URL = "https://yasseralsaqabi.github.io/C/tv/";
@@ -22,14 +37,71 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        web.setBackgroundColor(0xFF2340C4);
+        web.setBackgroundColor(0xFF2C4BD4);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new Bridge(), "HomeApp");
         web.setFocusable(true);
         web.setFocusableInTouchMode(true);
         setContentView(web);
         hideBars();
         web.loadUrl(URL);
         web.requestFocus();
+    }
+
+    // جسر بين الصفحة والتلفزيون: قائمة التطبيقات وتشغيلها
+    class Bridge {
+        @JavascriptInterface
+        public String apps() {
+            PackageManager pm = getPackageManager();
+            JSONArray out = new JSONArray();
+            Set<String> seen = new HashSet<>();
+            String[] cats = {Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER};
+            for (String cat : cats) {
+                Intent i = new Intent(Intent.ACTION_MAIN).addCategory(cat);
+                List<ResolveInfo> list = pm.queryIntentActivities(i, 0);
+                for (ResolveInfo r : list) {
+                    String p = r.activityInfo.packageName;
+                    if (p.equals(getPackageName()) || seen.contains(p)) continue;
+                    seen.add(p);
+                    try {
+                        ApplicationInfo ai = pm.getApplicationInfo(p, 0);
+                        JSONObject o = new JSONObject();
+                        o.put("p", p);
+                        o.put("l", pm.getApplicationLabel(ai).toString());
+                        Drawable d = pm.getApplicationBanner(ai);
+                        boolean banner = d != null;
+                        if (d == null) d = pm.getApplicationIcon(ai);
+                        o.put("b", banner);
+                        o.put("img", toB64(d, banner ? 320 : 144, banner ? 180 : 144));
+                        out.put(o);
+                    } catch (Exception e) { }
+                }
+            }
+            return out.toString();
+        }
+
+        @JavascriptInterface
+        public void launch(final String p) {
+            runOnUiThread(() -> {
+                PackageManager pm = getPackageManager();
+                Intent i = pm.getLeanbackLaunchIntentForPackage(p);
+                if (i == null) i = pm.getLaunchIntentForPackage(p);
+                if (i != null) { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); }
+            });
+        }
+
+        @JavascriptInterface
+        public String version() { return "1.1"; }
+    }
+
+    private static String toB64(Drawable d, int w, int h) {
+        Bitmap bm = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bm);
+        d.setBounds(0, 0, w, h);
+        d.draw(c);
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        bm.compress(Bitmap.CompressFormat.PNG, 100, bo);
+        return "data:image/png;base64," + Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
     }
 
     private void hideBars() {
@@ -47,7 +119,7 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); }
+    protected void onResume() { super.onResume(); web.onResume(); web.evaluateJavascript("window.onAppResume&&onAppResume()", null); }
 
     @Override
     protected void onPause() { web.onPause(); super.onPause(); }
