@@ -46,9 +46,10 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .cds{display:flex;gap:.8vw;justify-content:flex-start;margin-top:1.1vw}
 .cdc{width:19.5vw;flex:none;display:flex;align-items:center;gap:.7vw;padding:.6vw 1vw .6vw 1.3vw;border-radius:1.6vw}
 .cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
-.cdc b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:15.5vw;font-size:1.05em;font-weight:700;line-height:1.3}
+.cdc>div:last-child{flex:1;min-width:0}
+.cdc b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05em;font-weight:700;line-height:1.3}
 .cdc b i{font-style:normal;color:var(--gold)}
-.cdc span{display:block;font-size:.85em;color:var(--mute);font-weight:500;max-width:15.5vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cdc span{font-size:.85em;color:var(--mute);font-weight:500;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em;line-height:1.35}
 .mcard .mt{display:flex;align-items:center;gap:.6vw;white-space:nowrap;overflow:hidden}
 .mcard .s{font-weight:500;color:var(--mute);direction:ltr}
 .logo{width:2.4vw;height:2.4vw;border-radius:50%;background:transparent;display:inline-grid;place-items:center;overflow:visible;color:#fff;font-weight:700;font-size:.45em;flex:none}
@@ -565,7 +566,7 @@ function renderCds(now){
     let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)];
     if(c.kind==='baby'){const days=280-n,wk=Math.max(4,Math.min(40,Math.floor(days/7)));const sz=PSIZE[wk]||PSIZE[40];let st=PSTAGE[0];for(const p of PSTAGE)if(wk>=p[0])st=p;
       em=sz[1];title=esc(c.t)+' · الأسبوع <i>'+wk+'</i>';
-      subs=['حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ هالأسبوع: '+st[2]]}
+      subs=['حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ المطلوب: '+st[2]]}
     if(c.kind==='trip'){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
       subs=[cdMsg(c,n),c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];
       if(TRIP.rate)subs.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال')}
