@@ -1,0 +1,45 @@
+# يجلب مباريات الهلال ودوري روشن ويحفظها في tv/data.json (نفس موقع الشاشة)
+import json, time, urllib.request, datetime
+API = "https://www.thesportsdb.com/api/v1/json/123/"
+TEAM, LEAGUE = "136013", "4668"
+
+def get(path):
+    try:
+        req = urllib.request.Request(API + path, headers={"User-Agent": "BaitHubna/1.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return json.loads(r.read().decode("utf-8") or "{}") or {}
+    except Exception as e:
+        print("fail", path, e)
+        return {}
+    finally:
+        time.sleep(2.5)
+
+events, badges = {}, {}
+def add(lst):
+    for e in lst or []:
+        if e and e.get("idEvent"):
+            events[e["idEvent"]] = e
+
+for p in ["eventsnext.php?id=" + TEAM, "eventslast.php?id=" + TEAM,
+          "eventsnextleague.php?id=" + LEAGUE, "eventspastleague.php?id=" + LEAGUE]:
+    j = get(p); add(j.get("events") or j.get("results"))
+
+today = datetime.datetime.utcnow().date()
+for i in range(-3, 8):
+    d = today + datetime.timedelta(days=i)
+    j = get("eventsday.php?d=%s&s=Soccer" % d.isoformat())
+    add([e for e in (j.get("events") or []) if e.get("idLeague") == LEAGUE or TEAM in (e.get("idHomeTeam"), e.get("idAwayTeam"))])
+
+j = get("search_all_teams.php?l=Saudi-Arabian_Pro_League")
+for t in j.get("teams") or []:
+    if t.get("strBadge"):
+        badges[t["idTeam"]] = t["strBadge"]
+
+keep = ["idEvent","idLeague","strLeague","strHomeTeam","strAwayTeam","idHomeTeam","idAwayTeam","intHomeScore","intAwayScore",
+        "strTimestamp","dateEvent","strTime","strStatus","strProgress","strHomeTeamBadge","strAwayTeamBadge","intRound","strVenue"]
+ev = sorted(({k: e.get(k) for k in keep} for e in events.values()), key=lambda e: (e.get("strTimestamp") or e.get("dateEvent") or ""))
+if not ev:
+    print("no events fetched; keeping old file"); raise SystemExit(0)
+with open("tv/data.json", "w", encoding="utf-8") as f:
+    json.dump({"events": ev, "badges": badges}, f, ensure_ascii=False, separators=(",", ":"))
+print("events", len(ev), "badges", len(badges))

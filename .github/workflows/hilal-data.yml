@@ -1,0 +1,22 @@
+name: Update Hilal data
+on:
+  schedule:
+    - cron: '17 */5 * * *'   # كل 5 ساعات
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: hilal-data, cancel-in-progress: false }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/hilal_data.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add tv/data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Hilal data"
+          git pull --rebase && git push
