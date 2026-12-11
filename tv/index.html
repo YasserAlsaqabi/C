@@ -51,8 +51,8 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .cdc span{display:block;font-size:.85em;color:var(--mute);font-weight:500;max-width:15.5vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcard .mt{display:flex;align-items:center;gap:.6vw;white-space:nowrap;overflow:hidden}
 .mcard .s{font-weight:500;color:var(--mute);direction:ltr}
-.logo{width:2.4vw;height:2.4vw;border-radius:50%;background:#fff;display:inline-grid;place-items:center;overflow:hidden;color:#2442c2;font-weight:700;font-size:.45em;flex:none}
-.logo img{width:78%;height:78%;object-fit:contain}
+.logo{width:2.4vw;height:2.4vw;border-radius:50%;background:transparent;display:inline-grid;place-items:center;overflow:visible;color:#fff;font-weight:700;font-size:.45em;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .25vw .5vw rgba(0,0,0,.35))}
 .mcard .c{color:var(--gold)}
 .prs.mi{grid-template-columns:repeat(3,1fr)}
 .prs.mi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 .3vw}
@@ -184,7 +184,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .row{display:grid;grid-template-columns:1fr 8vw 1fr;align-items:center;gap:1vw;padding:.55vw 0;border-bottom:1px solid rgba(255,255,255,.1);font-weight:600;font-size:1.3em}
 .row .h,.row .a{display:flex;align-items:center;gap:.7vw}
 .row .a{flex-direction:row-reverse}
-.row img,.row .ph{width:2.2vw;height:2.2vw;object-fit:contain;flex:none}
+.row img,.row .ph{width:2.2vw;height:2.2vw;object-fit:contain;flex:none;filter:drop-shadow(0 .2vw .4vw rgba(0,0,0,.35))}
 .row .ph{border-radius:50%;background:rgba(255,255,255,.25)}
 .row .c{text-align:center;direction:ltr;background:rgba(255,255,255,.12);border-radius:.6vw;white-space:nowrap}
 .row.me{color:var(--gold)}
@@ -437,7 +437,7 @@ function render(){
   $('res').innerHTML=past.slice(-4).reverse().map(e=>{
     const home=e.idHomeTeam===CFG.teamId,us=+(home?e.intHomeScore:e.intAwayScore),th=+(home?e.intAwayScore:e.intHomeScore);
     const r=us>th?'W':us<th?'L':'D',opp=home?e.strAwayTeam:e.strHomeTeam,t=evTime(e);
-    return '<div class="rc">'+imgTag(badgeOf(home?e.idAwayTeam:e.idHomeTeam,opp,home?e.strAwayTeamBadge:e.strHomeTeamBadge)).replace('<img','<img class="logo" style="background:#fff;padding:.3vw"')+'<div>الهلال <span dir="ltr">'+us+'-'+th+'</span> '+esc(tn(opp))+'<small><i class="dot '+r+'"></i>'+{W:'فوز',D:'تعادل',L:'خسارة'}[r]+' · '+t.getDate()+'/'+(t.getMonth()+1)+'</small></div></div>'}).join('');
+    return '<div class="rc">'+imgTag(badgeOf(home?e.idAwayTeam:e.idHomeTeam,opp,home?e.strAwayTeamBadge:e.strHomeTeamBadge)).replace('<img','<img class="logo" style="filter:drop-shadow(0 .2vw .4vw rgba(0,0,0,.35))"')+'<div>الهلال <span dir="ltr">'+us+'-'+th+'</span> '+esc(tn(opp))+'<small><i class="dot '+r+'"></i>'+{W:'فوز',D:'تعادل',L:'خسارة'}[r]+' · '+t.getDate()+'/'+(t.getMonth()+1)+'</small></div></div>'}).join('');
   const from=new Date(now);from.setDate(from.getDate()-3);from.setHours(0,0,0,0);const to=new Date(now);to.setDate(to.getDate()+7);
   let list=EV.filter(e=>e.idLeague===CFG.leagueId&&evTime(e)>=from&&evTime(e)<=to).sort((a,b)=>evTime(a)-evTime(b));
   if(!list.length)list=EV.filter(e=>e.idLeague===CFG.leagueId&&evTime(e)>now).sort((a,b)=>evTime(a)-evTime(b)).slice(0,9);
