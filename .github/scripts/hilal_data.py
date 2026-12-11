@@ -30,6 +30,13 @@ for i in range(-3, 8):
     j = get("eventsday.php?d=%s&s=Soccer" % d.isoformat())
     add([e for e in (j.get("events") or []) if e.get("idLeague") == LEAGUE or TEAM in (e.get("idHomeTeam"), e.get("idAwayTeam"))])
 
+# مباريات الجولة الحالية والسابقة من الدوري
+rounds = sorted({int(e["intRound"]) for e in events.values() if e.get("idLeague") == LEAGUE and str(e.get("intRound") or "").isdigit()})
+y = today.year; season = "%d-%d" % ((y, y + 1) if today.month >= 7 else (y - 1, y))
+for r in set(rounds + [x - 1 for x in rounds] + [x + 1 for x in rounds]):
+    if r > 0:
+        j = get("eventsround.php?id=%s&r=%d&s=%s" % (LEAGUE, r, season)); add(j.get("events"))
+
 j = get("search_all_teams.php?l=Saudi-Arabian_Pro_League")
 for t in j.get("teams") or []:
     if t.get("strBadge"):
