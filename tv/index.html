@@ -246,11 +246,12 @@ const CFG={
   lat:26.3260,lng:43.9750,          // بريدة
   teamId:'136013',leagueId:'4668',key:'123',
   familyMsg:'i love you ❤️',          // رسالة العائلة
-  messages:[                          // الرسائل تحت التحية (تتبدل كل 20 ثانية)
-    'الله يحفظ هالبيت وأهله',
-    'كل شي جاهز لسهرة هادئة',
-    'اجتماعكم أحلى شي في اليوم'
-  ],
+  messages:{                          // الرسائل تحت التحية حسب الوقت (تتبدل كل 20 ثانية)
+    morning:['صباحكم نور وبركة','بداية يوم جميلة، الله يوفقكم','لا تنسون أذكار الصباح'],
+    noon:['الله يحفظ هالبيت وأهله','وقت مناسب لقيلولة خفيفة','يومكم سعيد وموفّق'],
+    evening:['اجتماعكم أحلى شي في اليوم','أمسية هادئة مع العائلة','لا تنسون أذكار المساء'],
+    night:['كل شي جاهز لسهرة هادئة','سهرة ممتعة مع أحلى ناس','تصبحون على خير']
+  },
   idleArtMin:15,                      // بعد كم دقيقة بدون استخدام تتحول للوحة (0 = إيقاف)
   art:['art/1.jpg','art/2.jpg','art/3.jpg','art/4.jpg','art/5.jpg','art/6.jpg','art/7.jpg','art/8.jpg','art/9.jpg'],
   countdowns:[                       // العدّادات (التاريخ: سنة-شهر-يوم)
@@ -403,6 +404,9 @@ async function loadMatches(){
     try{const j=await getJSON(API+'eventsday.php?d='+ymd(d)+'&s=Soccer');add((j.events||[]).filter(e=>e.idLeague===CFG.leagueId||e.idHomeTeam===CFG.teamId||e.idAwayTeam===CFG.teamId));flush()}catch(e){}
     await sleep(2200);
   }
+  const nowT=Date.now();
+  for(const e of mergeEV(all)){const t=evTime(e);if((e.idHomeTeam===CFG.teamId||e.idAwayTeam===CFG.teamId)&&!done(e)&&nowT-t>2*3600000&&nowT-t<10*864e5){
+    try{const j=await getJSON(API+'lookupevent.php?id='+e.idEvent);add(j.events);flush()}catch(x){}await sleep(2200)}}
   const cut=Date.now()-21*864e5;
   if(all.size){EV=mergeEV(all).filter(e=>evTime(e)>cut);store.set('ev',{t:Date.now(),ev:EV})}
   loading=false;render();
@@ -611,7 +615,7 @@ function setKey(e,ok,L,R,U,D,back){
 function pcache_reset(){for(const k in pcache)delete pcache[k];occDay=''}
 
 // ===== الرسائل =====
-let msgI=0;function nextMsg(){const el=$('sub'),M=CFG.messages;if(!M.length)return;el.style.opacity=0;setTimeout(()=>{el.textContent=M[msgI++%M.length];el.style.opacity=1},800)}
+let msgI=0;function nextMsg(){const el=$('sub'),h=NOW().getHours(),P=CFG.messages,M=h>=4&&h<11?P.morning:h<16&&h>=11?P.noon:h>=16&&h<20?P.evening:P.night;if(!M.length)return;el.style.opacity=0;setTimeout(()=>{el.textContent=M[msgI++%M.length];el.style.opacity=1},800)}
 
 // ===== التطبيقات (داخل تطبيق التلفزيون) =====
 const FAV=[/youtube|يوتيوب/i,/shahid|شاهد/i,/netflix|نتفليكس/i,/thmanyah|ثمانية/i,/متصفح|browser|tv ?bro|puffin|chrome/i];

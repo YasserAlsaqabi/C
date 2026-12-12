@@ -15,6 +15,14 @@ def get(path):
         time.sleep(2.5)
 
 events, badges = {}, {}
+# نبدأ بالبيانات السابقة عشان ما تضيع مباريات الهلال اللي خلصت
+try:
+    old = json.load(open("tv/data.json", encoding="utf-8"))
+    for e in old.get("events") or []:
+        events[e["idEvent"]] = e
+    badges.update(old.get("badges") or {})
+except Exception:
+    pass
 def add(lst):
     for e in lst or []:
         if e and e.get("idEvent"):
@@ -41,6 +49,21 @@ j = get("search_all_teams.php?l=Saudi-Arabian_Pro_League")
 for t in j.get("teams") or []:
     if t.get("strBadge"):
         badges[t["idTeam"]] = t["strBadge"]
+
+# مباريات بدأت وما لها نتيجة نهائية: نسأل عنها وحدة وحدة
+now = datetime.datetime.utcnow()
+def ts(e):
+    try: return datetime.datetime.fromisoformat((e.get("strTimestamp") or "").replace("Z", "")[:19])
+    except Exception: return None
+for e in list(events.values()):
+    t = ts(e)
+    if t and now - datetime.timedelta(days=10) < t < now - datetime.timedelta(hours=2) and (e.get("intHomeScore") in (None, "") or e.get("strStatus") not in ("FT", "AET", "PEN", "Match Finished")):
+        j = get("lookupevent.php?id=" + e["idEvent"]); add(j.get("events"))
+# نحذف القديم جدًا
+for k, e in list(events.items()):
+    t = ts(e)
+    if t and t < now - datetime.timedelta(days=21):
+        del events[k]
 
 keep = ["idEvent","idLeague","strLeague","strHomeTeam","strAwayTeam","idHomeTeam","idAwayTeam","intHomeScore","intAwayScore",
         "strTimestamp","dateEvent","strTime","strStatus","strProgress","strHomeTeamBadge","strAwayTeamBadge","intRound","strVenue"]
