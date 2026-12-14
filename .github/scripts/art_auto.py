@@ -2,11 +2,12 @@
 import json, random, re, time, urllib.request, urllib.parse, datetime, html
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "BaitHubnaTV/1.0 (home TV wall art; github.com/YasserAlsaqabi/C)"}
-CATS = ["Featured pictures of landscapes", "Featured pictures of mountains", "Featured pictures of lakes",
-        "Featured pictures of rivers", "Featured pictures of forests", "Featured pictures of coasts",
-        "Featured pictures of the sea", "Featured pictures of waterfalls", "Featured pictures of deserts",
-        "Featured pictures of sunsets", "Featured pictures of snow", "Featured pictures of flowers"]
-BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon", re.I)
+# شتوية: ثلوج، غروب، حيوانات شتوية، وأزواج (رمز للحب بين اثنين)
+QUERIES = ["snow landscape", "winter sunset", "snowy mountains sunset", "frozen lake sunset", "winter forest snow",
+           "snow cabin", "aurora borealis snow", "pair of swans", "two swans", "swans winter", "penguins pair",
+           "snowy owl", "arctic fox", "red fox snow", "reindeer snow", "deer snow", "polar bear", "two birds snow",
+           "couple silhouette sunset", "snow hearts", "winter village evening"]
+BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass", re.I)
 
 def get(params):
     params.update({"format": "json", "formatversion": "2"})
@@ -15,15 +16,17 @@ def get(params):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception as e:
-        print("fail", params.get("gcmtitle"), e); return {}
+        print("fail", params.get("gsrsearch"), e); return {}
     finally:
         time.sleep(3)
 
 strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 pool = {}
-for c in CATS:
-    j = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + c, "gcmtype": "file",
-             "gcmlimit": "80", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
+for q in QUERIES:
+    j = get({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "40",
+             "gsrsearch": q + ' incategory:"Featured_pictures_on_Wikimedia_Commons"',
+             "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
+    c = q
     pages = (j.get("query") or {}).get("pages") or []
     print(c, len(pages))
     for p in pages:
