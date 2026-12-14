@@ -13,7 +13,7 @@ QUERIES = [("snow landscape", WINTER), ("winter sunset", WINTER + "|" + SUN), ("
            ("swans", PAIR), ("swans winter", PAIR), ("penguins", PAIR), ("cranes pair", PAIR),
            ("snowy owl", r"owl|bubo"), ("arctic fox", r"fox|vulpes"), ("red fox snow", WINTER), ("reindeer", r"reindeer|rangifer"),
            ("polar bear", r"polar bear|ursus maritimus"), ("deer snow", WINTER), ("birds snow", WINTER)]
-BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass|andromeda|leda|myth|painting|engraving|print|drawing|museum|observatory|plastic|led |nest|egg|juvenile|cygnet|chick|desert|dune|cars?\b|road|city|street|people|man\b|woman|tourist|starv|sad|lonely|dying|injur|endanger", re.I)
+BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass|andromeda|leda|myth|painting|engraving|print|drawing|museum|observatory|plastic|led |nest|egg|juvenile|cygnet|chick|desert|dune|cars?\b|road|city|street|people|man\b|woman|tourist|starv|sad|lonely|dying|injur|endanger|sculpture|town hall|zoo|museum", re.I)
 
 def get(params):
     params.update({"format": "json", "formatversion": "2"})
@@ -41,6 +41,10 @@ for q, must in QUERIES:
              "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
     c = q
     pages = (j.get("query") or {}).get("pages") or []
+    if not pages:   # أحيانًا يرجع فاضي بسبب الضغط، نعيد مرة بعد انتظار
+        time.sleep(15); j = get({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "40",
+             "gsrsearch": q + ' incategory:Quality_images', "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
+        pages = (j.get("query") or {}).get("pages") or []
     print(c, len(pages))
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -50,10 +54,16 @@ for q, must in QUERIES:
         if not re.search(must, title, re.I): continue
         m = ii.get("extmetadata") or {}
         desc = strip((m.get("ObjectName") or {}).get("value")) or re.sub(r"^File:|\.\w+$", "", title)
-        pool[title] = {"u": ii["thumburl"], "t": desc[:80], "a": strip((m.get("Artist") or {}).get("value"))[:60],
+        pool[ii["thumburl"]] = {"u": ii["thumburl"], "t": desc[:80], "a": strip((m.get("Artist") or {}).get("value"))[:60],
                        "l": strip((m.get("LicenseShortName") or {}).get("value"))}
 
+try:
+    for x in json.load(open("tv/art-pool.json", encoding="utf-8")):
+        if not BAD.search(x.get("t", "")): pool.setdefault(x["u"], x)
+except Exception:
+    pass
 items = sorted(pool.values(), key=lambda x: x["u"])
+json.dump(items, open("tv/art-pool.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("pool", len(items))
 if len(items) < 5:
     raise SystemExit(0)

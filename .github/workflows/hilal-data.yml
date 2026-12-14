@@ -17,7 +17,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add tv/data.json; if [ -f tv/art-auto.json ]; then git add tv/art-auto.json; fi
+          git add tv/data.json; if [ -f tv/art-auto.json ]; then git add tv/art-auto.json tv/art-pool.json; fi
           git diff --cached --quiet && exit 0
           git commit -m "Update Hilal data and wall art"
           git pull --rebase && git push
