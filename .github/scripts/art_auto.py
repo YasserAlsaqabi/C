@@ -1,41 +1,45 @@
-# يجيب لوحات فنية عالمية (ملكية عامة) من متحف شيكاغو للفنون، ويختار مجموعة جديدة كل يوم
-import json, random, re, time, urllib.request, urllib.parse, datetime
-API = "https://api.artic.edu/api/v1/artworks/search"
-QUERIES = ["landscape", "seascape", "garden", "mountains", "river", "harbor", "snow landscape",
-           "autumn", "sunset", "village", "forest", "lake", "coast", "flowers still life", "boats"]
-BAD = re.compile(r"nude|naked|bath|venus|nymph|odalisque|adam|eve\b|crucif|martyr|saint|st\.|madonna|virgin|christ|jesus|god|goddess|angel|cupid|bacchus|satyr|battle|death|dead|skull|war|hell|devil|church|cathedral|temple|idol|buddha|wine|tavern|bather|woman|women|girl|lady|portrait", re.I)
+# يجيب صور مختارة (Featured pictures) من ويكيميديا كومنز ويختار مجموعة جديدة كل يوم
+import json, random, re, time, urllib.request, urllib.parse, datetime, html
+API = "https://commons.wikimedia.org/w/api.php"
+UA = {"User-Agent": "BaitHubnaTV/1.0 (home TV wall art; github.com/YasserAlsaqabi/C)"}
+CATS = ["Featured pictures of landscapes", "Featured pictures of mountains", "Featured pictures of lakes",
+        "Featured pictures of rivers", "Featured pictures of forests", "Featured pictures of coasts",
+        "Featured pictures of the sea", "Featured pictures of waterfalls", "Featured pictures of deserts",
+        "Featured pictures of sunsets", "Featured pictures of snow", "Featured pictures of flowers"]
+BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon", re.I)
 
-def search(q):
-    params = {"q": q, "query[term][is_public_domain]": "true", "limit": "60",
-              "fields": "id,title,artist_title,image_id,thumbnail,classification_title,term_titles"}
-    req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"AIC-User-Agent": "BaitHubna (home TV screen)"})
+def get(params):
+    params.update({"format": "json", "formatversion": "2"})
+    req = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers=UA)
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception as e:
-        print("fail", q, e); return {}
+        print("fail", params.get("gcmtitle"), e); return {}
     finally:
-        time.sleep(1.5)
+        time.sleep(1)
 
-pool, iiif = {}, "https://www.artic.edu/iiif/2"
-for q in QUERIES:
-    j = search(q)
-    iiif = (j.get("config") or {}).get("iiif_url") or iiif
-    for a in j.get("data") or []:
-        th = a.get("thumbnail") or {}
-        w, h = th.get("width") or 0, th.get("height") or 0
-        text = " ".join([a.get("title") or "", " ".join(a.get("term_titles") or [])])
-        if not a.get("image_id") or not w or not h or w / h < 1.3: continue
-        if "painting" not in (a.get("classification_title") or "").lower(): continue
-        if BAD.search(text): continue
-        pool[a["id"]] = {"u": "%s/%s/full/1686,/0/default.jpg" % (iiif, a["image_id"]),
-                         "t": a.get("title") or "", "a": a.get("artist_title") or ""}
+strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
+pool = {}
+for c in CATS:
+    j = get({"action": "query", "generator": "categorymembers", "gcmtitle": "Category:" + c, "gcmtype": "file",
+             "gcmlimit": "80", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
+    pages = (j.get("query") or {}).get("pages") or []
+    print(c, len(pages))
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]
+        w, h, title = ii.get("width") or 0, ii.get("height") or 0, p.get("title") or ""
+        if not ii.get("thumburl") or not h or w / h < 1.3 or w / h > 2.4: continue
+        if not re.search(r"\.(jpe?g)$", title, re.I) or BAD.search(title): continue
+        m = ii.get("extmetadata") or {}
+        desc = strip((m.get("ObjectName") or {}).get("value")) or re.sub(r"^File:|\.\w+$", "", title)
+        pool[title] = {"u": ii["thumburl"], "t": desc[:80], "a": strip((m.get("Artist") or {}).get("value"))[:60],
+                       "l": strip((m.get("LicenseShortName") or {}).get("value"))}
 
 items = sorted(pool.values(), key=lambda x: x["u"])
 print("pool", len(items))
 if len(items) < 5:
     raise SystemExit(0)
-day = datetime.date.today().toordinal()
-random.Random(day).shuffle(items)
+random.Random(datetime.date.today().toordinal()).shuffle(items)
 json.dump({"day": str(datetime.date.today()), "art": items[:15]}, open("tv/art-auto.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-print("saved", len(items[:15]))
+print("saved 15")
