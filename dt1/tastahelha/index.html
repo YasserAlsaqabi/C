@@ -102,7 +102,7 @@ h2.t span{color:var(--l)}
 .g5 .c:nth-child(5){grid-column:4 / span 2}
 
 /* 04 different */
-.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ba{display:flex;align-items:center;gap:10px;margin-top:16px}
 .ba span{flex:1;height:8px;border-radius:4px;background:#ffffff18;position:relative;overflow:hidden}
 .ba span::after{content:"";position:absolute;inset:0;background:var(--l);transform:scaleX(var(--v,0));transform-origin:right;transition:transform 1.4s .4s cubic-bezier(.3,.7,.2,1)}
@@ -166,7 +166,8 @@ h2.t span{color:var(--l)}
 .ring{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin-inline:auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle.s{fill:none;stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.3,.7,.2,1)}
-.ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20%}
+.ring .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:17%}
+.ring .mid span{display:block;font-size:13px;line-height:1.6}
 .ring .mid b{display:block;font-size:clamp(22px,3vw,30px);font-weight:1000;line-height:1.3}
 .ring .mid span{color:var(--mute);font-size:14px}
 .ilist{display:grid;gap:10px}
@@ -203,6 +204,10 @@ h2.t span{color:var(--l)}
 .contact{text-align:center;justify-content:center;overflow:hidden}
 .contact h2{font-size:clamp(44px,9vw,120px)}
 .mail{display:inline-block;margin:10px 0 26px;font-size:clamp(20px,3.4vw,34px);font-weight:900;direction:ltr;text-decoration:none;border-bottom:2px solid var(--l);padding-bottom:4px}
+.phone{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:-8px 0 28px;font-weight:700}
+.phone span{color:var(--l2)}
+.phone a{text-decoration:none;font-weight:900;padding:8px 18px;border-radius:30px;border:1px solid #b9a0e666}
+.phone a.wa{background:var(--w);color:var(--k);border-color:var(--w)}
 .socials{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .socials a{display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:40px;text-decoration:none;font-weight:800;direction:ltr;font-size:14px}
 .soc{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#36255a,#2a1b47);border:1px solid #b9a0e64d;box-shadow:0 14px 30px #0007}
@@ -213,7 +218,7 @@ h2.t span{color:var(--l)}
 @media(max-width:900px){
  .about,.contrib,.journey,.impact{grid-template-columns:minmax(0,1fr)}
  .g5{grid-template-columns:minmax(0,1fr)}.g5 .c,.g5 .c:nth-child(4),.g5 .c:nth-child(5){grid-column:auto}
- .g3,.sub3{grid-template-columns:minmax(0,1fr)}
+ .g3,.sub3,.g4{grid-template-columns:minmax(0,1fr)}
  .monitor{position:sticky;top:64px;z-index:3;background:linear-gradient(var(--k) 85%,transparent);padding:8px 0 14px;margin-inline:-4px}
  .screen{aspect-ratio:16/8}
  .step.on{transform:none}
@@ -268,7 +273,7 @@ h2.t span{color:var(--l)}
       <div class="glass role rv d3">
         <svg class="mic" viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="6" width="16" height="30" rx="8"/><path d="M16 30a16 16 0 0 0 32 0M32 46v10M22 58h20"/></svg>
         <b>دور تستاهلها</b>
-        <p>الشريك الإعلامي: نساعد المنشأة في دعم أعمالها وخدماتها في مختلف المجالات التي تخدم الكيان إعلاميًا نحو تحقيق أهدافها التنموية والاقتصادية.</p>
+        <p>الشريك الإعلامي: نسوّق لحضور المنشأة إعلاميًا، ونُبرز هويتها وإنجازاتها، وندعم أعمالها بما يوسّع أثرها ويرسّخ مكانتها.</p>
       </div>
     </div>
   </div>
@@ -284,7 +289,7 @@ h2.t span{color:var(--l)}
       <article class="glass c rv d2"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg><div class="n">2</div><h3>المساهمة في بيئة صحية</h3><p>تعزيز الرضا الوظيفي ورفع مستوى الولاء والانتماء</p></article>
       <article class="glass c rv d3"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><div class="n">3</div><h3>رفع كفاءة المنشأة</h3><p>إبراز القيادات والمدراء وأصحاب القرار وتسليط الضوء على دورهم في نجاح المنشأة وإنجازاتها</p></article>
       <article class="glass c rv d4"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div class="n">4</div><h3>استكشاف المواقع السياحية</h3><p>إبراز الوجهات السياحية والترفيهية ودعم السياحة المحلية</p></article>
-      <article class="glass c rv d5"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div class="n">5</div><h3>الظهور الإعلامي والتوسع العالمي</h3><p>إبراز المنشآت على المستوى المحلي والعربي، ودعم حضورها الإعلامي وتعزيز فرص توسعها وانتشارها</p></article>
+      <article class="glass c rv d5"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><div class="n">5</div><h3>الظهور الإعلامي والتوسع العالمي</h3><p>إبراز المنشآت على المستوى المحلي، ودعم حضورها الإعلامي وتعزيز فرص توسعها وانتشارها</p></article>
     </div>
   </div>
 </section>
@@ -296,10 +301,9 @@ h2.t span{color:var(--l)}
     <h2 class="t rv d1">ما نقيس بالعدد، <span>نقيس بالأثر</span></h2>
     <div class="grid g4">
       <article class="glass c rv d1"><div class="n">1</div><h3>محتوى إعلامي هادف</h3><p>مبتكر وجديد وليس تقليدياً</p></article>
-      <article class="glass c rv d2"><div class="n">2</div><h3>قياس قبل وبعد</h3><p>نرصد أثر البرنامج قبل التنفيذ وبعده لقياس مدى التغيير الذي أحدثه داخل المنشأة.</p>
+      <article class="glass c rv d2"><div class="n">2</div><h3>نعزز التواجد الرقمي ونقيس قبل وبعد</h3><p>نرصد أثر البرنامج قبل التنفيذ وبعده لقياس التغيير داخل المنشأة، ولا نقيس نجاحنا بعدد المنشآت المشاركة، بل بحجم الأثر الإيجابي الذي نحققه فيها.</p>
         <div class="ba" aria-hidden="true"><small>قبل</small><span class="b1"></span></div><div class="ba" aria-hidden="true" style="margin-top:8px"><small>بعد</small><span class="b2"></span></div></article>
-      <article class="glass c rv d3"><div class="n">3</div><h3>التركيز على الأثر لا العدد</h3><p>لا نقيس نجاحنا بعدد المنشآت المشاركة، بل بحجم الأثر الإيجابي الذي نحققه فيها</p></article>
-      <article class="glass c rv d4"><div class="n">4</div><h3>إعلان وتغطية إعلامية</h3><p>نوثّق التجربة فيديو احترافي يُبرز تفاصيلها، ويعكس جودة العمل والنتائج</p></article>
+      <article class="glass c rv d3"><div class="n">3</div><h3>إعلان وتغطية إعلامية</h3><p>نوثّق التجربة فيديو احترافي يُبرز تفاصيلها، ويعكس جودة العمل والنتائج</p></article>
     </div>
   </div>
 </section>
@@ -310,11 +314,11 @@ h2.t span{color:var(--l)}
     <span class="tag rv">الأهداف</span>
     <h2 class="t rv d1">وش نبي نحقق <span>لمنشأتك؟</span></h2>
     <div class="goals" id="goals">
-      <div class="glass goal open rv d1"><button type="button" aria-expanded="true"><span class="n">1</span>التسويق غير المباشر<i></i></button><div class="bd"><div><p>إبراز المنشآت من خلال استعراض بعض مقتطفات بيئة العمل، وتسليط الضوء على قصص النجاح داخل المنشأة ورحلة تجربة العميل.</p></div></div></div>
-      <div class="glass goal rv d2"><button type="button" aria-expanded="false"><span class="n">2</span>إبراز القيادات في قطاع التحول الرقمي<i></i></button><div class="bd"><div><p>تسليط الضوء على مديري المنشآت والقيادات العاملة في قطاع التحول الرقمي، واستعراض تجاربهم وممارساتهم داخل بيئة العمل.</p></div></div></div>
-      <div class="glass goal rv d3"><button type="button" aria-expanded="false"><span class="n">3</span>دعم مستهدفات رؤية السعودية 2030<i></i></button><div class="bd"><div><p>إبراز المنشآت التي تسهم في تحقيق مستهدفات رؤية السعودية 2030، لا سيما في قطاع تنمية القدرات البشرية.</p></div></div></div>
-      <div class="glass goal rv d4"><button type="button" aria-expanded="false"><span class="n">4</span>المساهمة في إيجاد العملاء وتعزيز الشركات<i></i></button><div class="bd"><div><p>من خلال تسليط الضوء على الحلقة الإعلامية الخاصة بالمنشأة، ومن المتوقع أن تزيد وعي العملاء المحتملين، وأن تتيح لهم الاستفادة من خدمات المنشأة ومعرفة أهدافها الاستراتيجية.</p></div></div></div>
-      <div class="glass goal rv d5"><button type="button" aria-expanded="false"><span class="n">5</span>التعريف بالوجهات السياحية والترفيهية<i></i></button><div class="bd"><div><p>المساهمة في استكشاف وإبراز الوجهات السياحية والترفيهية المتنوعة داخل المملكة العربية السعودية.</p></div></div></div>
+      <div class="glass goal open rv d1"><button type="button" aria-expanded="true"><span class="n">1</span>التسويق غير المباشر<i></i></button><div class="bd"><div><p>إبراز هوية المنشأة وما يميزها من خلال محتوى يسلّط الضوء على بيئة العمل، والإنجازات، وقصص النجاح.</p></div></div></div>
+      <div class="glass goal rv d2"><button type="button" aria-expanded="false"><span class="n">2</span>إبراز القيادات في قطاع التحول الرقمي<i></i></button><div class="bd"><div><p>تسليط الضوء على مديري المنشآت والقيادات في قطاع التحول الرقمي، واستعراض تجاربهم المهنية وإنجازاتهم وأبرز ممارساتهم في تطوير بيئة العمل وتعزيز الابتكار.</p></div></div></div>
+      <div class="glass goal rv d3"><button type="button" aria-expanded="false"><span class="n">3</span>دعم مستهدفات رؤية السعودية 2030<i></i></button><div class="bd"><div><p>تسليط الضوء على المبادرات والإنجازات التي تدعم التنمية الوطنية وتواكب مستهدفات الرؤية.</p></div></div></div>
+      <div class="glass goal rv d4"><button type="button" aria-expanded="false"><span class="n">4</span>تمكين قطاع الأعمال وتعزيز نمو الشركات<i></i></button><div class="bd"><div><p>إبراز دور المنشآت في دعم التنمية الاقتصادية، وتعزيز الاستثمار، وفتح آفاق جديدة للنمو والتوسع.</p></div></div></div>
+      <div class="glass goal rv d5"><button type="button" aria-expanded="false"><span class="n">5</span>الاستفادة من مزودي الخدمات<i></i></button><div class="bd"><div><p>التعريف بالوجهات السياحية والترفيهية والخدمية المتنوعة داخل المملكة، وتسليط الضوء على ما تقدمه من تجارب وخدمات ومقومات تسهم في تعزيز جاذبيتها.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -357,7 +361,7 @@ h2.t span{color:var(--l)}
 <section class="scene" id="s8" data-band="-16">
   <div class="w">
     <span class="tag rv">لقاء حواري</span>
-    <h2 class="t rv d1">رحلة تجربة المستفيد <span>في الحلقة</span></h2>
+    <h2 class="t rv d1">رحلة تجربة العميل <span>في الحلقة</span></h2>
     <div class="journey">
       <div class="monitor rv d2" aria-hidden="true">
         <div class="screen"><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00</span><span class="corner a"></span><span class="corner b"></span><span class="corner c"></span><span class="corner e"></span><div id="scr"><div class="big">01</div><h4>إختيار المنشأة</h4></div></div>
@@ -374,7 +378,7 @@ h2.t span{color:var(--l)}
     <span class="tag rv">الأثر المتوقع</span>
     <h2 class="t rv d1">بعد الحلقة، <span>وش يتغير؟</span></h2>
     <div class="impact">
-      <div class="ring rv d2" id="ring"><svg viewBox="0 0 200 200" id="rsvg"></svg><div class="mid"><div><b id="rb">رفع كفاءة الموظف</b><span id="rs">رفع كفاءة القدرات الوطنية داخل المنشأة</span></div></div></div>
+      <div class="ring rv d2" id="ring"><svg viewBox="0 0 200 200" id="rsvg"></svg><div class="mid"><div><b id="rb">تمكين الكفاءات الوطنية</b><span id="rs">تطوير مهارات الموظفين ورفع كفاءتهم بما يعزز جودة الأداء والإنتاجية داخل المنشأة.</span></div></div></div>
       <div class="ilist" id="ilist"></div>
     </div>
   </div>
@@ -418,7 +422,8 @@ h2.t span{color:var(--l)}
     <span class="tag rv">تواصل معنا</span>
     <h2 class="t rv d1">تستاهلها</h2>
     <p class="lead rv d2" style="margin:0 auto">تستاهلها .. مصدر سعادة للجميع</p>
-    <a class="mail rv d3" href="mailto:info@testahelha.com">INFO@TESTAHELHA.COM</a>
+    <a class="mail rv d3" href="mailto:pr@testahelha.com">PR@TESTAHELHA.COM</a>
+    <div class="phone rv d3"><span>للتواصل: الأستاذ ماجد</span><a href="tel:+966573520200" dir="ltr">+966 57 352 0200</a><a class="wa" href="https://wa.me/966573520200" target="_blank" rel="noopener">واتساب</a></div>
     <div class="socials rv d4"><span class="soc" role="img" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></span><span class="soc" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.6 2.2 2.2 4.6 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.3 2.5 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.3-.1 5.7-2.5 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.3-2.5-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.4.1 3.9 1.6 4 4 .1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.4-1.6 3.9-4 4-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.4-.1-3.9-1.6-4-4-.1-1-.1-1.3-.1-4s0-3 .1-4c.1-2.4 1.6-3.9 4-4 1-.1 1.3-.1 4-.1z"/></svg></span><span class="soc" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.1-2.8V9a6.3 6.3 0 1 0 5.4 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg></span></div>
   </div>
 </section>
@@ -452,8 +457,8 @@ addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>40),{passive:
 document.getElementById('goals').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement,open=!g.classList.contains('open');document.querySelectorAll('.goal').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(open){g.classList.add('open');b.setAttribute('aria-expanded','true')}});
 
 /* episode journey */
-const J=[['إختيار المنشأة','نختار منشأتك لتكون بطلة الحلقة.'],['التعريف بالمنشأة','نصوّر مبنى المنشأة من الخارج، ونسلّط الضوء عليها للتعريف بها أمام الجمهور.'],['استكشاف بيئة العمل','ندخل إلى بيئة العمل، ونتعرّف على مرافق المنشأة وأقسامها وتفاصيلها.'],['لقاءات مع الأقسام','نلتقي بمنسوبي الأقسام المختلفة من خلال لقاءات قصيرة تسلّط الضوء على طبيعة أعمالهم.'],['لقاء القيادات','نحاور قيادات المنشأة من المديرين التنفيذيين والمسؤولين، ونتعرّف على تجاربهم ورؤيتهم.'],['اختيار الموظف المثالي','نختار الموظف المثالي على مستوى الشهر أو الربع أو السنة، ونتعرّف على شخصيته وهواياته واهتماماته.'],['تجربة تستحقها','نهدي الموظف تجربة متكاملة يستمتع بها، تبدأ من المنشأة إلى الفندق، مرورًا بالمطاعم والألعاب الترفيهية، لنشاركه التجربة بكل تفاصيلها.'],['ختام التجربة','نعود بالموظف إلى منشأته، ونختتم رحلته بقصة توثّق تجربته وتُبرز تفاصيلها.']];
-const tcs=['00:00','01:12','03:05','05:40','08:20','11:45','14:30','18:10'];
+const J=[["الافتتاحية", "مقدمة تعريفية بالمنشأة وطبيعة عملها."], ["لقاء القيادة", "حوار مع مدير المنشأة حول الرؤية والأهداف والخدمات."], ["رحلة المستفيد", "استعراض تجربة المستفيد ومراحل حصوله على الخدمة."], ["خلف الكواليس", "لقاء مع أحد الموظفين للتعريف بدوره وجهوده في تقديم الخدمة."], ["صوت المستفيد", "عرض تجربة أو انطباع أحد المستفيدين عن الخدمة."], ["لحظة التميز", "تكريم الموظف المثالي وتسليط الضوء على إنجازه."], ["الختام", "رسالة المنشأة ورؤيتها المستقبلية وتطلعاتها لتطوير تجربة المستفيد."]];
+const tcs=['00:00','01:30','04:10','07:20','10:05','12:40','15:30'];
 const steps=document.getElementById('steps');
 steps.innerHTML=J.map(([h,p],i)=>`<article class="glass step rv" data-i="${i}"><span class="tcode">${tcs[i]}</span><div><h3>${String(i+1).padStart(2,'0')} · ${h}</h3><p>${p}</p></div></article>`).join('');
 steps.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -465,7 +470,7 @@ const jio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setSte
 steps.querySelectorAll('.step').forEach(s=>{jio.observe(s);s.addEventListener('click',()=>setStep(+s.dataset.i))});
 
 /* impact ring */
-const I=[['رفع كفاءة الموظف','رفع كفاءة القدرات الوطنية داخل المنشأة'],['التسويق الفعال','إبراز المنشأة وتجارب العملاء'],['نشر العلامة','نشر العلامة بطريقة ذكية'],['إظهار الخدمات والمنتجات','بطريقة تصوير غير مباشر'],['نسبة الوعي عن المنشأة','زيادة الوعي بالمنشأة وعلامتها']];
+const I=[["تمكين الكفاءات الوطنية", "تطوير مهارات الموظفين ورفع كفاءتهم بما يعزز جودة الأداء والإنتاجية داخل المنشأة."], ["تعزيز الحضور التسويقي", "إبراز هوية المنشأة وتسليط الضوء على تجاربها وإنجازاتها بأساليب تسويقية مؤثرة."], ["ترسيخ العلامة التجارية", "تعزيز حضور العلامة التجارية وبناء صورة ذهنية مميزة لدى الجمهور."], ["التعريف بالخدمات والمنتجات", "تقديم الخدمات والمنتجات بأساليب إبداعية وغير مباشرة تعكس قيمتها وتجربة المستفيد منها."], ["رفع مستوى الوعي بالمنشأة", "توسيع نطاق معرفة الجمهور بالمنشأة وتعزيز ارتباطه بهويتها وخدماتها."]];
 const cols=['#f3eefb','#d9c7f5','#b9a0e6','#9a80cf','#7a5fb0'];
 const R=80,CIRC=2*Math.PI*R,seg=CIRC/5,gap=10;
 const rsvg=document.getElementById('rsvg');
@@ -486,7 +491,7 @@ form.addEventListener('submit',e=>{e.preventDefault();
  const need=['org','city','nm','ph'].filter(n=>!v(n));
  if(need.length){ok.style.display='block';ok.textContent='عبّ الحقول: اسم المنشأة، المدينة، اسم المسؤول، والجوال.';form.elements[need[0]].focus();return}
  const body=`اسم المنشأة: ${v('org')}\nالقطاع: ${form.querySelector('[name=sector]:checked').value}\nالمدينة: ${v('city')}\nاسم المسؤول: ${v('nm')}\nالجوال: ${v('ph')}\nالبريد: ${v('em')}\n\nنبذة:\n${v('ab')}`;
- location.href='mailto:info@testahelha.com?subject='+encodeURIComponent('طلب تسجيل في برنامج تستاهلها · '+v('org'))+'&body='+encodeURIComponent(body);
+ location.href='mailto:pr@testahelha.com?subject='+encodeURIComponent('طلب تسجيل في برنامج تستاهلها · '+v('org'))+'&body='+encodeURIComponent(body);
  ok.style.display='block';ok.textContent='تم تجهيز طلبك في البريد. اضغط «إرسال» من تطبيق البريد.';
 });
 }
