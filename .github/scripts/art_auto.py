@@ -13,7 +13,7 @@ QUERIES = [("snow landscape", WINTER), ("winter sunset", WINTER + "|" + SUN), ("
            ("swans", PAIR), ("swans winter", PAIR), ("penguins", PAIR), ("cranes pair", PAIR),
            ("snowy owl", r"owl|bubo"), ("arctic fox", r"fox|vulpes"), ("red fox snow", WINTER), ("reindeer", r"reindeer|rangifer"),
            ("polar bear", r"polar bear|ursus maritimus"), ("deer snow", WINTER), ("birds snow", WINTER)]
-BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass|andromeda|leda|myth|painting|engraving|print|drawing|museum|observatory|plastic|led |nest|egg|juvenile|cygnet|chick|desert|dune|cars?\b|road|city|street|people|man\b|woman|tourist|starv|sad|lonely|dying|injur|endanger|sculpture|town hall|zoo|museum", re.I)
+BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass|andromeda|leda|myth|painting|engraving|print|drawing|museum|observatory|plastic|led |nest|egg|juvenile|cygnet|chick|desert|dune|cars?\b|road|city|street|people|man\b|woman|tourist|starv|sad|lonely|dying|injur|endanger|sculpture|town hall|zoo|museum|pleco|fish|catch|eating|feeding", re.I)
 
 def get(params):
     params.update({"format": "json", "formatversion": "2"})
