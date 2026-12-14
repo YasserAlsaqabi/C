@@ -3,11 +3,17 @@ import json, random, re, time, urllib.request, urllib.parse, datetime, html
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "BaitHubnaTV/1.0 (home TV wall art; github.com/YasserAlsaqabi/C)"}
 # شتوية: ثلوج، غروب، حيوانات شتوية، وأزواج (رمز للحب بين اثنين)
-QUERIES = ["snow landscape", "winter sunset", "snowy mountains sunset", "frozen lake sunset", "winter forest snow",
-           "snow cabin", "aurora borealis snow", "pair of swans", "two swans", "swans winter", "penguins pair",
-           "snowy owl", "arctic fox", "red fox snow", "reindeer snow", "deer snow", "polar bear", "two birds snow",
-           "couple silhouette sunset", "snow hearts", "winter village evening"]
-BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass", re.I)
+# كل بحث ومعه شرط لازم يتحقق في اسم الصورة (عشان نضمن إنها شتوية أو زوجين فعلًا)
+WINTER = r"snow|winter|frost|ice|frozen|blizzard|schnee|winter|zima|zimow|зим|снег|hiver|neige|invierno|nieve|inverno|neve|vinter|talvi|lumi"
+SUN = r"sunset|sunrise|dusk|dawn|golden hour|sonnenaufgang|sonnenuntergang|закат|рассвет|coucher|lever du soleil|atardecer|amanecer|tramonto|alba"
+PAIR = r"pair|couple|two |swans\b|penguins|together|paar|пара"
+QUERIES = [("snow landscape", WINTER), ("winter sunset", WINTER + "|" + SUN), ("snowy mountains sunset", WINTER + "|" + SUN),
+           ("winter forest", WINTER), ("frozen lake", WINTER), ("aurora snow", r"aurora"),
+           ("winter sunrise", WINTER + "|" + SUN), ("sunset mountains", SUN), ("sunset sea", SUN),
+           ("swans", PAIR), ("swans winter", PAIR), ("penguins", PAIR), ("cranes pair", PAIR),
+           ("snowy owl", r"owl|bubo"), ("arctic fox", r"fox|vulpes"), ("red fox snow", WINTER), ("reindeer", r"reindeer|rangifer"),
+           ("polar bear", r"polar bear|ursus maritimus"), ("deer snow", WINTER), ("birds snow", WINTER)]
+BAD = re.compile(r"nude|naked|church|cathedral|cross|crucif|temple|statue|idol|cemetery|grave|dead|corpse|war|weapon|hunt|prey|kill|blood|carcass|andromeda|leda|myth|painting|engraving|print|drawing|museum|observatory|plastic|led |nest|egg|juvenile|cygnet|chick|desert|dune|cars?\b|road|city|street|people|man\b|woman|tourist", re.I)
 
 def get(params):
     params.update({"format": "json", "formatversion": "2"})
@@ -16,13 +22,20 @@ def get(params):
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode("utf-8"))
     except Exception as e:
+        if "429" in str(e):
+            time.sleep(20)
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    return json.loads(r.read().decode("utf-8"))
+            except Exception as e2:
+                e = e2
         print("fail", params.get("gsrsearch"), e); return {}
     finally:
-        time.sleep(3)
+        time.sleep(5)
 
 strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 pool = {}
-for q in QUERIES:
+for q, must in QUERIES:
     j = get({"action": "query", "generator": "search", "gsrnamespace": "6", "gsrlimit": "40",
              "gsrsearch": q + ' incategory:"Featured_pictures_on_Wikimedia_Commons"',
              "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920"})
@@ -34,6 +47,7 @@ for q in QUERIES:
         w, h, title = ii.get("width") or 0, ii.get("height") or 0, p.get("title") or ""
         if not ii.get("thumburl") or not h or w / h < 1.3 or w / h > 2.4: continue
         if not re.search(r"\.(jpe?g)$", title, re.I) or BAD.search(title): continue
+        if not re.search(must, title, re.I): continue
         m = ii.get("extmetadata") or {}
         desc = strip((m.get("ObjectName") or {}).get("value")) or re.sub(r"^File:|\.\w+$", "", title)
         pool[title] = {"u": ii["thumburl"], "t": desc[:80], "a": strip((m.get("Artist") or {}).get("value"))[:60],
