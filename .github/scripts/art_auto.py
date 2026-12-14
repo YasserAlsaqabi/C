@@ -17,7 +17,7 @@ def get(params):
     except Exception as e:
         print("fail", params.get("gcmtitle"), e); return {}
     finally:
-        time.sleep(1)
+        time.sleep(3)
 
 strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s or ""))).strip()
 pool = {}

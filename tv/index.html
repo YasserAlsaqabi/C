@@ -174,6 +174,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .cnt{width:4.6vw;height:4.6vw;border-radius:50%;border:.18vw solid #d9b96a;display:grid;place-items:center;font-size:1.9em;font-weight:700;color:#fff}
 #art{background:#000}
 #art .pic{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s}
+#art .cap{position:absolute;top:2vw;left:3vw;font-size:.8em;color:rgba(255,255,255,.75);text-shadow:0 1px 4px rgba(0,0,0,.6);direction:ltr;max-width:60vw}
 #art .shade{position:absolute;inset:auto 0 0 0;height:24vh;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 #lg{background:linear-gradient(150deg,var(--g1),var(--g2) 60%,var(--g3))}
 .lgw{position:absolute;top:3vw;bottom:6vw;left:14vw;right:14vw;display:flex;flex-direction:column}
@@ -218,7 +219,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 </div>
 
 <div class="ov" id="art"><div class="pic" id="artA"></div><div class="pic" id="artB" style="opacity:0"></div><div class="shade"></div>
-  <div class="mini"><span id="artInfo"></span><span class="t" id="artClk"></span></div></div>
+  <div class="mini"><span id="artInfo"></span><span class="t" id="artClk"></span></div><div class="cap" id="artCap"></div></div>
 
 <div class="ov" id="lg"><div class="lgw">
   <div class="zh" style="position:static;margin-bottom:1.4vw"><h2>دوري روشن هذا الأسبوع</h2><span class="mute" id="upd"></span></div>
@@ -349,13 +350,20 @@ const SADU=[['#9e1b22','#e8dcc0','#1b1b1b','#c9a04a'],['#1b1b1b','#d8c7a0','#8c1
 function saduSVG(c){const [a,b,k,g]=c;let s='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="'+b+'"/><rect width="400" height="60" fill="'+a+'"/><rect y="240" width="400" height="60" fill="'+a+'"/>';
   for(let x=0;x<400;x+=40){s+='<path d="M'+x+' 60 l20 30 l20 -30z" fill="'+k+'"/><path d="M'+x+' 240 l20 -30 l20 30z" fill="'+k+'"/><path d="M'+(x+20)+' 115 l20 35 l-20 35 l-20 -35z" fill="'+a+'"/><path d="M'+(x+20)+' 132 l10 18 l-10 18 l-10 -18z" fill="'+b+'"/><rect x="'+(x+6)+'" y="20" width="10" height="20" fill="'+g+'"/><rect x="'+(x+6)+'" y="260" width="10" height="20" fill="'+g+'"/>'}
   return 'url("data:image/svg+xml,'+encodeURIComponent(s+'<rect y="98" width="400" height="6" fill="'+k+'"/><rect y="196" width="400" height="6" fill="'+k+'"/></svg>')+'")'}
-const ARTS=CFG.art.length?CFG.art.map(u=>'url("'+u+'")'):SADU.map(saduSVG);
+const MINE=CFG.art.map(u=>({u})),ARTS=MINE.slice();let WORLD=[];
+const artCss=x=>'url("'+x.u+'")';
+function buildArts(){const src=SET.artSrc||'all',L=src==='mine'?MINE:src==='world'&&WORLD.length?WORLD:MINE.concat(WORLD);
+  // نخلط صورك مع الصور العالمية بالتناوب
+  const out=[];if(src==='all'){const n=Math.max(MINE.length,WORLD.length);for(let i=0;i<n;i++){if(MINE[i])out.push(MINE[i]);if(WORLD[i])out.push(WORLD[i])}}
+  ARTS.splice(0,ARTS.length,...(out.length?out:L));
+  $('artS').textContent=ARTS.length+' لوحة'+(WORLD.length&&src!=='mine'?' · تتجدد يوميًا':'')}
+async function loadWorldArt(){try{const r=await fetch('art-auto.json?d='+ymd(new Date()));if(r.ok){const j=await r.json();WORLD=(j.art||[]).map(a=>({u:a.u,cap:[a.t,a.a,a.l].filter(Boolean).join(' · ')}));buildArts();setBg()}}catch(e){}}
 let artI=0,artFlip=false,artTimer=null;
 function artShow(){const a=$('artA'),b=$('artB');artFlip=!artFlip;const on=artFlip?b:a,off=artFlip?a:b;
-  on.style.backgroundImage=ARTS[artI%ARTS.length];on.style.backgroundSize=CFG.art.length?'cover':'25vw auto';on.style.backgroundRepeat=CFG.art.length?'no-repeat':'repeat';
+  const it=ARTS[artI%ARTS.length];on.style.backgroundImage=artCss(it);on.style.backgroundSize='cover';on.style.backgroundRepeat='no-repeat';$('artCap').textContent=it.cap||'';
   on.style.opacity=1;off.style.opacity=0}
 function artNext(){artI++;artShow();setBg()}
-function setBg(){$('bg').style.backgroundImage=ARTS[artI%ARTS.length];try{localStorage.setItem('artI',artI)}catch(e){}}
+function setBg(){$('bg').style.backgroundImage=artCss(ARTS[artI%ARTS.length]);$('artIc').style.backgroundImage=artCss(ARTS[artI%ARTS.length]);try{localStorage.setItem('artI',artI)}catch(e){}}
 try{artI=+localStorage.getItem('artI')||0}catch(e){}
 setInterval(()=>{if(cur!=='art')artNext()},CFG.artEveryMin*60000);
 
@@ -591,6 +599,7 @@ const OPTS=[
   {k:'pre',t:'تنبيه قبل الأذان بـ 10 دقائق',v:()=>onOff(SET.pre),ch:()=>SET.pre=!SET.pre},
   {k:'preSnd',t:'نغمة التذكير قبل الأذان',d:'نغمة هادئة قصيرة',v:()=>onOff(SET.preSnd),ch:()=>{SET.preSnd=!SET.preSnd;if(SET.preSnd)chime()}},
   {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
+  {k:'artSrc',t:'مصدر اللوحات الجدارية',v:()=>({all:'صوري + صور عالمية',mine:'صوري فقط',world:'صور عالمية فقط'})[SET.artSrc||'all'],ch:s=>{const L=['all','mine','world'];SET.artSrc=L[(L.indexOf(SET.artSrc||'all')+s+3)%3];buildArts();artI=0;setBg()}},
   {k:'idle',t:'تحويل للوحة الجدارية بعد',v:()=>SET.idle?SET.idle+' دقيقة بدون استخدام':'إيقاف',ch:s=>{const L=[0,5,10,15,30,60];SET.idle=L[(L.indexOf(SET.idle)+s+L.length)%L.length]}}];
 let setMode='main';
 function setRender(){
@@ -633,8 +642,8 @@ window.onAppResume=()=>{lastInput=Date.now()};
 
 // ===== التشغيل =====
 $('msgS').textContent='«'+CFG.familyMsg+'»';
-$('artIc').style.backgroundImage=ARTS[0];$('artIc').style.backgroundSize=CFG.art.length?'cover':'7vw auto';
-$('artS').textContent=CFG.art.length?CFG.art.length+' لوحات من عندنا':'نقشة السدو';
+$('artIc').style.backgroundSize='cover';buildArts();loadWorldArt();setInterval(loadWorldArt,6*3600000);
+
 setBg();loadApps();nextMsg();setInterval(nextMsg,20000);
 tick();setInterval(tick,1000);focusEl(document.querySelector('#tiles .tile'));
 render();weather();setInterval(weather,30*60000);loadTrip();setInterval(loadTrip,3*3600000);
