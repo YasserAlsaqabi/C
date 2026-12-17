@@ -284,7 +284,7 @@ const CFG={
   ],
   quran:{                            // التلاوة المجدولة (mp3quran.net)
     days:[0,1,2,3,4],                 // الأحد إلى الخميس
-    full:{at:'13:00',reciter:'ماهر المعيقلي',server:'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/'},
+    full:{at:'11:00',until:'16:00',reciter:'ماهر المعيقلي',server:'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/'},
     baqarah:{at:'23:59',reciter:'ياسر الدوسري',server:'https://cdn.mp3quran.net/audio/yasser-dosari/r1/'}
   },
   artEveryMin:10                      // كل كم دقيقة تتغير اللوحة
@@ -629,7 +629,7 @@ const OPTS=[
   {k:'pre',t:'تنبيه قبل الأذان بـ 10 دقائق',v:()=>onOff(SET.pre),ch:()=>SET.pre=!SET.pre},
   {k:'preSnd',t:'نغمة التذكير قبل الأذان',d:'نغمة هادئة قصيرة',v:()=>onOff(SET.preSnd),ch:()=>{SET.preSnd=!SET.preSnd;if(SET.preSnd)chime()}},
   {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
-  {k:'quranOn',t:'التلاوة المجدولة',d:'الأحد–الخميس: 1 الظهر القرآن (المعيقلي) · 11:59 الليل البقرة (الدوسري)',v:()=>onOff(SET.quranOn),ch:()=>{SET.quranOn=!SET.quranOn;if(!SET.quranOn)qStop()}},
+  {k:'quranOn',t:'التلاوة المجدولة',d:'الأحد–الخميس: 11 الصبح–4 العصر القرآن (المعيقلي) · 11:59 الليل البقرة (الدوسري)',v:()=>onOff(SET.quranOn),ch:()=>{SET.quranOn=!SET.quranOn;if(!SET.quranOn)qStop()}},
   {k:'quranVol',t:'مستوى صوت التلاوة',v:()=>(SET.quranVol||15)+'%',ch:s=>{SET.quranVol=Math.max(5,Math.min(60,(SET.quranVol||15)+s*5));QA.volume=SET.quranVol/100}},
   {k:'quranNow',t:'التلاوة الآن',nav:1,v:()=>Q?'OK للإيقاف':'OK لتشغيل البقرة'},
   {k:'artNow',t:'عرض اللوحة الجدارية الآن',nav:1,v:()=>'OK للعرض'},
@@ -704,11 +704,12 @@ setInterval(qSave,30000);
 let qDone='';
 function qTick(now){
   if(Q&&qPauseUntil&&Date.now()>qPauseUntil){qPauseUntil=0;QA.play().catch(()=>{})}
+  if(Q&&Q.mode==='full'){const [eh,em]=CFG.quran.full.until.split(':').map(Number),end=new Date(now);end.setHours(eh,em,0,0);if(now>=end){qStop();return}}
   if(!SET.quranOn||!CFG.quran.days.includes(now.getDay()))return;
   const hm=pad(now.getHours())+':'+pad(now.getMinutes());
   for(const mode of ['full','baqarah']){const at=CFG.quran[mode].at,key=ymd(now)+mode;
     const [h,m]=at.split(':').map(Number),start=new Date(now);start.setHours(h,m,0,0);
-    if(qDone.indexOf(key)<0&&now>=start&&now-start<10*60000){qDone+=key+'|';qStart(mode)}}}
+    if(qDone.indexOf(key)<0&&now>=start&&now-start<10*60000){if(mode==='full'&&Q&&Q.mode==='baqarah')continue;qDone+=key+'|';qStart(mode)}}}
 function qAdhanPause(){if(Q){QA.pause();qPauseUntil=Date.now()+4*60000}}
 
 // ===== الرسائل =====
