@@ -185,6 +185,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 #art .pic{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity 1.2s}
 #art .abox{position:absolute;left:3vw;bottom:2.6vw;width:31vw;padding:1.1vw 1.4vw;border-radius:1.6vw;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 .6vw 2.2vw rgba(0,0,0,.22);display:flex;flex-direction:column;gap:.55vw;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 #art .ar{display:flex;gap:.7vw;align-items:flex-start;font-size:1em;font-weight:500;color:rgba(255,255,255,.92);line-height:1.5}
+#art .ar.aq{color:#ffe6a8;border-top:1px solid rgba(255,255,255,.14);padding-top:.5vw}
 #art .ar i{font-style:normal;width:1.6vw;flex:none;text-align:center}
 #art .ar.az span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em;transition:opacity .6s}
 #art .aclk{position:absolute;right:3.2vw;bottom:2.2vw;text-align:right;text-shadow:0 .2vw 1vw rgba(0,0,0,.4)}
@@ -235,7 +236,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 </div>
 
 <div class="ov" id="art"><div class="pic" id="artA"></div><div class="pic" id="artB" style="opacity:0"></div><div class="shade"></div>
-  <div class="abox"><div class="ar"><i>🕌</i><span id="aPr"></span></div><div class="ar"><i>✈️</i><span id="aTrip"></span></div><div class="ar az"><i id="aZi">🌙</i><span id="aZk"></span></div></div>
+  <div class="abox"><div class="ar"><i>🕌</i><span id="aPr"></span></div><div class="ar"><i>✈️</i><span id="aTrip"></span></div><div class="ar az"><i id="aZi">🌙</i><span id="aZk"></span></div><div class="ar aq" id="aQ" style="display:none"><i>📖</i><span id="aQt"></span></div></div>
   <div class="aclk"><div class="ad" id="artDate"></div><div class="at" id="artClk"></div></div><span id="artInfo" style="display:none"></span><div class="cap" id="artCap"></div></div>
 
 <div class="ov" id="lg"><div class="lgw">
@@ -694,7 +695,7 @@ const SURAH='الفاتحة البقرة آل_عمران النساء المائ
 const QA=new Audio();QA.preload='none';let Q=null,qPauseUntil=0;
 const qGet=()=>{try{return JSON.parse(localStorage.getItem('qpos'))||{n:1,t:0}}catch(e){return {n:1,t:0}}};
 const qSave=()=>{if(Q&&Q.mode==='full')try{localStorage.setItem('qpos',JSON.stringify({n:Q.n,t:Math.floor(QA.currentTime||0)}))}catch(e){}};
-function qShow(){const el=$('qNow');if(!Q){el.style.display='none';return}el.style.display='';el.textContent='📖 يُتلى الآن: سورة '+SURAH[Q.n-1]+' · '+Q.r}
+function qShow(){const el=$('qNow');if(!Q){el.style.display='none';$('aQ').style.display='none';return}el.style.display='';el.textContent='📖 يُتلى الآن: سورة '+SURAH[Q.n-1]+' · '+Q.r;$('aQ').style.display='';$('aQt').textContent='يُتلى الآن: سورة '+SURAH[Q.n-1]+' · بصوت '+Q.r}
 function qPlay(n,t){const c=Q.mode==='full'?CFG.quran.full:CFG.quran.baqarah;Q.n=n;QA.src=c.server+String(n).padStart(3,'0')+'.mp3';QA.volume=Math.max(.02,(SET.quranVol||15)/100);
   QA.onloadedmetadata=()=>{if(t)QA.currentTime=t};const p=QA.play();if(p&&p.catch)p.catch(()=>{});qShow()}
 function qStart(mode){qStop(true);Q={mode,r:(mode==='full'?CFG.quran.full:CFG.quran.baqarah).reciter};
