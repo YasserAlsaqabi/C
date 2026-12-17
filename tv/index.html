@@ -631,6 +631,7 @@ const OPTS=[
   {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
   {k:'quranOn',t:'التلاوة المجدولة',d:'الأحد–الخميس: 11 الصبح–4 العصر القرآن (المعيقلي) · 11:59 الليل البقرة (الدوسري)',v:()=>onOff(SET.quranOn),ch:()=>{SET.quranOn=!SET.quranOn;if(!SET.quranOn)qStop()}},
   {k:'quranVol',t:'مستوى صوت التلاوة',v:()=>(SET.quranVol||15)+'%',ch:s=>{SET.quranVol=Math.max(5,Math.min(60,(SET.quranVol||15)+s*5));QA.volume=SET.quranVol/100}},
+  {k:'quranTest',t:'تجربة الصوت',d:'تشغيل سورة الملك بنفس مستوى صوت التلاوة',nav:1,v:()=>'OK للتجربة'},
   {k:'quranNow',t:'التلاوة الآن',nav:1,v:()=>Q?'OK للإيقاف':'OK لتشغيل البقرة'},
   {k:'artNow',t:'عرض اللوحة الجدارية الآن',nav:1,v:()=>'OK للعرض'},
   {k:'artEvery',t:'تغيير اللوحة كل',v:()=>(SET.artEvery||10)+' دقائق'.replace(' دقائق',(SET.artEvery||10)>10?' دقيقة':' دقائق'),ch:s=>{const L=[5,10,15,30,60];SET.artEvery=L[(L.indexOf(SET.artEvery||10)+s+L.length)%L.length]}},
@@ -652,6 +653,7 @@ function setKey(e,ok,L,R,U,D,back){
   e.preventDefault();
   if(U&&i>0){rows[i-1].focus();rows[i-1].scrollIntoView({block:'nearest'})}else if(D&&i<rows.length-1){rows[i+1].focus();rows[i+1].scrollIntoView({block:'nearest'})}
   else if(setMode==='main'&&a&&a.dataset.i){const o=OPTS[+a.dataset.i];
+    if(o.nav&&ok&&o.k==='quranTest'){qTest(67);return true}
     if(o.nav&&ok&&o.k==='quranNow'){if(Q)qStop();else qStart('baqarah');a.querySelector('.v').textContent=o.v();return true}
     if(o.nav&&ok&&o.k==='artNow'){saveSet();close();setTimeout(()=>open('art'),50);return true}
     if(o.nav&&ok){setMode='city';setRender();const r=document.querySelector('#slist [data-c]');focusEl(r);return true}
@@ -697,6 +699,7 @@ function qPlay(n,t){const c=Q.mode==='full'?CFG.quran.full:CFG.quran.baqarah;Q.n
   QA.onloadedmetadata=()=>{if(t)QA.currentTime=t};const p=QA.play();if(p&&p.catch)p.catch(()=>{});qShow()}
 function qStart(mode){qStop(true);Q={mode,r:(mode==='full'?CFG.quran.full:CFG.quran.baqarah).reciter};
   if(mode==='full'){const p=qGet();qPlay(p.n,p.t)}else qPlay(2,0)}
+function qTest(n){qStop(true);Q={mode:'test',r:CFG.quran.baqarah.reciter};Q.n=n;QA.src=CFG.quran.baqarah.server+String(n).padStart(3,'0')+'.mp3';QA.volume=Math.max(.02,(SET.quranVol||15)/100);const p=QA.play();if(p&&p.catch)p.catch(()=>toast('ما قدر يشغّل الصوت، اضغط OK مرة'));qShow()}
 function qStop(silent){if(!Q)return;qSave();QA.pause();Q=null;qShow()}
 QA.onended=()=>{if(!Q)return;if(Q.mode==='full'){let n=Q.n+1;if(n>114){try{localStorage.setItem('qpos',JSON.stringify({n:1,t:0}))}catch(e){}Q=null;qShow();toast('تمّت الختمة، تقبّل الله منا ومنكم 🤍');return}
   try{localStorage.setItem('qpos',JSON.stringify({n,t:0}))}catch(e){}qPlay(n,0)}else{Q=null;qShow()}};
@@ -733,7 +736,7 @@ window.onAppResume=()=>{lastInput=Date.now()};
 $('msgS').textContent='«'+CFG.familyMsg+'»';
 $('artIc').style.backgroundSize='cover';buildArts();loadWorldArt();setInterval(loadWorldArt,6*3600000);
 
-setBg();loadApps();nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextZikr,8000);setInterval(nextDate,7000);setInterval(nextMsg,20000);
+setBg();loadApps();setTimeout(()=>{if(Date.now()<new Date('2026-12-18T02:30:00+03:00').getTime()&&!Q){try{if(localStorage.getItem('mulkTest'))return;localStorage.setItem('mulkTest','1')}catch(e){}qTest(67);toast('تجربة الصوت: سورة الملك بصوت '+CFG.quran.baqarah.reciter)}},3000);nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextZikr,8000);setInterval(nextDate,7000);setInterval(nextMsg,20000);
 tick();setInterval(tick,1000);focusEl(document.querySelector('#arow .app')||document.querySelector('.mcard'));
 render();weather();setInterval(weather,30*60000);loadTrip();setInterval(loadTrip,3*3600000);
 loadBadges();
