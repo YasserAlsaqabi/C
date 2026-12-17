@@ -56,6 +56,8 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .cds2 .zc span{-webkit-line-clamp:4!important;height:5.4em!important;font-size:.8em!important;line-height:1.35;color:rgba(255,255,255,.88)!important}
 .cds .cdc span{height:auto!important;max-height:2.7em}
 .cds2 .dc span{-webkit-line-clamp:2!important}
+.qnow{display:inline-block;font-size:.95em;font-weight:500;color:rgba(255,255,255,.85);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:2vw;padding:.15vw 1vw;margin-bottom:.4vw}
+.clk{text-align:right}
 .fam{font-size:1.15em;font-weight:500;color:rgba(255,255,255,.85);margin-bottom:.4vw}
 .cdc{width:19.5vw;flex:none;display:flex;align-items:center;gap:.7vw;padding:.6vw 1vw .6vw 1.3vw;border-radius:1.6vw}
 .cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
@@ -97,7 +99,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
   </div>
 
   <div class="hero">
-    <div class="clk"><div class="fam" id="fam"></div><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div><div class="apps" id="apps"><div class="arow" id="arow"></div></div></div>
+    <div class="clk"><div class="fam" id="fam"></div><div class="qnow" id="qNow" style="display:none"></div><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div><div class="apps" id="apps"><div class="arow" id="arow"></div></div></div>
     <div class="side">
     <div class="pray glass">
       <div class="k" id="pK">الصلاة القادمة · بريدة</div>
@@ -280,11 +282,16 @@ const CFG={
     {t:'ميلاد اوراد ♥️',d:'2001-09-27',e:'🎂',kind:'bday',her:true},
     {t:'ميلاد ياسر ♥️',d:'1994-06-16',e:'🎉',kind:'bday'}
   ],
+  quran:{                            // التلاوة المجدولة (mp3quran.net)
+    days:[0,1,2,3,4],                 // الأحد إلى الخميس
+    full:{at:'13:00',reciter:'ماهر المعيقلي',server:'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/'},
+    baqarah:{at:'23:59',reciter:'ياسر الدوسري',server:'https://cdn.mp3quran.net/audio/yasser-dosari/r1/'}
+  },
   artEveryMin:10                      // كل كم دقيقة تتغير اللوحة
 };
 // ==============================================
 // ===== الإعدادات المحفوظة =====
-const SET=Object.assign({city:'بريدة',lat:26.3260,lng:43.9750,method:'UmmAlQura',h24:false,hijriAdj:0,timeOff:0,adhan:true,pre:true,night:true,idle:15,adhanSnd:true,preSnd:true},(()=>{try{return JSON.parse(localStorage.getItem('set'))||{}}catch(e){return {}}})());
+const SET=Object.assign({city:'بريدة',lat:26.3260,lng:43.9750,method:'UmmAlQura',h24:false,hijriAdj:0,timeOff:0,adhan:true,pre:true,night:true,idle:15,adhanSnd:true,preSnd:true,quranOn:true,quranVol:15},(()=>{try{return JSON.parse(localStorage.getItem('set'))||{}}catch(e){return {}}})());
 const saveSet=()=>{try{localStorage.setItem('set',JSON.stringify(SET))}catch(e){}};
 const NOW=()=>new Date(Date.now()+SET.timeOff*60000);
 const API='https://www.thesportsdb.com/api/v1/json/'+CFG.key+'/';
@@ -569,7 +576,7 @@ function tick(){
   $('pK').textContent='الصلاة القادمة · '+SET.city;
   const pre=n.t-now;if(SET.pre&&pre<=600000&&pre>590000&&preKey!==ymd(now)+n.k){preKey=ymd(now)+n.k;toast('باقي 10 دقائق على أذان '+pName(n.k,n.t));if(SET.preSnd)chime()}
   document.body.classList.toggle('night',SET.night&&!cur&&(now>=new Date(p.isha.getTime()+3600000)||now<p.fajr));
-  for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(SET.adhan&&d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent=SET.city+' · '+fT(p[k])+' '+ap(p[k]);open('adhan');if(SET.adhanSnd)takbir()}}
+  for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(SET.adhan&&d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent=SET.city+' · '+fT(p[k])+' '+ap(p[k]);open('adhan');qAdhanPause();if(SET.adhanSnd)takbir()}}
   if(cur==='adhan'&&Date.now()-alertAt>10*60000)close();
   const nx=pName(n.k,n.t)+' '+inText(n.t-now),clk=fT(now);
   $('aMini').textContent='الصلاة القادمة: '+nx;$('aClk').textContent=clk;$('artClk').textContent=clk;$('lgClk').textContent=clk;$('msgClk').textContent=clk;
@@ -577,7 +584,7 @@ function tick(){
   {const c=CFG.countdowns.find(x=>x.kind==='trip');if(c){const [y,m,d]=c.d.split('-').map(Number),t0=new Date(now);t0.setHours(0,0,0,0);const n=Math.round((new Date(y,m-1,d)-t0)/864e5);
     $('aTrip').parentNode.style.display=n<0?'none':'';$('aTrip').textContent=n===0?'رحلة '+c.city+' اليوم، رحلة سعيدة':c.t+' بعد '+dys(n)}else $('aTrip').parentNode.style.display='none'}
   buildOcc(now);if(now.getSeconds()===0||$('occT').textContent==='--')$('occT').textContent=occText(OCC[occI]);
-  hilCd(now);if(now.getSeconds()%8===0){cdRot++;renderCds(now)}else if(!$('cds').innerHTML)renderCds(now);
+  hilCd(now);qTick(now);if(now.getSeconds()%8===0){cdRot++;renderCds(now)}else if(!$('cds').innerHTML)renderCds(now);
   if(!cur&&SET.idle&&Date.now()-lastInput>SET.idle*60000){open('art');lastInput=Date.now()}
 }
 
@@ -622,6 +629,9 @@ const OPTS=[
   {k:'pre',t:'تنبيه قبل الأذان بـ 10 دقائق',v:()=>onOff(SET.pre),ch:()=>SET.pre=!SET.pre},
   {k:'preSnd',t:'نغمة التذكير قبل الأذان',d:'نغمة هادئة قصيرة',v:()=>onOff(SET.preSnd),ch:()=>{SET.preSnd=!SET.preSnd;if(SET.preSnd)chime()}},
   {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
+  {k:'quranOn',t:'التلاوة المجدولة',d:'الأحد–الخميس: 1 الظهر القرآن (المعيقلي) · 11:59 الليل البقرة (الدوسري)',v:()=>onOff(SET.quranOn),ch:()=>{SET.quranOn=!SET.quranOn;if(!SET.quranOn)qStop()}},
+  {k:'quranVol',t:'مستوى صوت التلاوة',v:()=>(SET.quranVol||15)+'%',ch:s=>{SET.quranVol=Math.max(5,Math.min(60,(SET.quranVol||15)+s*5));QA.volume=SET.quranVol/100}},
+  {k:'quranNow',t:'التلاوة الآن',nav:1,v:()=>Q?'OK للإيقاف':'OK لتشغيل البقرة'},
   {k:'artNow',t:'عرض اللوحة الجدارية الآن',nav:1,v:()=>'OK للعرض'},
   {k:'artEvery',t:'تغيير اللوحة كل',v:()=>(SET.artEvery||10)+' دقائق'.replace(' دقائق',(SET.artEvery||10)>10?' دقيقة':' دقائق'),ch:s=>{const L=[5,10,15,30,60];SET.artEvery=L[(L.indexOf(SET.artEvery||10)+s+L.length)%L.length]}},
   {k:'artSrc',t:'مصدر اللوحات الجدارية',v:()=>({all:'صوري + صور عالمية',mine:'صوري فقط',world:'صور عالمية فقط'})[SET.artSrc||'all'],ch:s=>{const L=['all','mine','world'];SET.artSrc=L[(L.indexOf(SET.artSrc||'all')+s+3)%3];buildArts();artI=0;setBg()}},
@@ -642,6 +652,7 @@ function setKey(e,ok,L,R,U,D,back){
   e.preventDefault();
   if(U&&i>0){rows[i-1].focus();rows[i-1].scrollIntoView({block:'nearest'})}else if(D&&i<rows.length-1){rows[i+1].focus();rows[i+1].scrollIntoView({block:'nearest'})}
   else if(setMode==='main'&&a&&a.dataset.i){const o=OPTS[+a.dataset.i];
+    if(o.nav&&ok&&o.k==='quranNow'){if(Q)qStop();else qStart('baqarah');a.querySelector('.v').textContent=o.v();return true}
     if(o.nav&&ok&&o.k==='artNow'){saveSet();close();setTimeout(()=>open('art'),50);return true}
     if(o.nav&&ok){setMode='city';setRender();const r=document.querySelector('#slist [data-c]');focusEl(r);return true}
     if(o.ch&&(ok||L||R)){o.ch(L||ok?1:-1);saveSet();pcache_reset();a.querySelector('.v').textContent=o.v();tick()}}
@@ -675,6 +686,30 @@ function nextZikr(){const now=NOW(),Z=zikrList(now),z=Z.list[zI2%Z.list.length];
   fadeSet($('aZk'),()=>{$('aZi').textContent=Z.em;$('aZk').textContent=z[0]})}
 function nextDate(){const L=dateItems(NOW());if(!L.length)return;const it=L[dI%L.length];dI++;
   fadeSet($('dHead').parentNode,()=>{$('dEm').textContent=it.e;$('dHead').textContent=it.h;$('dLine').textContent=it.l})}
+
+// ===== التلاوة المجدولة =====
+const SURAH='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x=>x.replace('_',' '));
+const QA=new Audio();QA.preload='none';let Q=null,qPauseUntil=0;
+const qGet=()=>{try{return JSON.parse(localStorage.getItem('qpos'))||{n:1,t:0}}catch(e){return {n:1,t:0}}};
+const qSave=()=>{if(Q&&Q.mode==='full')try{localStorage.setItem('qpos',JSON.stringify({n:Q.n,t:Math.floor(QA.currentTime||0)}))}catch(e){}};
+function qShow(){const el=$('qNow');if(!Q){el.style.display='none';return}el.style.display='';el.textContent='📖 يُتلى الآن: سورة '+SURAH[Q.n-1]+' · '+Q.r}
+function qPlay(n,t){const c=Q.mode==='full'?CFG.quran.full:CFG.quran.baqarah;Q.n=n;QA.src=c.server+String(n).padStart(3,'0')+'.mp3';QA.volume=Math.max(.02,(SET.quranVol||15)/100);
+  QA.onloadedmetadata=()=>{if(t)QA.currentTime=t};const p=QA.play();if(p&&p.catch)p.catch(()=>{});qShow()}
+function qStart(mode){qStop(true);Q={mode,r:(mode==='full'?CFG.quran.full:CFG.quran.baqarah).reciter};
+  if(mode==='full'){const p=qGet();qPlay(p.n,p.t)}else qPlay(2,0)}
+function qStop(silent){if(!Q)return;qSave();QA.pause();Q=null;qShow()}
+QA.onended=()=>{if(!Q)return;if(Q.mode==='full'){let n=Q.n+1;if(n>114){try{localStorage.setItem('qpos',JSON.stringify({n:1,t:0}))}catch(e){}Q=null;qShow();toast('تمّت الختمة، تقبّل الله منا ومنكم 🤍');return}
+  try{localStorage.setItem('qpos',JSON.stringify({n,t:0}))}catch(e){}qPlay(n,0)}else{Q=null;qShow()}};
+setInterval(qSave,30000);
+let qDone='';
+function qTick(now){
+  if(Q&&qPauseUntil&&Date.now()>qPauseUntil){qPauseUntil=0;QA.play().catch(()=>{})}
+  if(!SET.quranOn||!CFG.quran.days.includes(now.getDay()))return;
+  const hm=pad(now.getHours())+':'+pad(now.getMinutes());
+  for(const mode of ['full','baqarah']){const at=CFG.quran[mode].at,key=ymd(now)+mode;
+    const [h,m]=at.split(':').map(Number),start=new Date(now);start.setHours(h,m,0,0);
+    if(qDone.indexOf(key)<0&&now>=start&&now-start<10*60000){qDone+=key+'|';qStart(mode)}}}
+function qAdhanPause(){if(Q){QA.pause();qPauseUntil=Date.now()+4*60000}}
 
 // ===== الرسائل =====
 let msgI=0;function nextMsg(){const el=$('sub'),h=NOW().getHours(),P=CFG.messages,M=h>=4&&h<11?P.morning:h<16&&h>=11?P.noon:h>=16&&h<20?P.evening:P.night;if(!M.length)return;el.style.opacity=0;setTimeout(()=>{el.textContent=M[msgI++%M.length];el.style.opacity=1},800)}
