@@ -41,13 +41,17 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .chip{display:flex;align-items:center;gap:.5vw;padding:.4vw 1.1vw;border-radius:3vw;font-weight:600;font-size:.95em}
 .gear{padding:.4vw .7vw;outline:none;cursor:pointer}.gear:focus{background:rgba(255,255,255,.25);box-shadow:0 0 0 .2vw #fff}
 .chip svg{width:1.1vw;height:1.1vw}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 25vw 25vw;gap:1.2vw;align-items:stretch;margin-top:1vw}
+.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw;width:51vw;align-self:start}
+.side .pray{width:auto}
+.cds,.cds2{display:contents!important}
+.side .cdc{width:auto!important}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.2vw;align-items:stretch;margin-top:1vw}
 .hero .clk{align-self:start}
 .hero>.pray{align-self:start}
 .cds{display:flex;gap:.8vw;justify-content:flex-start;margin-top:1.1vw}
 .cds2{margin-top:.8vw}
 .cds .cdc{height:7.2vw;align-items:center}
-.cds2 .zc,.cds2 .dc{width:19.5vw}
+
 .cds2 .cdc>div:last-child{transition:opacity .6s}
 .cds2 .zc span{-webkit-line-clamp:4!important;height:5.4em!important;font-size:.8em!important;line-height:1.35;color:rgba(255,255,255,.88)!important}
 .cds .cdc span{height:auto!important;max-height:2.7em}
@@ -93,7 +97,8 @@ body.night #home,body.night #bg{filter:brightness(.55)}
   </div>
 
   <div class="hero">
-    <div class="clk"><div class="fam" id="fam"></div><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div><div class="cds" id="cds"></div><div class="cds cds2"><div class="cdc glass zc"><div class="em" id="zEm">🌙</div><div><b id="zHead">أذكار المساء</b><span id="zLine"></span></div></div><div class="cdc glass dc"><div class="em" id="dEm">📅</div><div><b id="dHead">--</b><span id="dLine"></span></div></div></div></div>
+    <div class="clk"><div class="fam" id="fam"></div><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div></div>
+    <div class="side">
     <div class="pray glass">
       <div class="k" id="pK">الصلاة القادمة · بريدة</div>
       <div class="n"><span id="pN">--</span><b id="pT"></b></div>
@@ -105,6 +110,8 @@ body.night #home,body.night #bg{filter:brightness(.55)}
       <div class="n mt"><span class="logo" id="lH"></span><span id="nH">--</span><span class="s" id="hS">×</span><span id="nA">--</span><span class="logo" id="lA"></span></div>
       <div class="c" id="hD">جاري التحميل...</div>
       <div class="prs mi"><div><span id="hL1">اليوم</span><b id="hV1">--</b></div><div><span id="hL2">الوقت</span><b id="hV2">--</b></div><div><span id="hL3">المباراة السابقة</span><b id="hV3">--</b></div></div>
+    </div>
+    <div class="cds" id="cds"></div><div class="cds cds2"><div class="cdc glass zc"><div class="em" id="zEm">🌙</div><div><b id="zHead">أذكار المساء</b><span id="zLine"></span></div></div><div class="cdc glass dc"><div class="em" id="dEm">📅</div><div><b id="dHead">--</b><span id="dLine"></span></div></div></div>
     </div>
   </div>
 
@@ -274,8 +281,8 @@ const CFG={
   personal:[                         // تواريخنا (سنة-شهر-يوم)
     {t:'ملكتنا',d:'2025-06-13',e:'💍',kind:'anniv'},
     {t:'زواجنا',d:'2025-07-24',e:'💞',kind:'anniv'},
-    {t:'ميلاد زوجتي ♥️',d:'2001-09-27',e:'🎂',kind:'bday',her:true},
-    {t:'ميلادي',d:'1994-06-16',e:'🎉',kind:'bday'}
+    {t:'ميلاد اوراد ♥️',d:'2001-09-27',e:'🎂',kind:'bday',her:true},
+    {t:'ميلاد ياسر ♥️',d:'1994-06-16',e:'🎉',kind:'bday'}
   ],
   artEveryMin:10                      // كل كم دقيقة تتغير اللوحة
 };
@@ -659,7 +666,7 @@ function dateItems(now){
     let nx=new Date(t0.getFullYear(),m-1,d);if(nx<t0)nx=new Date(t0.getFullYear()+1,m-1,d);const left=Math.round((nx-t0)/864e5),nth=nx.getFullYear()-y;
     if(p.kind==='anniv'){const passed=Y?yrs(Y)+(M?' و'+mos(M):''):M?mos(M):dys(Math.round((t0-start)/864e5));
       out.push({e:p.e,h:p.t,l:left===0?'اليوم الذكرى '+(ORD[nth]||nth)+' 🤍':'مرّ عليها '+passed+' · باقي '+dys(left)+' للذكرى '+(ORD[nth]||nth)})}
-    else{out.push({e:p.e,h:p.t,l:left===0?'اليوم عيد '+(p.her?'ميلادها':'ميلادي')+' 🎉':(p.her?'عمرها ':'عمري ')+Y+' سنة · باقي '+dys(left)+' لعيد '+(p.her?'ميلادها':'ميلادي')})}}
+    else{out.push({e:p.e,h:p.t,l:left===0?'اليوم عيد '+(p.her?'ميلادها':'ميلاده')+' 🎉':(p.her?'عمرها ':'عمره ')+Y+' سنة · باقي '+dys(left)+' لعيد '+(p.her?'ميلادها':'ميلاده')})}}
   return out}
 let dI=0,zI2=0;
 function zikrList(now){const p=prayers(now),L=now>=p.fajr&&now<p.dhuhr?MORNING:now>=p.asr&&now<p.isha?EVENING:null;
