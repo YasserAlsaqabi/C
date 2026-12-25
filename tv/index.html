@@ -31,7 +31,14 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 <!-- ===== الشاشة الرئيسية ===== -->
 <style>
 #bg{position:fixed;inset:0;background:#24357a center/cover no-repeat;transition:background-image 1.5s}
-#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(28,48,150,.78),rgba(14,24,80,.86));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(92,80,70,.84),rgba(48,42,37,.92));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#fx .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,160,.22),rgba(255,206,160,0) 68%);animation:drift linear infinite alternate;will-change:transform}
+#fx .ht{position:absolute;bottom:-6vw;width:2vw;height:2vw;opacity:0;animation:rise linear infinite;will-change:transform,opacity}
+#fx .ht svg{width:100%;height:100%;fill:rgba(255,190,175,.55)}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes rise{0%{transform:translate(0,0) rotate(-8deg);opacity:0}10%{opacity:var(--o)}50%{transform:translate(var(--sw),-55vh) rotate(8deg)}90%{opacity:var(--o)}100%{transform:translate(0,-115vh) rotate(-6deg);opacity:0}}
+body.nofx #fx{display:none}
 #home{position:fixed;inset:0;padding:2.6vw 4vw 1.4vw;display:grid;grid-template-rows:auto 1fr auto;gap:1.2vw}
 .top{display:flex;justify-content:space-between;align-items:flex-start}
 .hi h1{font-size:1.7em;font-weight:700;line-height:1.4}
@@ -88,7 +95,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 .prs b{font-size:1em;font-weight:700;direction:ltr;display:block}
 .prs .on{background:rgba(255,255,255,.16)}.prs .on span{color:#fff}
 </style>
-<div id="bg"></div><div id="home">
+<div id="bg"></div><div id="fx"></div><div id="home">
   <div class="top">
     <div class="hi"><h1><span id="greet">مساء الخير</span><span class="g2" id="greet2"></span></h1><p id="sub"></p></div>
     <div class="chips">
@@ -634,6 +641,7 @@ const OPTS=[
   {k:'quranVol',t:'مستوى صوت التلاوة',v:()=>(SET.quranVol||15)+'%',ch:s=>{SET.quranVol=Math.max(5,Math.min(60,(SET.quranVol||15)+s*5));QA.volume=SET.quranVol/100}},
   {k:'quranTest',t:'تجربة الصوت',d:'تشغيل سورة الملك بنفس مستوى صوت التلاوة',nav:1,v:()=>'OK للتجربة'},
   {k:'quranNow',t:'التلاوة الآن',nav:1,v:()=>Q?'OK للإيقاف':'OK لتشغيل البقرة'},
+  {k:'fx',t:'حركة الخلفية',d:'أضواء دافئة وقلوب تطفو بهدوء',v:()=>onOff(SET.fx!==false),ch:()=>{SET.fx=SET.fx===false;applyFx()}},
   {k:'artNow',t:'عرض اللوحة الجدارية الآن',nav:1,v:()=>'OK للعرض'},
   {k:'artEvery',t:'تغيير اللوحة كل',v:()=>(SET.artEvery||10)+' دقائق'.replace(' دقائق',(SET.artEvery||10)>10?' دقيقة':' دقائق'),ch:s=>{const L=[5,10,15,30,60];SET.artEvery=L[(L.indexOf(SET.artEvery||10)+s+L.length)%L.length]}},
   {k:'artSrc',t:'مصدر اللوحات الجدارية',v:()=>({all:'صوري + صور عالمية',mine:'صوري فقط',world:'صور عالمية فقط'})[SET.artSrc||'all'],ch:s=>{const L=['all','mine','world'];SET.artSrc=L[(L.indexOf(SET.artSrc||'all')+s+3)%3];buildArts();artI=0;setBg()}},
@@ -716,6 +724,14 @@ function qTick(now){
     if(qDone.indexOf(key)<0&&now>=start&&now-start<10*60000){if(mode==='full'&&Q&&Q.mode==='baqarah')continue;qDone+=key+'|';qStart(mode)}}}
 function qAdhanPause(){if(Q){QA.pause();qPauseUntil=Date.now()+4*60000}}
 
+// ===== خلفية متحركة: أضواء دافئة وقلوب تطفو بهدوء =====
+(function(){const fx=$('fx'),r=(a,b)=>a+Math.random()*(b-a);let h='';
+  for(let i=0;i<7;i++){const s=r(14,30);h+='<div class="bk" style="width:'+s+'vw;height:'+s+'vw;left:'+r(-8,85)+'vw;top:'+r(-10,70)+'vh;--dx:'+r(-12,12)+'vw;--dy:'+r(-10,10)+'vh;animation-duration:'+r(40,75)+'s;animation-delay:-'+r(0,40)+'s"></div>'}
+  const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.1 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.8 3.6 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+  for(let i=0;i<6;i++){const s=r(1.2,2.6);h+='<div class="ht" style="left:'+r(3,95)+'vw;width:'+s+'vw;height:'+s+'vw;--o:'+r(.25,.5).toFixed(2)+';--sw:'+r(-4,4)+'vw;animation-duration:'+r(45,80)+'s;animation-delay:-'+r(0,70)+'s">'+heart+'</div>'}
+  fx.innerHTML=h})();
+function applyFx(){document.body.classList.toggle('nofx',SET.fx===false)}
+
 // ===== الرسائل =====
 let msgI=0;function nextMsg(){const el=$('sub'),h=NOW().getHours(),P=CFG.messages,M=h>=4&&h<11?P.morning:h<16&&h>=11?P.noon:h>=16&&h<20?P.evening:P.night;if(!M.length)return;el.style.opacity=0;setTimeout(()=>{el.textContent=M[msgI++%M.length];el.style.opacity=1},800)}
 
@@ -737,7 +753,7 @@ window.onAppResume=()=>{lastInput=Date.now()};
 $('msgS').textContent='«'+CFG.familyMsg+'»';
 $('artIc').style.backgroundSize='cover';buildArts();loadWorldArt();setInterval(loadWorldArt,6*3600000);
 
-setBg();loadApps();setTimeout(()=>{if(Date.now()<new Date('2026-12-18T02:30:00+03:00').getTime()&&!Q){try{if(localStorage.getItem('mulkTest'))return;localStorage.setItem('mulkTest','1')}catch(e){}qTest(67);toast('تجربة الصوت: سورة الملك بصوت '+CFG.quran.baqarah.reciter)}},3000);nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextZikr,8000);setInterval(nextDate,7000);setInterval(nextMsg,20000);
+applyFx();setBg();loadApps();setTimeout(()=>{if(Date.now()<new Date('2026-12-18T02:30:00+03:00').getTime()&&!Q){try{if(localStorage.getItem('mulkTest'))return;localStorage.setItem('mulkTest','1')}catch(e){}qTest(67);toast('تجربة الصوت: سورة الملك بصوت '+CFG.quran.baqarah.reciter)}},3000);nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextZikr,8000);setInterval(nextDate,7000);setInterval(nextMsg,20000);
 tick();setInterval(tick,1000);focusEl(document.querySelector('#arow .app')||document.querySelector('.mcard'));
 render();weather();setInterval(weather,30*60000);loadTrip();setInterval(loadTrip,3*3600000);
 loadBadges();
