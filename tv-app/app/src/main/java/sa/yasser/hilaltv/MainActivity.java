@@ -9,6 +9,10 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.webkit.RenderProcessGoneDetail;
+import android.widget.FrameLayout;
 import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.View;
@@ -27,25 +31,31 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private static final String URL = "https://yasseralsaqabi.github.io/C/tv/";
     private WebView web;
+    private FrameLayout root;
+    private final Handler h = new Handler(Looper.getMainLooper());
+    private volatile long lastBeat = System.currentTimeMillis();
+    private int reloads = 0;
+    private boolean visible = false;
+
+    // حارس: إذا الصفحة ما نبضت 90 ثانية (تجمّدت)، نعيد تحميلها، وإذا تكرر نعيد بناء العارض
+    private final Runnable watchdog = new Runnable() {
+        @Override public void run() {
+            if (visible && System.currentTimeMillis() - lastBeat > 90000) {
+                lastBeat = System.currentTimeMillis();
+                if (++reloads >= 3) { reloads = 0; rebuild(); } else { web.resumeTimers(); web.reload(); }
+            }
+            h.postDelayed(this, 30000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        web = new WebView(this);
-        WebSettings s = web.getSettings();
-        s.setJavaScriptEnabled(true);
-        s.setDomStorageEnabled(true);
-        s.setMediaPlaybackRequiresUserGesture(false);
-        web.setBackgroundColor(0xFF2C4BD4);
-        web.setWebViewClient(new WebViewClient());
-        web.addJavascriptInterface(new Bridge(), "HomeApp");
-        web.setFocusable(true);
-        web.setFocusableInTouchMode(true);
-        setContentView(web);
+        root = new FrameLayout(this);
+        setContentView(root);
+        makeWeb();
         hideBars();
-        web.loadUrl(URL);
-        web.requestFocus();
     }
 
     // جسر بين الصفحة والتلفزيون: قائمة التطبيقات وتشغيلها
@@ -92,7 +102,10 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public String version() { return "1.2"; }
+        public String version() { return "1.3"; }
+
+        @JavascriptInterface
+        public void beat() { lastBeat = System.currentTimeMillis(); reloads = 0; }
 
         // جلب بيانات من الإنترنت بدون قيود المتصفح
         @JavascriptInterface
@@ -124,6 +137,30 @@ public class MainActivity extends Activity {
         return "data:image/png;base64," + Base64.encodeToString(bo.toByteArray(), Base64.NO_WRAP);
     }
 
+    private void makeWeb() {
+        web = new WebView(this);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        web.setBackgroundColor(0xFF302A25);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { h.post(MainActivity.this::rebuild); return true; }
+        });
+        web.addJavascriptInterface(new Bridge(), "HomeApp");
+        web.setFocusable(true);
+        web.setFocusableInTouchMode(true);
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        web.loadUrl(URL);
+        web.requestFocus();
+    }
+
+    private void rebuild() {
+        try { root.removeView(web); web.destroy(); } catch (Exception e) { }
+        lastBeat = System.currentTimeMillis();
+        makeWeb();
+    }
+
     private void hideBars() {
         getWindow().getDecorView().setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
@@ -139,8 +176,8 @@ public class MainActivity extends Activity {
     }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); web.evaluateJavascript("window.onAppResume&&onAppResume()", null); }
+    protected void onResume() { super.onResume(); visible = true; web.onResume(); web.resumeTimers(); lastBeat = System.currentTimeMillis(); h.removeCallbacks(watchdog); h.postDelayed(watchdog, 30000); web.evaluateJavascript("window.onAppResume&&onAppResume()", null); }
 
     @Override
-    protected void onPause() { web.onPause(); super.onPause(); }
+    protected void onPause() { visible = false; h.removeCallbacks(watchdog); web.onPause(); super.onPause(); }
 }

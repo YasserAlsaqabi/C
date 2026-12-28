@@ -31,7 +31,7 @@ body.night #home,body.night #bg{filter:brightness(.55)}
 <!-- ===== الشاشة الرئيسية ===== -->
 <style>
 #bg{position:fixed;inset:0;background:#24357a center/cover no-repeat;transition:background-image 1.5s}
-#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(92,80,70,.84),rgba(48,42,37,.92));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#bg::after{content:'';position:absolute;inset:0;background:linear-gradient(150deg,rgba(92,80,70,.86),rgba(48,42,37,.93))}
 #fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #fx .bk{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,206,160,.22),rgba(255,206,160,0) 68%);animation:drift linear infinite alternate;will-change:transform}
 #fx .ht{position:absolute;bottom:-6vw;width:2vw;height:2vw;opacity:0;animation:rise linear infinite;will-change:transform,opacity}
@@ -569,7 +569,10 @@ $('art').addEventListener('click',()=>close());$('zk').addEventListener('click',
 let mt;document.addEventListener('mousemove',()=>{lastInput=Date.now();document.body.classList.add('mouse');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mouse'),3000)});
 
 // ===== كل ثانية =====
+let lastTick=Date.now();
+setInterval(()=>{try{window.HomeApp&&HomeApp.beat&&HomeApp.beat()}catch(e){}},10000);
 function tick(){
+  if(Date.now()-lastTick>120000){location.reload();return}lastTick=Date.now();
   const now=NOW(),h=now.getHours();
   $('hm').textContent=fT(now);$('ap').textContent=ap(now);
   $('greet').textContent=h>=4&&h<12?'صباح الخير':'مساء الخير';
