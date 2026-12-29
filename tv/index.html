@@ -172,7 +172,16 @@ body.nofx #fx{display:none}
 #adhan{background:radial-gradient(55vw 45vw at 50% 55%,#4aa3ff 0%,transparent 70%),linear-gradient(160deg,#1f73e0,#2c8cf0 50%,#1a5fd0)}
 #adhan .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .moon{position:absolute;top:14vh;left:28vw;width:11vw;height:11vw;border-radius:50%;box-shadow:inset 2.2vw -1vw 0 0 rgba(255,255,255,.22)}
-#adhan svg{width:5.2vw;height:5.2vw;margin:0 auto 1vw;display:block}
+#adhan{background:transparent!important}
+#adhan::before{content:'';position:absolute;inset:0;background:rgba(20,16,13,.55)}
+#adhan .moon{display:none}
+#adhan .in>div{position:relative;padding:2.4vw 4vw;border-radius:2vw;background:rgba(60,50,42,.6);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1vw 3vw rgba(0,0,0,.35);animation:card 3.2s ease-in-out infinite}
+#adhan .a2{font-size:4.4em!important;color:#f6e6c8}
+#adhan .pl{position:absolute;inset:0;border-radius:2vw;border:.15vw solid rgba(243,220,176,.55);pointer-events:none;animation:pulse 3.2s ease-out infinite;opacity:0}
+#adhan .pl:nth-child(2){animation-delay:1.05s}#adhan .pl:nth-child(3){animation-delay:2.1s}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55,1.9);opacity:0}}
+@keyframes card{0%,100%{box-shadow:0 1vw 3vw rgba(0,0,0,.35),0 0 0 0 rgba(243,220,176,0)}50%{box-shadow:0 1vw 3vw rgba(0,0,0,.35),0 0 3vw .4vw rgba(243,220,176,.18)}}
+#adhan svg{width:3.6vw;height:3.6vw;margin:0 auto 1vw;display:block}
 #adhan .a1{font-size:1.6em;font-weight:700}
 #adhan .a2{font-size:6.2em;font-weight:700;line-height:1.35}
 #adhan .a3{font-size:1.5em;font-weight:700}
@@ -232,7 +241,7 @@ body.nofx #fx{display:none}
 #msg p{font-size:4.4em;font-weight:700;line-height:1.5}
 </style>
 
-<div class="ov" id="adhan"><div class="moon"></div><div class="in"><div>
+<div class="ov" id="adhan"><div class="moon"></div><div class="in"><div><i class="pl"></i><i class="pl"></i><i class="pl"></i>
   <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M32 6c-3 5-11 8-11 17v4h22v-4c0-9-8-12-11-17z"/><path d="M14 27h36v28H14z"/><path d="M27 55V44a5 5 0 0 1 10 0v11"/><path d="M8 58h48M10 27v28M54 27v28"/><path d="M32 6V2"/></svg>
   <div class="a1">حان الآن وقت</div><div class="a2" id="aN">صلاة</div><div class="a3" id="aT"></div><span class="btn">حسنًا</span>
 </div></div><div class="mini"><span id="aMini"></span><span class="t" id="aClk"></span></div></div>
