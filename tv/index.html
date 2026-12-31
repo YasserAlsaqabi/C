@@ -59,7 +59,7 @@ body.nofx #fx{display:none}
 .cds2{margin-top:.8vw}
 .cds .cdc{height:7.2vw;align-items:center}
 
-.cds2 .cdc>div:last-child{transition:opacity .6s}
+.cds2 .cdc>div:nth-child(2),#zWg .wg,#dWg .wg{transition:opacity .6s}
 .cds2 .zc span{-webkit-line-clamp:4!important;height:5.4em!important;font-size:.8em!important;line-height:1.35;color:rgba(255,255,255,.88)!important}
 .cds .cdc span{height:auto!important;max-height:2.7em}
 .cds2 .dc span{-webkit-line-clamp:2!important}
@@ -67,8 +67,17 @@ body.nofx #fx{display:none}
 .clk{text-align:right}
 .fam{font-size:1.15em;font-weight:500;color:rgba(255,255,255,.85);margin-bottom:.4vw}
 .cdc{width:19.5vw;flex:none;display:flex;align-items:center;gap:.7vw;padding:.6vw 1vw .6vw 1.3vw;border-radius:1.6vw}
+.wg{flex:none;width:5.2vw;height:5.2vw;position:relative;display:grid;place-items:center;margin-inline-start:.3vw}
+.wg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.wg circle{fill:none;stroke-width:3.2}
+.wg .tr{stroke:rgba(255,255,255,.12)}.wg .pr{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s}
+.wg .wv{text-align:center;line-height:1;position:relative}
+.wg .wv b{display:block;font-family:'Readex Pro',sans-serif;font-size:1.35em;font-weight:600;color:#f6e6c8}
+.wg .wv small{display:block;font-size:.62em;color:var(--mute);margin-top:.25vw;white-space:nowrap}
+.wg .wx{font-size:1.1em;line-height:1}
+.wg .dots{display:flex;gap:.25vw;justify-content:center;margin-top:.3vw}.wg .dots i{width:.45vw;height:.45vw;border-radius:50%;background:var(--gold);opacity:.85}
 .cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
-.cdc>div:last-child{flex:1;min-width:0}
+.cdc>div:nth-child(2){flex:1;min-width:0}#zWg,#dWg{display:contents}
 .cdc b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1.05em;font-weight:700;line-height:1.3}
 .cdc b i{font-style:normal;color:var(--gold)}
 .cdc span{font-size:.85em;color:var(--mute);font-weight:500;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:2.7em;line-height:1.35}
@@ -120,7 +129,7 @@ body.nofx #fx{display:none}
       <div class="c" id="hD">جاري التحميل...</div>
       <div class="prs mi"><div><span id="hL1">اليوم</span><b id="hV1">--</b></div><div><span id="hL2">الوقت</span><b id="hV2">--</b></div><div><span id="hL3">المباراة السابقة</span><b id="hV3">--</b></div></div>
     </div>
-    <div class="cds" id="cds"></div><div class="cds cds2"><div class="cdc glass zc"><div class="em" id="zEm">🌙</div><div><b id="zHead">أذكار المساء</b><span id="zLine"></span></div></div><div class="cdc glass dc"><div class="em" id="dEm">📅</div><div><b id="dHead">--</b><span id="dLine"></span></div></div></div>
+    <div class="cds" id="cds"></div><div class="cds cds2"><div class="cdc glass zc"><div class="em" id="zEm">🌙</div><div><b id="zHead">أذكار المساء</b><span id="zLine"></span></div><div id="zWg"></div></div><div class="cdc glass dc"><div class="em" id="dEm">📅</div><div><b id="dHead">--</b><span id="dLine"></span></div><div id="dWg"></div></div></div>
     </div>
   </div>
 
@@ -618,21 +627,26 @@ const PSIZE={4:['بذرة صغيرة','🌱'],5:['بذرة سمسم','🌱'],6:[
 const PSTAGE=[[4,'الفوليك أسيد يوميًا مهم بهالمرحلة','أول زيارة للطبيبة وتأكيد الحمل'],[9,'وجبات صغيرة متكررة تخفف الغثيان','تحاليل الحمل الأولى (الدم والفصيلة)'],[11,'اشربي ماء كثير، 8 أكواب باليوم','سونار الأسابيع 11-14 حسب الطبيبة'],[15,'المشي الخفيف 20 دقيقة باليوم يفيد','زيارة المتابعة الشهرية'],[18,'النوم على الجنب الأيسر أريح','سونار الأعضاء المفصّل (18-22 أسبوع)'],[23,'خذي وجبة خفيفة صحية بين الوجبات','زيارة المتابعة الشهرية'],[24,'خففي السكريات والعصيرات','تحليل سكر الحمل (24-28 أسبوع)'],[29,'ارفعي رجولك وقت الراحة يخف التورم','المتابعة صارت كل أسبوعين'],[34,'خذي راحة أكثر خلال اليوم','جهّزوا شنطة المستشفى 🎒'],[36,'انتبهي لحركة البيبي يوميًا','مسحة الأسبوع 36 والمتابعة الأسبوعية'],[38,'خلّوا الشنطة والأوراق جاهزة عند الباب','متابعة أسبوعية، الفرحة قريبة 🤍']];
 let TRIP={},cdRot=0;
 async function loadTrip(){const c=CFG.countdowns.find(x=>x.kind==='trip');if(!c)return;
-  try{const j=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lng+'&current=temperature_2m,weather_code&timezone=auto');TRIP.wx=Math.round(j.current.temperature_2m)+'° '+(WX[j.current.weather_code]||'')}catch(e){}
+  try{const j=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lng+'&current=temperature_2m,weather_code&timezone=auto');TRIP.wx=Math.round(j.current.temperature_2m)+'° '+(WX[j.current.weather_code]||'');TRIP.t=Math.round(j.current.temperature_2m);TRIP.c=j.current.weather_code}catch(e){}
   try{const j=await getJSON('https://open.er-api.com/v6/latest/SAR');const r=j.rates&&j.rates[c.cur];if(r)TRIP.rate=r}catch(e){}
   renderCds(NOW())}
+function wgRing(p,big,small){p=Math.max(0,Math.min(1,p));const C=2*Math.PI*21;
+  return '<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/><circle class="pr" cx="24" cy="24" r="21" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(1)+'"/></svg><div class="wv"><b>'+big+'</b><small>'+small+'</small></div></div>'}
+const WXE=c=>c==null?'':c===0||c===1?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
 function renderCds(now){
   const t0=new Date(now);t0.setHours(0,0,0,0);
   $('cds').innerHTML=CFG.countdowns.map(c=>{const [y,m,d]=c.d.split('-').map(Number),due=new Date(y,m-1,d),n=Math.round((due-t0)/864e5);
     if(n<0)return '';const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
-    let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)];
+    let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)],wg=wgRing(1-n/365,n,n<=10&&n>2?'أيام':'يوم');
     if(c.kind==='baby'){const days=280-n,wk=Math.max(4,Math.min(40,Math.floor(days/7)));const sz=PSIZE[wk]||PSIZE[40];let st=PSTAGE[0];for(const p of PSTAGE)if(wk>=p[0])st=p;
       em=sz[1];title=esc(c.t)+' · الأسبوع <i>'+wk+'</i>';
-      subs=['حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ المطلوب: '+st[2]]}
+      const tri=wk<=13?'الثلث الأول':wk<=27?'الثلث الثاني':'الثلث الأخير';wg=wgRing(wk/40,wk,'من 40');
+      subs=[tri+' · باقي '+n+' يوم 🤍','حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ المطلوب: '+st[2]]}
     if(c.kind==='trip'){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
       subs=[cdMsg(c,n),c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];
+      wg=TRIP.t!=null?'<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/></svg><div class="wv"><div class="wx">'+WXE(TRIP.c)+'</div><b style="font-size:1.05em;margin-top:.2vw">'+TRIP.t+'°</b><small>'+c.city+'</small></div></div>':wg;
       if(TRIP.rate)subs.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال')}
-    return '<div class="cdc glass"><div class="em">'+em+'</div><div><b>'+title+'</b><span>'+subs[cdRot%subs.length]+'</span></div></div>'}).join('')}
+    return '<div class="cdc glass"><div class="em">'+em+'</div><div><b>'+title+'</b><span>'+subs[cdRot%subs.length]+'</span></div>'+wg+'</div>'}).join('')}
 
 // ===== شاشة الإعدادات =====
 const CITIES=[['الرياض',24.7136,46.6753],['بريدة',26.3260,43.9750],['عنيزة',26.0840,43.9930],['الرس',25.8694,43.4973],['جدة',21.5433,39.1728],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الأحساء',25.3830,49.5860],['الجبيل',27.0046,49.6460],['حائل',27.5114,41.7208],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.3000,42.7333],['جازان',16.8892,42.5511],['نجران',17.4933,44.1277],['الطائف',21.2703,40.4158],['الباحة',20.0129,41.4677],['ينبع',24.0890,38.0618],['سكاكا',29.9697,40.2064],['عرعر',30.9753,41.0381]];
@@ -690,13 +704,13 @@ const mos=m=>m===1?'شهر':m===2?'شهرين':m<=10?m+' أشهر':m+' شهر';
 const dys=n=>n===1?'يوم':n===2?'يومين':n<=10?n+' أيام':n+' يوم';
 function dateItems(now){
   const t0=new Date(now);t0.setHours(0,0,0,0);const out=[];
-  buildOcc(now);OCC.forEach(o=>out.push({e:'📅',h:occText(o),l:o.i<0?'كل عام وأنتم بخير':'الله يبلغنا وإياكم'}));
+  buildOcc(now);OCC.forEach(o=>out.push({e:'📅',n:o.i,h:occText(o),l:o.i<0?'كل عام وأنتم بخير':'الله يبلغنا وإياكم'}));
   for(const p of CFG.personal){const [y,m,d]=p.d.split('-').map(Number),start=new Date(y,m-1,d);
     let Y=t0.getFullYear()-y,M=t0.getMonth()-(m-1);if(t0.getDate()<d)M--;if(M<0){Y--;M+=12}
     let nx=new Date(t0.getFullYear(),m-1,d);if(nx<t0)nx=new Date(t0.getFullYear()+1,m-1,d);const left=Math.round((nx-t0)/864e5),nth=nx.getFullYear()-y;
     if(p.kind==='anniv'){const passed=Y?yrs(Y)+(M?' و'+mos(M):''):M?mos(M):dys(Math.round((t0-start)/864e5));
-      out.push({e:p.e,h:p.t,l:left===0?'اليوم الذكرى '+(ORD[nth]||nth)+' 🤍':'مرّ عليها '+passed+' · باقي '+dys(left)+' للذكرى '+(ORD[nth]||nth)})}
-    else{out.push({e:p.e,h:p.t,l:left===0?'اليوم عيد '+(p.her?'ميلادها':'ميلاده')+' 🎉':(p.her?'عمرها ':'عمره ')+Y+' سنة · باقي '+dys(left)+' لعيد '+(p.her?'ميلادها':'ميلاده')})}}
+      out.push({e:p.e,n:left,h:p.t,l:left===0?'اليوم الذكرى '+(ORD[nth]||nth)+' 🤍':'مرّ عليها '+passed+' · باقي '+dys(left)+' للذكرى '+(ORD[nth]||nth)})}
+    else{out.push({e:p.e,n:left,h:p.t,l:left===0?'اليوم عيد '+(p.her?'ميلادها':'ميلاده')+' 🎉':(p.her?'عمرها ':'عمره ')+Y+' سنة · باقي '+dys(left)+' لعيد '+(p.her?'ميلادها':'ميلاده')})}}
   return out}
 let dI=0,zI2=0;
 function zikrList(now){const p=prayers(now),L=now>=p.fajr&&now<p.dhuhr?MORNING:now>=p.asr&&now<p.isha?EVENING:null;
@@ -705,10 +719,10 @@ function zikrList(now){const p=prayers(now),L=now>=p.fajr&&now<p.dhuhr?MORNING:n
 function fadeSet(box,fn){box.style.opacity=0;setTimeout(()=>{fn();box.style.opacity=1},500)}
 function nextZikr(){const now=NOW(),Z=zikrList(now),z=Z.list[zI2%Z.list.length];zI2++;
   const rep=z[1]>1?' · '+(z[1]===3?'3 مرات':z[1]===7?'7 مرات':z[1]===10?'10 مرات':z[1]===100?'100 مرة':z[1]+' مرات'):'';
-  fadeSet($('zLine').parentNode,()=>{$('zEm').textContent=Z.em;$('zHead').textContent=Z.title+rep;$('zLine').textContent=z[0]});
+  fadeSet($('zLine').parentNode,()=>{$('zEm').textContent=Z.em;$('zHead').textContent=Z.title+rep;$('zLine').textContent=z[0];const k=z[1]||1;$('zWg').innerHTML='<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/></svg><div class="wv"><b>'+k+'</b><small>'+(k===1?'مرة':k<=10?'مرات':'مرة')+'</small>'+(k<=10&&k>1?'<div class="dots">'+'<i></i>'.repeat(Math.min(k,7))+'</div>':'')+'</div></div>'});
   fadeSet($('aZk'),()=>{$('aZi').textContent=Z.em;$('aZk').textContent=z[0]})}
 function nextDate(){const L=dateItems(NOW());if(!L.length)return;const it=L[dI%L.length];dI++;
-  fadeSet($('dHead').parentNode,()=>{$('dEm').textContent=it.e;$('dHead').textContent=it.h;$('dLine').textContent=it.l})}
+  fadeSet($('dHead').parentNode,()=>{$('dEm').textContent=it.e;$('dHead').textContent=it.h;$('dLine').textContent=it.l;$('dWg').innerHTML=it.n==null||it.n<0?'':it.n===0?wgRing(1,'🎉','اليوم'):wgRing(1-it.n/365,it.n,it.n<=10&&it.n>2?'أيام':'يوم')})}
 
 // ===== التلاوة المجدولة =====
 const SURAH='الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس'.split(' ').map(x=>x.replace('_',' '));
