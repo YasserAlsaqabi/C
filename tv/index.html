@@ -778,7 +778,7 @@ function zikrList(now){const p=prayers(now),h=now.getHours(),L=now>=p.fajr&&now<
   const list=(L||MORNING.concat(EVENING).filter((z,i,a)=>a.findIndex(x=>x[0]===z[0])===i)).filter(z=>z[0].length<=150);
   return {list,title:L===MORNING?'أذكار الصباح':L===EVENING?'أذكار المساء':L===SLEEP?'أذكار النوم':'ذكر',em:skyEm(now)}}
 function fadeSet(box,fn){box.style.opacity=0;setTimeout(()=>{fn();box.style.opacity=1},500)}
-function nextZikr(){const now=NOW(),Z=zikrList(now),z=Z.list[zI2%Z.list.length];zI2++;
+let zTm;function nextZikr(){const now=NOW(),Z=zikrList(now),z=Z.list[zI2%Z.list.length];zI2++;clearTimeout(zTm);zTm=setTimeout(nextZikr,(z[1]||1)>1?20000:10000);
   const rep=z[1]>1?' · '+z[1]+(z[1]<=10?' مرات':' مرة'):'';
   fadeSet($('zLine').parentNode,()=>{$('zEm').textContent=Z.em;$('zHead').textContent=Z.title+rep;$('zLine').textContent=z[0];const k=z[1]||1;$('zWg').innerHTML=wgSeg(k)});
   fadeSet($('aZk'),()=>{$('aZi').textContent=Z.em;$('aZk').textContent=z[0]})}
@@ -840,7 +840,7 @@ window.onAppResume=()=>{lastInput=Date.now()};
 $('msgS').textContent='«'+CFG.familyMsg+'»';
 $('artIc').style.backgroundSize='cover';buildArts();loadWorldArt();setInterval(loadWorldArt,6*3600000);
 
-applyFx();setBg();loadApps();setTimeout(()=>{if(Date.now()<new Date('2026-12-18T02:30:00+03:00').getTime()&&!Q){try{if(localStorage.getItem('mulkTest'))return;localStorage.setItem('mulkTest','1')}catch(e){}qTest(67);toast('تجربة الصوت: سورة الملك بصوت '+CFG.quran.baqarah.reciter)}},3000);nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextZikr,8000);setInterval(nextDate,7000);setInterval(nextMsg,20000);
+applyFx();setBg();loadApps();setTimeout(()=>{if(Date.now()<new Date('2026-12-18T02:30:00+03:00').getTime()&&!Q){try{if(localStorage.getItem('mulkTest'))return;localStorage.setItem('mulkTest','1')}catch(e){}qTest(67);toast('تجربة الصوت: سورة الملك بصوت '+CFG.quran.baqarah.reciter)}},3000);nextMsg();$('fam').textContent='💌 '+CFG.familyMsg;nextZikr();nextDate();setInterval(nextDate,7000);setInterval(nextMsg,20000);
 tick();setInterval(tick,1000);focusEl(document.querySelector('#arow .app')||document.querySelector('.mcard'));
 render();weather();setInterval(weather,30*60000);loadTrip();setInterval(loadTrip,3*3600000);
 loadBadges();
