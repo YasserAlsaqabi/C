@@ -72,9 +72,9 @@ body.nofx #fx{display:none}
 .wg circle{fill:none;stroke-width:3.2}
 .wg .tr{stroke:rgba(255,255,255,.12)}.wg .pr{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s}
 .wg .wv{text-align:center;line-height:1;position:relative}
-.wg .wv b{display:block;font-family:'Readex Pro',sans-serif;font-size:1.35em;font-weight:600;color:#f6e6c8}
-.wg .wv small{display:block;font-size:.62em;color:var(--mute);margin-top:.25vw;white-space:nowrap}
-.wg .wx{font-size:1.1em;line-height:1}
+.wg .wv b{display:block;font-family:'Readex Pro',sans-serif;font-size:1.45vw;font-weight:600;color:#f6e6c8}
+.wg .wv small{display:block;font-size:.62vw;color:var(--mute);margin-top:.2vw;white-space:nowrap}
+.wg .wx{font-size:1.3vw;line-height:1;margin-bottom:.15vw}
 .wg .dots{display:flex;gap:.25vw;justify-content:center;margin-top:.3vw}.wg .dots i{width:.45vw;height:.45vw;border-radius:50%;background:var(--gold);opacity:.85}
 .cdc .em{width:2.8vw;height:2.8vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.5em;flex:none}
 .cdc>div:nth-child(2){flex:1;min-width:0}#zWg,#dWg{display:contents}
@@ -370,6 +370,15 @@ function buildOcc(now){
 function occText(o){if(!o)return '--';if(o.i<0)return 'رمضان مبارك';if(o.i===0)return o.n+' اليوم';if(o.i===1)return o.n+' بكرة';if(o.i===2)return o.n+' بعد يومين';return o.n+' بعد '+o.i+(o.i<=10?' أيام':' يوم')}
 
 // ===== الأذكار =====
+const SLEEP=[['باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين',1],
+['باسمك اللهم أموت وأحيا',1],
+['اللهم قني عذابك يوم تبعث عبادك',3],
+['اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك',1],
+['الحمد لله الذي أطعمنا وسقانا وكفانا وآوانا، فكم ممن لا كافي له ولا مؤوي',1],
+['قراءة آية الكرسي قبل النوم، فلا يزال عليك من الله حافظ حتى تصبح',1],
+['قراءة الإخلاص والمعوذتين مع النفث في الكفين ومسح الجسد',3],
+['سبحان الله',33],['الحمد لله',33],['الله أكبر',34],
+['اللهم رب السماوات ورب الأرض ورب العرش العظيم، ربنا ورب كل شيء، فالق الحب والنوى',1]];
 const MORNING=[
 ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',1],
 ['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور',1],
@@ -630,6 +639,17 @@ async function loadTrip(){const c=CFG.countdowns.find(x=>x.kind==='trip');if(!c)
   try{const j=await getJSON('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lng+'&current=temperature_2m,weather_code&timezone=auto');TRIP.wx=Math.round(j.current.temperature_2m)+'° '+(WX[j.current.weather_code]||'');TRIP.t=Math.round(j.current.temperature_2m);TRIP.c=j.current.weather_code}catch(e){}
   try{const j=await getJSON('https://open.er-api.com/v6/latest/SAR');const r=j.rates&&j.rates[c.cur];if(r)TRIP.rate=r}catch(e){}
   renderCds(NOW())}
+function wgSeg(k){const C=2*Math.PI*21;let seg='';
+  if(k>1&&k<=12){const g=C*.035,L=C/k-g;for(let i=0;i<k;i++)seg+='<circle class="pr" cx="24" cy="24" r="21" stroke-dasharray="'+L.toFixed(2)+' '+(C-L).toFixed(2)+'" stroke-dashoffset="'+(-(i*C/k+g/2)).toFixed(2)+'" style="stroke-linecap:butt"/>'}
+  else seg='<circle class="pr" cx="24" cy="24" r="21"/>';
+  return '<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/>'+seg+'</svg><div class="wv"><b>'+k+'</b><small>'+(k===1?'مرة':k<=10?'مرات':'مرة')+'</small></div></div>'}
+function moonEm(d){const ph=(((d-Date.UTC(2000,0,6,18,14))/864e5)%29.530589+29.530589)%29.530589;return ['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘'][Math.floor(ph/29.530589*8+.5)%8]}
+function skyEm(now){const p=prayers(now),m=60000;
+  if(now>=p.fajr&&now<p.sunrise)return '🌄';
+  if(now>=p.sunrise&&now<+p.sunrise+40*m)return '🌅';
+  if(now>=+p.maghrib-40*m&&now<+p.maghrib+20*m)return '🌇';
+  if(now>=p.sunrise&&now<p.maghrib)return '☀️';
+  return moonEm(now)}
 function wgRing(p,big,small){p=Math.max(0,Math.min(1,p));const C=2*Math.PI*21;
   return '<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/><circle class="pr" cx="24" cy="24" r="21" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(1)+'"/></svg><div class="wv"><b>'+big+'</b><small>'+small+'</small></div></div>'}
 const WXE=c=>c==null?'':c===0||c===1?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
@@ -644,7 +664,7 @@ function renderCds(now){
       subs=[tri+' · باقي '+n+' يوم 🤍','حجم البيبي الحين مثل '+sz[0]+' '+sz[1],'👶 باقي '+n+' يوم على الولادة','💡 '+st[1],'✅ المطلوب: '+st[2]]}
     if(c.kind==='trip'){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
       subs=[cdMsg(c,n),c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];
-      wg=TRIP.t!=null?'<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/></svg><div class="wv"><div class="wx">'+WXE(TRIP.c)+'</div><b style="font-size:1.05em;margin-top:.2vw">'+TRIP.t+'°</b><small>'+c.city+'</small></div></div>':wg;
+      wg=TRIP.t!=null?'<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/></svg><div class="wv"><div class="wx">'+WXE(TRIP.c)+'</div><b style="font-size:1.25vw">'+TRIP.t+'°</b></div></div>':wg;
       if(TRIP.rate)subs.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال')}
     return '<div class="cdc glass"><div class="em">'+em+'</div><div><b>'+title+'</b><span>'+subs[cdRot%subs.length]+'</span></div>'+wg+'</div>'}).join('')}
 
@@ -713,13 +733,13 @@ function dateItems(now){
     else{out.push({e:p.e,n:left,h:p.t,l:left===0?'اليوم عيد '+(p.her?'ميلادها':'ميلاده')+' 🎉':(p.her?'عمرها ':'عمره ')+Y+' سنة · باقي '+dys(left)+' لعيد '+(p.her?'ميلادها':'ميلاده')})}}
   return out}
 let dI=0,zI2=0;
-function zikrList(now){const p=prayers(now),L=now>=p.fajr&&now<p.dhuhr?MORNING:now>=p.asr&&now<p.isha?EVENING:null;
+function zikrList(now){const p=prayers(now),h=now.getHours(),L=now>=p.fajr&&now<p.dhuhr?MORNING:now>=p.asr&&now<p.isha?EVENING:(h>=22||now<p.fajr)?SLEEP:null;
   const list=(L||MORNING.concat(EVENING).filter((z,i,a)=>a.findIndex(x=>x[0]===z[0])===i)).filter(z=>z[0].length<=150);
-  return {list,title:L===MORNING?'أذكار الصباح':L===EVENING?'أذكار المساء':'ذكر',em:L===MORNING?'☀️':'🌙'}}
+  return {list,title:L===MORNING?'أذكار الصباح':L===EVENING?'أذكار المساء':L===SLEEP?'أذكار النوم':'ذكر',em:skyEm(now)}}
 function fadeSet(box,fn){box.style.opacity=0;setTimeout(()=>{fn();box.style.opacity=1},500)}
 function nextZikr(){const now=NOW(),Z=zikrList(now),z=Z.list[zI2%Z.list.length];zI2++;
-  const rep=z[1]>1?' · '+(z[1]===3?'3 مرات':z[1]===7?'7 مرات':z[1]===10?'10 مرات':z[1]===100?'100 مرة':z[1]+' مرات'):'';
-  fadeSet($('zLine').parentNode,()=>{$('zEm').textContent=Z.em;$('zHead').textContent=Z.title+rep;$('zLine').textContent=z[0];const k=z[1]||1;$('zWg').innerHTML='<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/></svg><div class="wv"><b>'+k+'</b><small>'+(k===1?'مرة':k<=10?'مرات':'مرة')+'</small>'+(k<=10&&k>1?'<div class="dots">'+'<i></i>'.repeat(Math.min(k,7))+'</div>':'')+'</div></div>'});
+  const rep=z[1]>1?' · '+z[1]+(z[1]<=10?' مرات':' مرة'):'';
+  fadeSet($('zLine').parentNode,()=>{$('zEm').textContent=Z.em;$('zHead').textContent=Z.title+rep;$('zLine').textContent=z[0];const k=z[1]||1;$('zWg').innerHTML=wgSeg(k)});
   fadeSet($('aZk'),()=>{$('aZi').textContent=Z.em;$('aZk').textContent=z[0]})}
 function nextDate(){const L=dateItems(NOW());if(!L.length)return;const it=L[dI%L.length];dI++;
   fadeSet($('dHead').parentNode,()=>{$('dEm').textContent=it.e;$('dHead').textContent=it.h;$('dLine').textContent=it.l;$('dWg').innerHTML=it.n==null||it.n<0?'':it.n===0?wgRing(1,'🎉','اليوم'):wgRing(1-it.n/365,it.n,it.n<=10&&it.n>2?'أيام':'يوم')})}
