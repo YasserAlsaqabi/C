@@ -175,6 +175,27 @@ body.nofx #fx{display:none}
 <!-- ===== الطبقات (تنبيه الصلاة، الأذكار، اللوحة) ===== -->
 <style>
 .ov{position:fixed;inset:0;display:none;z-index:5}
+#sleep{position:fixed;inset:0;z-index:4;display:none;background:radial-gradient(70vw 50vw at 50% 45%,#1c1713,#0b0907);color:rgba(246,230,200,.55);text-align:center;align-content:center;transition:opacity 1.5s}
+body.sleep #sleep{display:grid}
+#sleep .sm{font-size:4vw;line-height:1;filter:saturate(.6) brightness(.8)}
+#sleep .st{font-family:'Readex Pro',sans-serif;font-size:11vw;font-weight:300;line-height:1.05;margin-top:1vw;color:rgba(246,230,200,.5)}
+#sleep .st small{font-size:.22em;margin-inline-start:.6vw}
+#sleep .sd{font-size:1.4vw;margin-top:.6vw;opacity:.75}
+#sleep .sp{font-size:1.15vw;margin-top:2.2vw;opacity:.6}
+#sleep .sq{font-size:1vw;margin-top:.6vw;opacity:.5}
+#sleep .sh{position:absolute;bottom:2vw;inset-inline:0;font-size:.85vw;opacity:.3}
+/* طابع رمضان */
+body.ram #bg::after{background:linear-gradient(155deg,rgba(24,32,66,.9),rgba(10,13,30,.95))}
+body.ram #fx .bk{background:radial-gradient(circle,rgba(255,214,130,.2),rgba(255,214,130,0) 68%)}
+body.ram #fx .ht svg{fill:rgba(255,214,130,.35)}
+body.ram .pray:not(.mcard) #pN{color:#ffd98a}
+#ramDeco{position:fixed;top:0;left:33vw;display:none;gap:3.2vw;pointer-events:none;z-index:1}
+body.ram #ramDeco{display:flex}
+#ramDeco .ln{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway 6s ease-in-out infinite alternate}
+#ramDeco .ln:nth-child(2){animation-delay:-2s}#ramDeco .ln:nth-child(3){animation-delay:-4s}
+#ramDeco .ln i{width:1px;background:rgba(255,214,130,.45)}
+#ramDeco svg{width:2.6vw;filter:drop-shadow(0 0 1vw rgba(255,200,110,.55))}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .ov.on{display:block}
 .mini{position:absolute;bottom:2vw;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:flex-end;font-weight:700;color:var(--mute)}
 .mini .t{font-size:2.4em;font-weight:700;color:#fff;direction:ltr;line-height:1}
@@ -250,6 +271,7 @@ body.nofx #fx{display:none}
 #msg p{font-size:4.4em;font-weight:700;line-height:1.5}
 </style>
 
+<div id="ramDeco"><div class="ln"><i style="height:4vw"></i><svg viewBox="0 0 40 70"><path d="M20 0v6M13 6h14l-3 6h-8z" stroke="#e8c27a" stroke-width="2" fill="#e8c27a"/><path d="M10 14h20l4 10v22l-4 10H10l-4-10V24z" fill="rgba(255,200,110,.35)" stroke="#e8c27a" stroke-width="2"/><path d="M20 16v38M8 30h24M8 42h24" stroke="#e8c27a" stroke-width="1.2" opacity=".6"/><ellipse cx="20" cy="36" rx="5" ry="8" fill="#ffd98a" opacity=".9"/><path d="M14 56h12l-2 6h-8z" fill="#e8c27a"/></svg></div><div class="ln"><i style="height:8vw"></i><svg viewBox="0 0 40 70"><path d="M20 0v6M13 6h14l-3 6h-8z" stroke="#e8c27a" stroke-width="2" fill="#e8c27a"/><path d="M10 14h20l4 10v22l-4 10H10l-4-10V24z" fill="rgba(255,200,110,.35)" stroke="#e8c27a" stroke-width="2"/><path d="M20 16v38M8 30h24M8 42h24" stroke="#e8c27a" stroke-width="1.2" opacity=".6"/><ellipse cx="20" cy="36" rx="5" ry="8" fill="#ffd98a" opacity=".9"/><path d="M14 56h12l-2 6h-8z" fill="#e8c27a"/></svg></div><div class="ln"><i style="height:5.5vw"></i><svg viewBox="0 0 40 70"><path d="M20 0v6M13 6h14l-3 6h-8z" stroke="#e8c27a" stroke-width="2" fill="#e8c27a"/><path d="M10 14h20l4 10v22l-4 10H10l-4-10V24z" fill="rgba(255,200,110,.35)" stroke="#e8c27a" stroke-width="2"/><path d="M20 16v38M8 30h24M8 42h24" stroke="#e8c27a" stroke-width="1.2" opacity=".6"/><ellipse cx="20" cy="36" rx="5" ry="8" fill="#ffd98a" opacity=".9"/><path d="M14 56h12l-2 6h-8z" fill="#e8c27a"/></svg></div></div><div id="sleep"><div><div class="sm" id="slM">🌙</div><div class="st"><span id="slT">--</span><small id="slA"></small></div><div class="sd" id="slD"></div><div class="sp" id="slP"></div><div class="sq" id="slQ"></div></div><div class="sh">وضع النوم · اضغط أي زر لعرض الشاشة</div></div>
 <div class="ov" id="adhan"><div class="moon"></div><div class="in"><div><i class="pl"></i><i class="pl"></i><i class="pl"></i>
   <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M32 6c-3 5-11 8-11 17v4h22v-4c0-9-8-12-11-17z"/><path d="M14 27h36v28H14z"/><path d="M27 55V44a5 5 0 0 1 10 0v11"/><path d="M8 58h48M10 27v28M54 27v28"/><path d="M32 6V2"/></svg>
   <div class="a1">حان الآن وقت</div><div class="a2" id="aN">صلاة</div><div class="a3" id="aT"></div><span class="btn">حسنًا</span>
@@ -574,7 +596,8 @@ function act(a){if(a==='occ'){occI=(occI+1)%Math.max(1,OCC.length);$('occT').tex
 document.addEventListener('click',e=>{const el=e.target.closest('.tile,.app');if(el&&!cur||el&&cur==='all')activate(el)});
 const fsNo=0;const fs=()=>{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(()=>{})};
 document.addEventListener('keydown',e=>{
-  lastInput=Date.now();const k=e.key,c=e.keyCode;
+  lastInput=Date.now();
+  if(document.body.classList.contains('sleep')&&!cur){e.preventDefault();wakeUntil=Date.now()+5*60000;document.body.classList.remove('sleep');return}const k=e.key,c=e.keyCode;
   const ok=k==='Enter'||c===13||c===23,back=k==='Escape'||k==='Backspace'||k==='GoBack'||k==='BrowserBack'||c===27||c===8||c===4;
   const L=k==='ArrowLeft'||c===37,R=k==='ArrowRight'||c===39,UD=k==='ArrowUp'||k==='ArrowDown'||c===38||c===40;
   if(ok&&cur!=='set')fs();
@@ -596,7 +619,7 @@ $('art').addEventListener('click',()=>close());$('zk').addEventListener('click',
 let mt;document.addEventListener('mousemove',()=>{lastInput=Date.now();document.body.classList.add('mouse');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mouse'),3000)});
 
 // ===== كل ثانية =====
-let lastTick=Date.now();
+let lastTick=Date.now(),wakeUntil=0;
 setInterval(()=>{try{window.HomeApp&&HomeApp.beat&&HomeApp.beat()}catch(e){}},10000);
 function tick(){
   if(Date.now()-lastTick>120000){location.reload();return}lastTick=Date.now();
@@ -612,8 +635,16 @@ function tick(){
   $('zkIcon').setAttribute('d',morn?'M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z':'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z');
   // تنبيه الأذان
   $('pK').textContent='الصلاة القادمة · '+SET.city;
+  const ram=hMD(now)[0]===9;document.body.classList.toggle('ram',ram);
+  if(ram){const iftar=now>=p.fajr&&now<p.maghrib,t=iftar?p.maghrib:(now<p.fajr?p.fajr:prayers(new Date(+now+864e5)).fajr);
+    $('pK').textContent='رمضان كريم 🌙 · '+SET.city;$('pN').textContent=iftar?'الإفطار':'الإمساك';$('pT').textContent=fT(t);$('pC').textContent=(iftar?'أذان المغرب ':'أذان الفجر ')+inText(t-now);
+    $('greet2').textContent='، رمضان كريم'}
+  // وضع النوم من 9 الليل للفجر
+  const slp=SET.night&&(h>=21||now<p.fajr)&&Date.now()>wakeUntil;
+  if(slp!==document.body.classList.contains('sleep'))document.body.classList.toggle('sleep',slp);
+  if(slp){$('slT').textContent=fT(now);$('slA').textContent=ap(now);$('slD').textContent=gDate(now)+' · '+hijri(now);$('slM').textContent=moonEm(now);
+    $('slP').textContent=(ram&&n.k==='fajr'?'الإمساك ':pName(n.k,n.t)+' ')+fT(n.t)+' · '+inText(n.t-now);$('slQ').textContent=$('qNow').style.display!=='none'?$('qNow').textContent:''}
   const pre=n.t-now;if(SET.pre&&pre<=600000&&pre>590000&&preKey!==ymd(now)+n.k){preKey=ymd(now)+n.k;toast('باقي 10 دقائق على أذان '+pName(n.k,n.t));if(SET.preSnd)chime()}
-  document.body.classList.toggle('night',SET.night&&!cur&&(now>=new Date(p.isha.getTime()+3600000)||now<p.fajr));
   for(const k in PN){const d=now-p[k],key=ymd(now)+k;if(SET.adhan&&d>=0&&d<60000&&alertKey!==key){alertKey=key;alertAt=Date.now();$('aN').textContent='صلاة '+pName(k,now);$('aT').textContent=SET.city+' · '+fT(p[k])+' '+ap(p[k]);open('adhan');qAdhanPause();if(SET.adhanSnd)takbir()}}
   if(cur==='adhan'&&Date.now()-alertAt>10*60000)close();
   const nx=pName(n.k,n.t)+' '+inText(n.t-now),clk=fT(now);
@@ -623,7 +654,7 @@ function tick(){
     $('aTrip').parentNode.style.display=n<0?'none':'';$('aTrip').textContent=n===0?'رحلة '+c.city+' اليوم، رحلة سعيدة':c.t+' بعد '+dys(n)}else $('aTrip').parentNode.style.display='none'}
   buildOcc(now);if(now.getSeconds()===0||$('occT').textContent==='--')$('occT').textContent=occText(OCC[occI]);
   hilCd(now);qTick(now);if(now.getSeconds()%8===0){cdRot++;renderCds(now)}else if(!$('cds').innerHTML)renderCds(now);
-  if(!cur&&SET.idle&&Date.now()-lastInput>SET.idle*60000){open('art');lastInput=Date.now()}
+  if(!cur&&!document.body.classList.contains('sleep')&&SET.idle&&Date.now()-lastInput>SET.idle*60000){open('art');lastInput=Date.now()}
 }
 
 // ===== العدّادات =====
@@ -665,7 +696,7 @@ function renderCds(now){
       if(after<=0){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
         const s2=['استمتعوا بكل لحظة، الله يحفظكم 🤍',c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];if(TRIP.rate)s2.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال');
         return '<div class="cdc glass"><div class="em">🇹🇷</div><div><b>يومكم <i>'+day+'</i> من '+dur+' في '+c.city+'</b><span>'+s2[cdRot%s2.length]+'</span></div>'+wgRing(day/dur,day,'من '+dur)+'</div>'}
-      if(after<=7)return '<div class="cdc glass"><div class="em">🏡</div><div><b>الحمد لله على السلامة 🤍</b><span>'+c.city+' صارت ذكرى حلوة، عساها أول الرحلات</span></div>'+wgRing(1,'✓','وصلنا')+'</div>';
+      if(after<=3)return '<div class="cdc glass"><div class="em">🏡</div><div><b>الحمد لله على السلامة 🤍</b><span>'+c.city+' صارت ذكرى حلوة، عساها أول الرحلات</span></div>'+wgRing(1,'✓','وصلنا')+'</div>';
       return khatmaCard()}const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
     let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)],wg=wgRing(1-n/365,n,n<=10&&n>2?'أيام':'يوم');
     if(c.kind==='baby'){const days=280-n,wk=Math.max(4,Math.min(40,Math.floor(days/7)));const sz=PSIZE[wk]||PSIZE[40];let st=PSTAGE[0];for(const p of PSTAGE)if(wk>=p[0])st=p;
@@ -692,7 +723,7 @@ const OPTS=[
   {k:'adhanSnd',t:'صوت التكبير عند الأذان',d:'الله أكبر الله أكبر',v:()=>onOff(SET.adhanSnd),ch:()=>{SET.adhanSnd=!SET.adhanSnd;if(SET.adhanSnd)takbir()}},
   {k:'pre',t:'تنبيه قبل الأذان بـ 10 دقائق',v:()=>onOff(SET.pre),ch:()=>SET.pre=!SET.pre},
   {k:'preSnd',t:'نغمة التذكير قبل الأذان',d:'نغمة هادئة قصيرة',v:()=>onOff(SET.preSnd),ch:()=>{SET.preSnd=!SET.preSnd;if(SET.preSnd)chime()}},
-  {k:'night',t:'الوضع الليلي',d:'تخفيف الإضاءة بعد العشاء بساعة',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
+  {k:'night',t:'وضع النوم',d:'من 9 الليل حتى الفجر: ساعة هادئة والقمر فقط',v:()=>onOff(SET.night),ch:()=>SET.night=!SET.night},
   {k:'quranOn',t:'التلاوة المجدولة',d:'الأحد–الخميس: 11 الصبح–4 العصر القرآن (المعيقلي) · 11:59 الليل البقرة (الدوسري)',v:()=>onOff(SET.quranOn),ch:()=>{SET.quranOn=!SET.quranOn;if(!SET.quranOn)qStop()}},
   {k:'quranVol',t:'مستوى صوت التلاوة',v:()=>(SET.quranVol||15)+'%',ch:s=>{SET.quranVol=Math.max(5,Math.min(60,(SET.quranVol||15)+s*5));QA.volume=SET.quranVol/100}},
   {k:'quranTest',t:'تجربة الصوت',d:'تشغيل سورة الملك بنفس مستوى صوت التلاوة',nav:1,v:()=>'OK للتجربة'},
