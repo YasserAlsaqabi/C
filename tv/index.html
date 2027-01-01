@@ -48,6 +48,12 @@ body.nofx #fx{display:none}
 .chip{display:flex;align-items:center;gap:.5vw;padding:.4vw 1.1vw;border-radius:3vw;font-weight:600;font-size:.95em}
 .gear{padding:.4vw .7vw;outline:none;cursor:pointer}.gear:focus{background:rgba(255,255,255,.25);box-shadow:0 0 0 .2vw #fff}
 .chip svg{width:1.1vw;height:1.1vw}
+.jum{grid-column:1/-1;display:none;align-items:center;gap:1vw;padding:1vw 1.6vw;border-radius:1.6vw;min-height:6.2vw}
+body.jumah .jum{display:flex}
+.jum .em{width:3.2vw;height:3.2vw;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:1.6em;flex:none}
+.jum>div:nth-child(2){flex:1;min-width:0}
+.jum .jk{font-size:.85em;color:var(--mute);font-weight:600}
+.jum .jd{font-size:1.3em;font-weight:700;line-height:1.45;margin-top:.2vw;transition:opacity .6s}
 .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1vw;width:51vw;align-self:start}
 .side .pray{width:auto}
 .cds,.cds2{display:contents!important}
@@ -117,6 +123,7 @@ body.nofx #fx{display:none}
   <div class="hero">
     <div class="clk"><div class="fam" id="fam"></div><div class="qnow" id="qNow" style="display:none"></div><div class="t"><span id="hm">--:--</span><small id="ap"></small></div><div class="d" id="date"></div><div class="apps" id="apps"><div class="arow" id="arow"></div></div></div>
     <div class="side">
+    <div class="jum glass" id="jum"><div class="em">🤲</div><div><div class="jk" id="jK">آخر ساعة من يوم الجمعة · ساعة إجابة</div><div class="jd" id="jD"></div></div><div id="jWg" style="display:contents"></div></div>
     <div class="pray glass">
       <div class="k" id="pK">الصلاة القادمة · بريدة</div>
       <div class="n"><span id="pN">--</span><b id="pT"></b></div>
@@ -405,7 +412,7 @@ const MORNING=[
 ['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',1],
 ['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور',1],
 ['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت',1],
-['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا',3],
+['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا',3],
 ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
 ['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت',3],
 ['يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين',1],
@@ -416,7 +423,7 @@ const EVENING=[
 ['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',1],
 ['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير',1],
 ['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت',1],
-['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا',3],
+['رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد صلى الله عليه وسلم نبيًا',3],
 ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
 ['أعوذ بكلمات الله التامات من شر ما خلق',3],
 ['يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين',1],
@@ -619,7 +626,8 @@ $('art').addEventListener('click',()=>close());$('zk').addEventListener('click',
 let mt;document.addEventListener('mousemove',()=>{lastInput=Date.now();document.body.classList.add('mouse');clearTimeout(mt);mt=setTimeout(()=>document.body.classList.remove('mouse'),3000)});
 
 // ===== كل ثانية =====
-let lastTick=Date.now(),wakeUntil=0;
+let lastTick=Date.now(),wakeUntil=0,jI=0,jLast=0;
+const JDUA=['اللهم إنك عفو تحب العفو فاعف عنا','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار','اللهم بارك لنا في بيتنا، وأدم بيننا المودة والرحمة','ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إمامًا','اللهم تمّم لنا على خير، وارزقنا ذرية صالحة تقرّ بها أعيننا','يا حي يا قيوم برحمتك أستغيث، أصلح لنا شأننا كله ولا تكلنا إلى أنفسنا طرفة عين','اللهم اغفر لنا ولوالدينا وللمسلمين أجمعين، الأحياء منهم والأموات','اللهم إنا نسألك الجنة وما قرّب إليها من قول أو عمل','لا إله إلا أنت سبحانك إني كنت من الظالمين','اللهم اشفِ مرضانا وارحم موتانا واقضِ حوائجنا','اللهم صلِّ وسلم وبارك على نبينا محمد'];
 setInterval(()=>{try{window.HomeApp&&HomeApp.beat&&HomeApp.beat()}catch(e){}},10000);
 function tick(){
   if(Date.now()-lastTick>120000){location.reload();return}lastTick=Date.now();
@@ -639,6 +647,12 @@ function tick(){
   if(ram){const iftar=now>=p.fajr&&now<p.maghrib,t=iftar?p.maghrib:(now<p.fajr?p.fajr:prayers(new Date(+now+864e5)).fajr);
     $('pK').textContent='رمضان كريم 🌙 · '+SET.city;$('pN').textContent=iftar?'الإفطار':'الإمساك';$('pT').textContent=fT(t);$('pC').textContent=(iftar?'أذان المغرب ':'أذان الفجر ')+inText(t-now);
     $('greet2').textContent='، رمضان كريم'}
+  // آخر ساعة من يوم الجمعة
+  const jm=now.getDay()===5&&now>=+p.maghrib-3600000&&now<p.maghrib;
+  if(jm!==document.body.classList.contains('jumah')){document.body.classList.toggle('jumah',jm);jLast=0}
+  if(jm){const left=Math.ceil((p.maghrib-now)/60000);$('jK').textContent='آخر ساعة من يوم الجمعة · ساعة إجابة · باقي '+left+' دقيقة على المغرب';
+    $('jWg').innerHTML=wgRing(left/60,left,'دقيقة');
+    if(Date.now()-jLast>=12000){jLast=Date.now();const d=JDUA[jI++%JDUA.length];if($('jD').textContent)fadeSet($('jD'),()=>$('jD').textContent=d);else $('jD').textContent=d}}
   // وضع النوم من 9 الليل للفجر
   const slp=SET.night&&(h>=21||now<p.fajr)&&Date.now()>wakeUntil;
   if(slp!==document.body.classList.contains('sleep'))document.body.classList.toggle('sleep',slp);
