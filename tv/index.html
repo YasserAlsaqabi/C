@@ -299,7 +299,7 @@ const CFG={
   idleArtMin:15,                      // بعد كم دقيقة بدون استخدام تتحول للوحة (0 = إيقاف)
   art:['art/1.jpg','art/2.jpg','art/3.jpg','art/4.jpg','art/5.jpg','art/6.jpg','art/7.jpg','art/8.jpg','art/9.jpg'],
   countdowns:[                       // العدّادات (التاريخ: سنة-شهر-يوم)
-    {t:'رحلة إسطنبول',d:'2027-01-10',e:'✈️',kind:'trip',city:'إسطنبول',lat:41.0082,lng:28.9784,tz:'Europe/Istanbul',cur:'TRY',curName:'ليرة'},
+    {t:'رحلة إسطنبول',d:'2027-01-10',end:'2027-01-20',e:'✈️',kind:'trip',city:'إسطنبول',lat:41.0082,lng:28.9784,tz:'Europe/Istanbul',cur:'TRY',curName:'ليرة'},
     {t:'حبيبتي',d:'2027-06-09',e:'👶',kind:'baby'}       // موعد الولادة المتوقع
   ],
   personal:[                         // تواريخنا (سنة-شهر-يوم)
@@ -653,10 +653,20 @@ function skyEm(now){const p=prayers(now),m=60000;
 function wgRing(p,big,small){p=Math.max(0,Math.min(1,p));const C=2*Math.PI*21;
   return '<div class="wg"><svg viewBox="0 0 48 48"><circle class="tr" cx="24" cy="24" r="21"/><circle class="pr" cx="24" cy="24" r="21" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+(C*(1-p)).toFixed(1)+'"/></svg><div class="wv"><b>'+big+'</b><small>'+small+'</small></div></div>'}
 const WXE=c=>c==null?'':c===0||c===1?'☀️':c<=3?'⛅':c<=48?'🌫️':c<=67||(c>=80&&c<=82)?'🌧️':c<=77||c===85||c===86?'❄️':'⛈️';
+const SPAGE=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+function khatmaCard(){const q=qGet(),n=Math.max(1,Math.min(114,q.n||1)),pct=Math.round((SPAGE[n-1]-1)/604*100),left=114-n+1;
+  const subs=['بصوت '+CFG.quran.full.reciter+' · أنجزنا '+pct+'% من الختمة','باقي '+left+' سورة على تمام الختمة 🤍','التلاوة من الأحد للخميس · '+CFG.quran.full.at.replace(/^0/,'')+' الصبح','﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾'];
+  return '<div class="cdc glass"><div class="em">📖</div><div><b>ختمة القرآن · سورة <i>'+SURAH[n-1]+'</i></b><span>'+subs[cdRot%subs.length]+'</span></div>'+wgRing(pct/100,pct+'%','الختمة')+'</div>'}
 function renderCds(now){
   const t0=new Date(now);t0.setHours(0,0,0,0);
   $('cds').innerHTML=CFG.countdowns.map(c=>{const [y,m,d]=c.d.split('-').map(Number),due=new Date(y,m-1,d),n=Math.round((due-t0)/864e5);
-    if(n<0)return '';const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
+    if(n<0){if(c.kind!=='trip')return '';
+      const [ey,em2,ed]=(c.end||c.d).split('-').map(Number),endD=new Date(ey,em2-1,ed),dur=Math.round((endD-due)/864e5)+1,day=-n+1,after=Math.round((t0-endD)/864e5);
+      if(after<=0){let tm='';try{tm=new Date().toLocaleTimeString('ar-SA-u-nu-latn',{timeZone:c.tz,hour:'numeric',minute:'2-digit'})}catch(e){}
+        const s2=['استمتعوا بكل لحظة، الله يحفظكم 🤍',c.city+' الحين '+tm+(TRIP.wx?' · '+TRIP.wx:'')];if(TRIP.rate)s2.push('1 ريال = '+TRIP.rate.toFixed(2)+' '+c.curName+' · 100 '+c.curName+' = '+(100/TRIP.rate).toFixed(1)+' ريال');
+        return '<div class="cdc glass"><div class="em">🇹🇷</div><div><b>يومكم <i>'+day+'</i> من '+dur+' في '+c.city+'</b><span>'+s2[cdRot%s2.length]+'</span></div>'+wgRing(day/dur,day,'من '+dur)+'</div>'}
+      if(after<=7)return '<div class="cdc glass"><div class="em">🏡</div><div><b>الحمد لله على السلامة 🤍</b><span>'+c.city+' صارت ذكرى حلوة، عساها أول الرحلات</span></div>'+wgRing(1,'✓','وصلنا')+'</div>';
+      return khatmaCard()}const when=n===0?'اليوم':n===1?'بكرة':n===2?'بعد يومين':'بعد <i>'+n+'</i> '+(n<=10?'أيام':'يوم');
     let em=c.e,title=esc(c.t)+' '+when,subs=[cdMsg(c,n)],wg=wgRing(1-n/365,n,n<=10&&n>2?'أيام':'يوم');
     if(c.kind==='baby'){const days=280-n,wk=Math.max(4,Math.min(40,Math.floor(days/7)));const sz=PSIZE[wk]||PSIZE[40];let st=PSTAGE[0];for(const p of PSTAGE)if(wk>=p[0])st=p;
       em=sz[1];title=esc(c.t)+' · الأسبوع <i>'+wk+'</i>';
